@@ -15,7 +15,8 @@
     "rescate-cueva-tham-luang",
     "vasa-barco-suecia-1628",
     "paso-diatlov-1959",
-    "milagro-de-los-andes-1972"
+    "milagro-de-los-andes-1972",
+    "tormenta-solar-carrington-1859"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -35,7 +36,9 @@
     "vasa",
     "vasa_barco",
     "incidente_del_paso_diatlov",
-    "vuelo_571_de_la_fuerza_aerea_uruguaya"
+    "vuelo_571_de_la_fuerza_aerea_uruguaya",
+    "accidente_del_avion_571_de_la_fuerza_aerea_uruguaya",
+    "tormenta_solar_de_1859"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -54,9 +57,10 @@
     "el_dia_que_un_puente_de_acero_se_retorcio_como_goma_y_se_desplomo_por_el_viento",
     "el_barco_de_guerra_mas_caro_de_su_epoca_que_se_hundio_a_los_20_minutos_de_zarpar",
     "que_ocurrio_realmente_en_el_paso_diatlov_el_enigma_helado_de_1959_que_la_ciencia_tardo_62_anos_en_explicar",
-    "72_dias_a_4_000_metros_bajo_cero_como_sobrevivieron_al_accidente_de_los_andes_cuando_el_mundo_los_dio_por_muertos"
+    "72_dias_a_4_000_metros_bajo_cero_como_sobrevivieron_al_accidente_de_los_andes_cuando_el_mundo_los_dio_por_muertos",
+    "el_dia_que_el_cielo_ardio_en_todo_el_planeta_que_pasaria_si_el_evento_carrington_ocurriera_hoy"
   ],
-  "lastCategory": "supervivencia",
+  "lastCategory": "ciencia_extrema",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -169,6 +173,13 @@
       "wikiTitleEs": "Vuelo_571_de_la_Fuerza_Aérea_Uruguaya",
       "titleSeed": "72 días a 4,000 metros bajo cero: cómo sobrevivieron al accidente de los Andes cuando el mundo los dio por muertos",
       "usedAt": "2026-11-28T13:09:02.650Z"
+    },
+    {
+      "id": "tormenta-solar-carrington-1859",
+      "category": "ciencia_extrema",
+      "wikiTitleEs": "Tormenta_solar_de_1859",
+      "titleSeed": "El día que el cielo ardió en todo el planeta: qué pasaría si el Evento Carrington ocurriera hoy",
+      "usedAt": "2026-11-28T21:26:22.139Z"
     }
   ]
 }

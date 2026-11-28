@@ -1,18 +1,42 @@
 {
-  "updatedAt": "2026-11-28T13:09:15.203Z",
-  "channelSubscribers": 30,
+  "updatedAt": "2026-11-28T21:26:32.968Z",
+  "channelSubscribers": 32,
   "liveVideos": [
+    {
+      "videoId": "XCyQsmZ_l9k",
+      "title": "72 días en el hielo: La travesía imposible en los Andes",
+      "publishedAt": "2026-11-28T13:09:44Z",
+      "durationSec": 579,
+      "isShort": false,
+      "views": 8,
+      "likes": 0,
+      "comments": 1,
+      "likeRate": 0,
+      "compositeScore": 39.5
+    },
+    {
+      "videoId": "agpPNMZ4Ej8",
+      "title": "72 Días Atrapados a -30°C: El Milagro de los Andes #Shorts",
+      "publishedAt": "2026-11-28T13:09:32Z",
+      "durationSec": 23,
+      "isShort": true,
+      "views": 1009,
+      "likes": 14,
+      "comments": 1,
+      "likeRate": 0.0139,
+      "compositeScore": 2077.4
+    },
     {
       "videoId": "aAgPi9cD0IM",
       "title": "El misterio sin resolver del Paso Diátlov #Shorts",
       "publishedAt": "2026-11-27T21:37:19Z",
       "durationSec": 40,
       "isShort": true,
-      "views": 290,
-      "likes": 3,
+      "views": 387,
+      "likes": 4,
       "comments": 1,
       "likeRate": 0.0103,
-      "compositeScore": 627.9
+      "compositeScore": 616
     },
     {
       "videoId": "ygHfjv8FPGA",
@@ -24,7 +48,7 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 29.6
+      "compositeScore": 22.8
     },
     {
       "videoId": "d58NYzZVS98",
@@ -32,11 +56,11 @@
       "publishedAt": "2026-11-27T17:42:31Z",
       "durationSec": 617,
       "isShort": false,
-      "views": 11,
+      "views": 44,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 54.3
+      "compositeScore": 129
     },
     {
       "videoId": "TOKi5JxvAmU",
@@ -44,11 +68,11 @@
       "publishedAt": "2026-11-27T17:42:18Z",
       "durationSec": 49,
       "isShort": true,
-      "views": 361,
-      "likes": 8,
+      "views": 430,
+      "likes": 10,
       "comments": 1,
-      "likeRate": 0.0222,
-      "compositeScore": 954.2
+      "likeRate": 0.0233,
+      "compositeScore": 875
     },
     {
       "videoId": "8SGzDahkt_I",
@@ -56,11 +80,11 @@
       "publishedAt": "2026-11-26T22:26:00Z",
       "durationSec": 34,
       "isShort": true,
-      "views": 561,
+      "views": 593,
       "likes": 2,
       "comments": 0,
-      "likeRate": 0.0036,
-      "compositeScore": 633
+      "likeRate": 0.0034,
+      "compositeScore": 665
     },
     {
       "videoId": "MiKkVGVMIb0",
@@ -92,11 +116,11 @@
       "publishedAt": "2026-11-26T19:14:58Z",
       "durationSec": 78,
       "isShort": true,
-      "views": 999,
+      "views": 1000,
       "likes": 21,
       "comments": 0,
       "likeRate": 0.021,
-      "compositeScore": 1755
+      "compositeScore": 1756
     },
     {
       "videoId": "cFA7R0cAz-E",
@@ -164,11 +188,11 @@
       "publishedAt": "2026-11-24T22:51:58Z",
       "durationSec": 50,
       "isShort": true,
-      "views": 13,
+      "views": 16,
       "likes": 0,
       "comments": 0,
       "likeRate": 0,
-      "compositeScore": 13
+      "compositeScore": 16
     },
     {
       "videoId": "csE4I_3EbXo",
@@ -382,7 +406,32 @@
       "shortDurationSec": 22.8,
       "documentaryVideoId": "XCyQsmZ_l9k",
       "shortVideoId": "agpPNMZ4Ej8",
-      "createdAt": "2026-11-28T13:09:15.202Z"
+      "createdAt": "2026-11-28T13:09:15.202Z",
+      "docuViews": 8,
+      "docuLikes": 0,
+      "shortViews": 1009,
+      "shortLikes": 14,
+      "rewardScore": 2393.4
+    },
+    {
+      "slug": "tormenta-solar-carrington-1859-2026-11-28",
+      "topicId": "tormenta-solar-carrington-1859",
+      "category": "ciencia_extrema",
+      "narrativeArchetype": "survival_immersion",
+      "thumbnailArchetype": "editorial_right",
+      "accentPalette": "crimson_alert",
+      "narratorVoice": "Charon",
+      "musicVariant": "abyssal_cello",
+      "shortCaptionTheme": "cyan_pulse",
+      "youtubeTitle": "El día que el cielo ardió y apagó el planeta",
+      "shortTitle": "El día que el cielo ardió en todo el planeta #Shorts",
+      "thumbnailHeadline": "CIELO ARDIENDO",
+      "thumbnailStatBadge": "1859 REAL",
+      "shortWordCount": 79,
+      "shortDurationSec": 27.4,
+      "documentaryVideoId": "ehyIGyCM0Uw",
+      "shortVideoId": "JHkeRvz1f9E",
+      "createdAt": "2026-11-28T21:26:32.967Z"
     }
   ],
   "recentStockVideoIds": [
@@ -448,9 +497,66 @@
     "pixabay:179777",
     "pixabay:351343",
     "pixabay:216199",
-    "pixabay:278750"
+    "pixabay:278750",
+    "pixabay:212001",
+    "pixabay:384849",
+    "pixabay:83284",
+    "pixabay:111279",
+    "pixabay:183961",
+    "pixabay:49050",
+    "pixabay:192281",
+    "pixabay:106481",
+    "pixabay:25613",
+    "pixabay:2267",
+    "pixabay:106340",
+    "pixabay:40034",
+    "pixabay:3741",
+    "pixabay:29939",
+    "pixabay:27802",
+    "pixabay:23258",
+    "pixabay:183448",
+    "pixabay:229442",
+    "pixabay:205702",
+    "pixabay:13441",
+    "pixabay:6056",
+    "pixabay:353078",
+    "pixabay:99392",
+    "pixabay:3612",
+    "pixabay:24266",
+    "pixabay:170275",
+    "pixabay:142363",
+    "pixabay:10339",
+    "pixabay:27519",
+    "pixabay:103002",
+    "pixabay:14088",
+    "pixabay:13370",
+    "pixabay:311",
+    "pixabay:33974",
+    "pixabay:70005",
+    "pixabay:43629",
+    "pixabay:63970",
+    "pixabay:22139",
+    "pixabay:41315",
+    "pixabay:208788",
+    "pixabay:24745",
+    "pixabay:207366",
+    "pixabay:49509",
+    "pixabay:65562",
+    "pixabay:190319",
+    "pixabay:172144",
+    "pixabay:91744",
+    "pixabay:40040",
+    "pixabay:258130",
+    "pixabay:236711",
+    "pixabay:273068",
+    "pixabay:201404",
+    "pixabay:164339",
+    "pixabay:33654",
+    "pixabay:339359",
+    "pixabay:94978"
   ],
   "recentStatBadges": [
-    "-30°C REAL"
+    "-30°C REAL",
+    "1859 REAL"
   ]
 }
