@@ -1,18 +1,42 @@
 {
-  "updatedAt": "2026-11-28T21:26:32.968Z",
-  "channelSubscribers": 32,
+  "updatedAt": "2026-11-29T15:19:18.718Z",
+  "channelSubscribers": 31,
   "liveVideos": [
+    {
+      "videoId": "JHkeRvz1f9E",
+      "title": "El día que el cielo ardió en todo el planeta #Shorts",
+      "publishedAt": "2026-11-28T21:26:58Z",
+      "durationSec": 28,
+      "isShort": true,
+      "views": 861,
+      "likes": 17,
+      "comments": 1,
+      "likeRate": 0.0197,
+      "compositeScore": 2025.4
+    },
+    {
+      "videoId": "ehyIGyCM0Uw",
+      "title": "El día que el cielo ardió y apagó el planeta",
+      "publishedAt": "2026-11-28T21:26:54Z",
+      "durationSec": 626,
+      "isShort": false,
+      "views": 4,
+      "likes": 0,
+      "comments": 1,
+      "likeRate": 0,
+      "compositeScore": 19.8
+    },
     {
       "videoId": "XCyQsmZ_l9k",
       "title": "72 días en el hielo: La travesía imposible en los Andes",
       "publishedAt": "2026-11-28T13:09:44Z",
       "durationSec": 579,
       "isShort": false,
-      "views": 8,
+      "views": 15,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 39.5
+      "compositeScore": 57
     },
     {
       "videoId": "agpPNMZ4Ej8",
@@ -20,11 +44,11 @@
       "publishedAt": "2026-11-28T13:09:32Z",
       "durationSec": 23,
       "isShort": true,
-      "views": 1009,
+      "views": 1065,
       "likes": 14,
       "comments": 1,
-      "likeRate": 0.0139,
-      "compositeScore": 2077.4
+      "likeRate": 0.0131,
+      "compositeScore": 1654
     },
     {
       "videoId": "aAgPi9cD0IM",
@@ -32,11 +56,11 @@
       "publishedAt": "2026-11-27T21:37:19Z",
       "durationSec": 40,
       "isShort": true,
-      "views": 387,
-      "likes": 4,
+      "views": 544,
+      "likes": 6,
       "comments": 1,
-      "likeRate": 0.0103,
-      "compositeScore": 616
+      "likeRate": 0.011,
+      "compositeScore": 845
     },
     {
       "videoId": "ygHfjv8FPGA",
@@ -44,11 +68,11 @@
       "publishedAt": "2026-11-27T21:37:19Z",
       "durationSec": 536,
       "isShort": false,
-      "views": 6,
+      "views": 7,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 22.8
+      "compositeScore": 26.6
     },
     {
       "videoId": "d58NYzZVS98",
@@ -56,11 +80,11 @@
       "publishedAt": "2026-11-27T17:42:31Z",
       "durationSec": 617,
       "isShort": false,
-      "views": 44,
+      "views": 45,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 129
+      "compositeScore": 130
     },
     {
       "videoId": "TOKi5JxvAmU",
@@ -68,11 +92,11 @@
       "publishedAt": "2026-11-27T17:42:18Z",
       "durationSec": 49,
       "isShort": true,
-      "views": 430,
-      "likes": 10,
+      "views": 459,
+      "likes": 9,
       "comments": 1,
-      "likeRate": 0.0233,
-      "compositeScore": 875
+      "likeRate": 0.0196,
+      "compositeScore": 868
     },
     {
       "videoId": "8SGzDahkt_I",
@@ -80,11 +104,11 @@
       "publishedAt": "2026-11-26T22:26:00Z",
       "durationSec": 34,
       "isShort": true,
-      "views": 593,
+      "views": 641,
       "likes": 2,
       "comments": 0,
-      "likeRate": 0.0034,
-      "compositeScore": 665
+      "likeRate": 0.0031,
+      "compositeScore": 713
     },
     {
       "videoId": "MiKkVGVMIb0",
@@ -116,11 +140,11 @@
       "publishedAt": "2026-11-26T19:14:58Z",
       "durationSec": 78,
       "isShort": true,
-      "views": 1000,
+      "views": 1002,
       "likes": 21,
       "comments": 0,
       "likeRate": 0.021,
-      "compositeScore": 1756
+      "compositeScore": 1758
     },
     {
       "videoId": "cFA7R0cAz-E",
@@ -140,11 +164,11 @@
       "publishedAt": "2026-11-25T22:02:12Z",
       "durationSec": 43,
       "isShort": true,
-      "views": 1016,
+      "views": 1017,
       "likes": 15,
       "comments": 0,
-      "likeRate": 0.0148,
-      "compositeScore": 1556
+      "likeRate": 0.0147,
+      "compositeScore": 1557
     },
     {
       "videoId": "OXgEJBxVPWA",
@@ -152,11 +176,11 @@
       "publishedAt": "2026-11-25T18:09:12Z",
       "durationSec": 657,
       "isShort": false,
-      "views": 36,
+      "views": 37,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 121
+      "compositeScore": 122
     },
     {
       "videoId": "4z0YJ61-LOs",
@@ -164,11 +188,11 @@
       "publishedAt": "2026-11-25T18:09:05Z",
       "durationSec": 42,
       "isShort": true,
-      "views": 1008,
+      "views": 1009,
       "likes": 20,
       "comments": 0,
       "likeRate": 0.0198,
-      "compositeScore": 1728
+      "compositeScore": 1729
     },
     {
       "videoId": "d6X0z-lV_bM",
@@ -176,11 +200,11 @@
       "publishedAt": "2026-11-24T22:52:00Z",
       "durationSec": 650,
       "isShort": false,
-      "views": 20,
+      "views": 21,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 76
+      "compositeScore": 79.8
     },
     {
       "videoId": "vyw1sUQRnKw",
@@ -188,11 +212,11 @@
       "publishedAt": "2026-11-24T22:51:58Z",
       "durationSec": 50,
       "isShort": true,
-      "views": 16,
+      "views": 17,
       "likes": 0,
       "comments": 0,
       "likeRate": 0,
-      "compositeScore": 16
+      "compositeScore": 17
     },
     {
       "videoId": "csE4I_3EbXo",
@@ -224,11 +248,11 @@
       "publishedAt": "2026-11-24T05:27:36Z",
       "durationSec": 600,
       "isShort": false,
-      "views": 20,
+      "views": 21,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 76
+      "compositeScore": 79.8
     },
     {
       "videoId": "_fCMYozU8Uk",
@@ -407,11 +431,11 @@
       "documentaryVideoId": "XCyQsmZ_l9k",
       "shortVideoId": "agpPNMZ4Ej8",
       "createdAt": "2026-11-28T13:09:15.202Z",
-      "docuViews": 8,
+      "docuViews": 15,
       "docuLikes": 0,
-      "shortViews": 1009,
+      "shortViews": 1065,
       "shortLikes": 14,
-      "rewardScore": 2393.4
+      "rewardScore": 2110
     },
     {
       "slug": "tormenta-solar-carrington-1859-2026-11-28",
@@ -431,7 +455,32 @@
       "shortDurationSec": 27.4,
       "documentaryVideoId": "ehyIGyCM0Uw",
       "shortVideoId": "JHkeRvz1f9E",
-      "createdAt": "2026-11-28T21:26:32.967Z"
+      "createdAt": "2026-11-28T21:26:32.967Z",
+      "docuViews": 4,
+      "docuLikes": 0,
+      "shortViews": 861,
+      "shortLikes": 17,
+      "rewardScore": 2183.8
+    },
+    {
+      "slug": "vasili-arkhipov-submarino-b59-2026-11-29",
+      "topicId": "vasili-arkhipov-submarino-b59",
+      "category": "errores_historicos",
+      "narrativeArchetype": "mystery_investigation",
+      "thumbnailArchetype": "cinema_bottom",
+      "accentPalette": "biolum_cyan",
+      "narratorVoice": "Orus",
+      "musicVariant": "clockwork_thriller",
+      "shortCaptionTheme": "crimson_alert",
+      "youtubeTitle": "El oficial que se negó a desatar el Apocalipsis",
+      "shortTitle": "El oficial que detuvo el Apocalipsis Nuclear #Shorts",
+      "thumbnailHeadline": "NO DISPARÓ",
+      "thumbnailStatBadge": "1 VOTO",
+      "shortWordCount": 71,
+      "shortDurationSec": 25.7,
+      "documentaryVideoId": "5O81XiAC7iU",
+      "shortVideoId": "YuahnhBrKvM",
+      "createdAt": "2026-11-29T15:19:18.717Z"
     }
   ],
   "recentStockVideoIds": [
@@ -553,10 +602,65 @@
     "pixabay:164339",
     "pixabay:33654",
     "pixabay:339359",
-    "pixabay:94978"
+    "pixabay:94978",
+    "pixabay:384401",
+    "pixabay:256866",
+    "pixabay:334434",
+    "pixabay:263480",
+    "pixabay:302098",
+    "pixabay:306",
+    "pixabay:281550",
+    "pixabay:281606",
+    "pixabay:257464",
+    "pixabay:2818",
+    "pixabay:127468",
+    "pixabay:367528",
+    "pixabay:188058",
+    "pixabay:202135",
+    "pixabay:216582",
+    "pixabay:61504",
+    "pixabay:22034",
+    "pixabay:5102",
+    "pixabay:116105",
+    "pixabay:110694",
+    "pixabay:28067",
+    "pixabay:172156",
+    "pixabay:26967",
+    "pixabay:279644",
+    "pixabay:269",
+    "pixabay:118838",
+    "pixabay:109298",
+    "pixabay:3627",
+    "pixabay:177223",
+    "pixabay:3965",
+    "pixabay:30224",
+    "pixabay:280607",
+    "pixabay:2176",
+    "pixabay:1085",
+    "pixabay:10715",
+    "pixabay:42660",
+    "pixabay:140671",
+    "pixabay:345460",
+    "pixabay:15562",
+    "pixabay:314558",
+    "pixabay:38388",
+    "pixabay:90447",
+    "pixabay:1055",
+    "pixabay:308526",
+    "pixabay:10448",
+    "pixabay:341293",
+    "pixabay:192066",
+    "pixabay:248789",
+    "pixabay:191325",
+    "pixabay:258241",
+    "pixabay:283431",
+    "pixabay:267221",
+    "pixabay:347340",
+    "pixabay:359023"
   ],
   "recentStatBadges": [
     "-30°C REAL",
-    "1859 REAL"
+    "1859 REAL",
+    "1 VOTO"
   ]
 }
