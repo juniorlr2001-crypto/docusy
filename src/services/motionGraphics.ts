@@ -235,7 +235,7 @@ export async function renderAnimatedMapClip(params: {
 
   // Render at 12fps and output cleanly at target fps (24/30) -> smooth, ~3-4s total build time!
   const renderFps = 12;
-  const totalRenderFrames = Math.max(renderFps * 2, Math.round(durationSec * renderFps));
+  const totalRenderFrames = Math.max(6, Math.ceil(durationSec * renderFps));
   const distTarget = parseNumericTarget(mapSpec.distanceLabel);
   const safeTitle = escXml((mapSpec.title || 'UBICACIÓN GEOGRÁFICA').toUpperCase().slice(0, 44));
   const safeDate = escXml((mapSpec.dateLabel || '').toUpperCase().slice(0, 34));
@@ -266,13 +266,26 @@ export async function renderAnimatedMapClip(params: {
   ], { stdio: ['pipe', 'ignore', 'pipe'] });
 
   let ffStderr = '';
+  let stdinClosedOrBroken = false;
   ffProc.stderr.on('data', chunk => {
     ffStderr += chunk.toString();
+  });
+  ffProc.stdin.on('error', (err: NodeJS.ErrnoException) => {
+    if (err?.code === 'EPIPE' || err?.code === 'ERR_STREAM_DESTROYED') {
+      stdinClosedOrBroken = true;
+    } else {
+      stdinClosedOrBroken = true;
+      ffStderr += `\nstdin error: ${err?.message || err}`;
+    }
+  });
+  ffProc.stdin.on('close', () => {
+    stdinClosedOrBroken = true;
   });
 
   const ffExit = new Promise<void>((resolve, reject) => {
     ffProc.on('error', reject);
     ffProc.on('close', code => {
+      stdinClosedOrBroken = true;
       if (code === 0) resolve();
       else reject(new Error(`FFmpeg map render falló (code ${code}): ${ffStderr.slice(-300)}`));
     });
@@ -470,7 +483,7 @@ export async function renderAnimatedMapClip(params: {
 
   // Render PNG frames in ordered parallel batches of 6 and pipe sequentially into FFmpeg
   const batchSize = 6;
-  for (let start = 0; start < totalRenderFrames; start += batchSize) {
+  for (let start = 0; start < totalRenderFrames && !stdinClosedOrBroken; start += batchSize) {
     const indices: number[] = [];
     for (let k = start; k < Math.min(totalRenderFrames, start + batchSize); k++) {
       indices.push(k);
@@ -479,13 +492,26 @@ export async function renderAnimatedMapClip(params: {
       indices.map(idx => sharp(Buffer.from(renderFrameSvg(idx))).png({ compressionLevel: 3 }).toBuffer())
     );
     for (const buf of buffers) {
+      if (stdinClosedOrBroken || ffProc.stdin.destroyed || ffProc.stdin.writableEnded) break;
       const ok = ffProc.stdin.write(buf);
-      if (!ok) {
-        await new Promise<void>(res => ffProc.stdin.once('drain', () => res()));
+      if (!ok && !stdinClosedOrBroken) {
+        await new Promise<void>(res => {
+          const done = () => {
+            ffProc.stdin.off('drain', done);
+            ffProc.stdin.off('close', done);
+            ffProc.stdin.off('error', done);
+            res();
+          };
+          ffProc.stdin.once('drain', done);
+          ffProc.stdin.once('close', done);
+          ffProc.stdin.once('error', done);
+        });
       }
     }
   }
-  ffProc.stdin.end();
+  if (!ffProc.stdin.destroyed && !ffProc.stdin.writableEnded) {
+    ffProc.stdin.end();
+  }
   await ffExit;
   return outPath;
 }
