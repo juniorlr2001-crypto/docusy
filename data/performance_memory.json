@@ -1,18 +1,42 @@
 {
-  "updatedAt": "2026-11-29T15:19:18.718Z",
-  "channelSubscribers": 31,
+  "updatedAt": "2026-11-29T21:19:34.402Z",
+  "channelSubscribers": 32,
   "liveVideos": [
+    {
+      "videoId": "5O81XiAC7iU",
+      "title": "El oficial que se negó a desatar el Apocalipsis",
+      "publishedAt": "2026-11-29T15:19:36Z",
+      "durationSec": 561,
+      "isShort": false,
+      "views": 1,
+      "likes": 1,
+      "comments": 1,
+      "likeRate": 1,
+      "compositeScore": 4.9
+    },
+    {
+      "videoId": "YuahnhBrKvM",
+      "title": "El oficial que detuvo el Apocalipsis Nuclear #Shorts",
+      "publishedAt": "2026-11-29T15:19:33Z",
+      "durationSec": 26,
+      "isShort": true,
+      "views": 184,
+      "likes": 4,
+      "comments": 1,
+      "likeRate": 0.0217,
+      "compositeScore": 536.9
+    },
     {
       "videoId": "JHkeRvz1f9E",
       "title": "El día que el cielo ardió en todo el planeta #Shorts",
       "publishedAt": "2026-11-28T21:26:58Z",
       "durationSec": 28,
       "isShort": true,
-      "views": 861,
+      "views": 853,
       "likes": 17,
       "comments": 1,
-      "likeRate": 0.0197,
-      "compositeScore": 2025.4
+      "likeRate": 0.0199,
+      "compositeScore": 1550
     },
     {
       "videoId": "ehyIGyCM0Uw",
@@ -20,11 +44,11 @@
       "publishedAt": "2026-11-28T21:26:54Z",
       "durationSec": 626,
       "isShort": false,
-      "views": 4,
+      "views": 5,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 19.8
+      "compositeScore": 19
     },
     {
       "videoId": "XCyQsmZ_l9k",
@@ -32,11 +56,11 @@
       "publishedAt": "2026-11-28T13:09:44Z",
       "durationSec": 579,
       "isShort": false,
-      "views": 15,
+      "views": 17,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 57
+      "compositeScore": 64.6
     },
     {
       "videoId": "agpPNMZ4Ej8",
@@ -44,11 +68,11 @@
       "publishedAt": "2026-11-28T13:09:32Z",
       "durationSec": 23,
       "isShort": true,
-      "views": 1065,
+      "views": 1066,
       "likes": 14,
       "comments": 1,
       "likeRate": 0.0131,
-      "compositeScore": 1654
+      "compositeScore": 1655
     },
     {
       "videoId": "aAgPi9cD0IM",
@@ -56,11 +80,11 @@
       "publishedAt": "2026-11-27T21:37:19Z",
       "durationSec": 40,
       "isShort": true,
-      "views": 544,
+      "views": 558,
       "likes": 6,
       "comments": 1,
-      "likeRate": 0.011,
-      "compositeScore": 845
+      "likeRate": 0.0108,
+      "compositeScore": 859
     },
     {
       "videoId": "ygHfjv8FPGA",
@@ -92,11 +116,11 @@
       "publishedAt": "2026-11-27T17:42:18Z",
       "durationSec": 49,
       "isShort": true,
-      "views": 459,
+      "views": 461,
       "likes": 9,
       "comments": 1,
-      "likeRate": 0.0196,
-      "compositeScore": 868
+      "likeRate": 0.0195,
+      "compositeScore": 870
     },
     {
       "videoId": "8SGzDahkt_I",
@@ -176,11 +200,11 @@
       "publishedAt": "2026-11-25T18:09:12Z",
       "durationSec": 657,
       "isShort": false,
-      "views": 37,
+      "views": 38,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 122
+      "compositeScore": 123
     },
     {
       "videoId": "4z0YJ61-LOs",
@@ -431,11 +455,11 @@
       "documentaryVideoId": "XCyQsmZ_l9k",
       "shortVideoId": "agpPNMZ4Ej8",
       "createdAt": "2026-11-28T13:09:15.202Z",
-      "docuViews": 15,
+      "docuViews": 17,
       "docuLikes": 0,
-      "shortViews": 1065,
+      "shortViews": 1066,
       "shortLikes": 14,
-      "rewardScore": 2110
+      "rewardScore": 2171.8
     },
     {
       "slug": "tormenta-solar-carrington-1859-2026-11-28",
@@ -456,11 +480,11 @@
       "documentaryVideoId": "ehyIGyCM0Uw",
       "shortVideoId": "JHkeRvz1f9E",
       "createdAt": "2026-11-28T21:26:32.967Z",
-      "docuViews": 4,
+      "docuViews": 5,
       "docuLikes": 0,
-      "shortViews": 861,
+      "shortViews": 853,
       "shortLikes": 17,
-      "rewardScore": 2183.8
+      "rewardScore": 1702
     },
     {
       "slug": "vasili-arkhipov-submarino-b59-2026-11-29",
@@ -480,7 +504,32 @@
       "shortDurationSec": 25.7,
       "documentaryVideoId": "5O81XiAC7iU",
       "shortVideoId": "YuahnhBrKvM",
-      "createdAt": "2026-11-29T15:19:18.717Z"
+      "createdAt": "2026-11-29T15:19:18.717Z",
+      "docuViews": 1,
+      "docuLikes": 1,
+      "shortViews": 184,
+      "shortLikes": 4,
+      "rewardScore": 576.1
+    },
+    {
+      "slug": "aron-ralston-127-horas-2026-11-29",
+      "topicId": "aron-ralston-127-horas",
+      "category": "supervivencia",
+      "narrativeArchetype": "countdown_forensic",
+      "thumbnailArchetype": "editorial_left",
+      "accentPalette": "electric_gold",
+      "narratorVoice": "Fenrir",
+      "musicVariant": "zimmer_pulse",
+      "shortCaptionTheme": "gold_impact",
+      "youtubeTitle": "Atrapado Bajo Una Roca De 360 Kilos Sin Salida",
+      "shortTitle": "Atrapado bajo 360 kilos de roca #Shorts",
+      "thumbnailHeadline": "360 KILOS",
+      "thumbnailStatBadge": "127 HORAS",
+      "shortWordCount": 74,
+      "shortDurationSec": 21.8,
+      "documentaryVideoId": "tibmOA1sb_k",
+      "shortVideoId": "_XG2GIVmr5Y",
+      "createdAt": "2026-11-29T21:19:34.402Z"
     }
   ],
   "recentStockVideoIds": [
@@ -656,11 +705,91 @@
     "pixabay:283431",
     "pixabay:267221",
     "pixabay:347340",
-    "pixabay:359023"
+    "pixabay:359023",
+    "pixabay:381",
+    "pixabay:38921",
+    "pixabay:7529",
+    "pixabay:348904",
+    "pixabay:105936",
+    "pixabay:190332",
+    "pixabay:31377",
+    "pixabay:341518",
+    "pixabay:158350",
+    "pixabay:282995",
+    "pixabay:80694",
+    "pixabay:12716",
+    "pixabay:214582",
+    "pixabay:212057",
+    "pixabay:279522",
+    "pixabay:140918",
+    "pixabay:47127",
+    "pixabay:171110",
+    "pixabay:202560",
+    "pixabay:305",
+    "pixabay:7558",
+    "pixabay:136334",
+    "pixabay:65129",
+    "pixabay:37775",
+    "pixabay:212554",
+    "pixabay:24497",
+    "pixabay:24340",
+    "pixabay:8477",
+    "pixabay:33267",
+    "pixabay:11721",
+    "pixabay:307130",
+    "pixabay:3227",
+    "pixabay:108302",
+    "pixabay:227365",
+    "pixabay:6066",
+    "pixabay:304019",
+    "pixabay:329281",
+    "pixabay:7817",
+    "pixabay:9999",
+    "pixabay:186760",
+    "pixabay:14900",
+    "pixabay:283588",
+    "pixabay:29942",
+    "pixabay:75271",
+    "pixabay:4058",
+    "pixabay:275633",
+    "pixabay:213945",
+    "pixabay:17660",
+    "pixabay:27151",
+    "pixabay:26493",
+    "pixabay:2150",
+    "pixabay:22315",
+    "pixabay:43613",
+    "pixabay:217843",
+    "pixabay:45711",
+    "pixabay:171817",
+    "pixabay:34142",
+    "pixabay:304330",
+    "pixabay:314643",
+    "pixabay:184069",
+    "pixabay:232185",
+    "pixabay:26815",
+    "pixabay:7012",
+    "pixabay:18390",
+    "pixabay:4211",
+    "pixabay:310",
+    "pixabay:126723",
+    "pixabay:143027",
+    "pixabay:204680",
+    "pixabay:278847",
+    "pixabay:165071",
+    "pixabay:224387",
+    "pixabay:63066",
+    "pixabay:284568",
+    "pixabay:25162",
+    "pixabay:51199",
+    "pixabay:379548",
+    "pixabay:220161",
+    "pixabay:363649"
   ],
   "recentStatBadges": [
     "-30°C REAL",
     "1859 REAL",
-    "1 VOTO"
+    "1 VOTO",
+    "127 HORAS"
   ]
 }
