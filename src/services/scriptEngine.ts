@@ -455,7 +455,31 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
     const normalizedNarration = normalizeForMatch(cleanNarration);
     const normalizedSceneNarration = normalizeForMatch(scenes.map(scene => scene.spokenBeatEs).join(' '));
     if (!normalizedSceneNarration || normalizedSceneNarration !== normalizedNarration) {
-      throw new Error(`Los beats visuales del capítulo ${chIdx + 1} no reproducen toda la narración en orden.`);
+      const narrationWords = cleanNarration.split(/\s+/).filter(Boolean);
+      if (narrationWords.length < scenes.length) {
+        throw new Error(`El capítulo ${chIdx + 1} no tiene suficiente narración para sincronizar sus escenas.`);
+      }
+
+      const beatWeights = scenes.map(scene => Math.max(1, scene.spokenBeatEs.split(/\s+/).filter(Boolean).length));
+      const totalBeatWeight = beatWeights.reduce((total, weight) => total + weight, 0);
+      let wordOffset = 0;
+      let cumulativeWeight = 0;
+      for (let sceneIndex = 0; sceneIndex < scenes.length; sceneIndex++) {
+        cumulativeWeight += beatWeights[sceneIndex];
+        const remainingScenes = scenes.length - sceneIndex - 1;
+        const proportionalEnd = Math.round((cumulativeWeight / totalBeatWeight) * narrationWords.length);
+        const wordEnd = sceneIndex === scenes.length - 1
+          ? narrationWords.length
+          : Math.min(
+              narrationWords.length - remainingScenes,
+              Math.max(wordOffset + 1, proportionalEnd)
+            );
+        scenes[sceneIndex].spokenBeatEs = narrationWords.slice(wordOffset, wordEnd).join(' ');
+        wordOffset = wordEnd;
+      }
+      console.warn(
+        `[ScriptEngine] Los fragmentos narrados del capítulo ${chIdx + 1} no coincidían exactamente; se redistribuyó la narración original en orden entre las escenas.`
+      );
     }
     const totalSceneWords = scenes.reduce(
       (total, scene) => total + scene.spokenBeatEs.split(/\s+/).filter(Boolean).length,
