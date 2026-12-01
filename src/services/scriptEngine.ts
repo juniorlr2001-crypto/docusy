@@ -142,45 +142,6 @@ function sanitizeMobileTitle(rawTitle: string, fallback: string): string {
   return title.slice(0, 72).trim();
 }
 
-/**
- * Enforces strict Short word budget (default ~60-78 words = ~24-30s) so Gemini NEVER produces
- * bloated 60-80s Shorts that kill loop completion rate.
- */
-function enforceShortLoopWordBudget(rawText: string, maxWords: number): string {
-  const clean = rawText
-    .replace(/\[[^\]]*\]/g, '')
-    .replace(/\*\*|\*/g, '')
-    .replace(
-      /(?:Si quieres conocer|Para conocer|Mira|Descubre|Encuentra|Ve a ver)\s+(?:la historia completa|el documental completo|el video completo|toda la verdad)[^.!?]*[.!?]?$/i,
-      ''
-    )
-    .replace(/(?:Suscríbete|Síguenos)[^.!?]*[.!?]?$/i, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  const words = clean.split(' ').filter(Boolean);
-  if (words.length <= maxWords + 6) {
-    return clean;
-  }
-
-  // Cut cleanly at the last sentence or clause boundary within [maxWords - 14 .. maxWords + 4]
-  const sentences = clean.split(/(?<=[.!?…])\s+/).filter(Boolean);
-  const kept: string[] = [];
-  let count = 0;
-  for (const s of sentences) {
-    const sWords = s.split(/\s+/).filter(Boolean).length;
-    if (count + sWords > maxWords + 5 && count >= 48) {
-      break;
-    }
-    kept.push(s);
-    count += sWords;
-  }
-  if (kept.length > 0) {
-    return kept.join(' ').trim();
-  }
-  return words.slice(0, maxWords).join(' ').replace(/[,;:]$/, '') + '...';
-}
-
 async function callGeminiJson(prompt: string): Promise<any> {
   if (!CONFIG.GEMINI_API_KEY) {
     throw new Error('Falta DOCU_GEMINI_API_KEY (o GEMINI_API_KEY) en .env para redactar el guion documental.');
@@ -301,24 +262,27 @@ ${factsBlock}
 REGLAS ESTRICTAS DE RETENCIÓN Y ANTI-MONOTONÍA:
 1. Extensión 16:9: ${totalTargetWords}, dividido en exactamente ${chapterCount} capítulos de ${wordsPerChapter} palabras cada uno (sin asteriscos, sin markdown, sin relleno poético repetitivo).
 2. SEGUNDO 0.0 (COLD OPEN UNIVERSAL PARA PÚBLICO FRÍO): PROHIBIDO empezar con fechas secas ("El 10 de agosto de 1628...") o nombres desconocidos sin contexto. La PRIMERA ORACIÓN debe lanzar una situación humana, física o sensorial inmediata que cualquiera entienda y no pueda ignorar (ej. "Imagina construir la máquina más cara del planeta y verla hundirse frente a miles de personas veinte minutos después de zarpar", "A treinta grados bajo cero, nueve excursionistas rasgaron su propia tienda desde adentro y corrieron descalzos hacia la nieve"). En los primeros 18 segundos plantea el misterio central.
-3. Cada capítulo (excepto el último) cierra con un giro revelador ("micro-cliffhanger") que obligue a escuchar el siguiente acto. El último capítulo entrega la verdad científica/histórica verificada + una pregunta debatible A vs B.
-4. "youtubeTitle" (EMPAQUETADO MÓVIL DE ALTO CTR):
+3. VOZ HUMANA Y HECHOS: evita frases de plantilla, repeticiones de ganchos, adjetivos grandilocuentes y transiciones previsibles. Alterna frases cortas y largas; usa detalles concretos del dossier y no inventes citas, cifras ni pensamientos de personas reales.
+4. Cada capítulo (excepto el último) cierra con un giro revelador ("micro-cliffhanger") que obligue a escuchar el siguiente acto. El último capítulo entrega la verdad científica/histórica verificada + una pregunta debatible A vs B.
+5. "youtubeTitle" (EMPAQUETADO MÓVIL DE ALTO CTR):
    - Máximo 58 caracteres ideales (tope absoluto 64 caracteres) para que NUNCA se corte con "..." en teléfonos móviles.
    - Directo, emocional, curioso y comprensible para cualquier edad. PROHIBIDO usar títulos lentos de libro de texto o dos frases largas separadas por dos puntos ":".
-5. Storyboard visual dinámico (${beatsPerChapter} planos por capítulo = 72 cortes rápidos cada ~6.5 segundos):
+6. Storyboard visual dinámico (${beatsPerChapter} planos por capítulo = 72 cortes rápidos cada ~6.5 segundos):
    - Elige el "colorLook": "ocean_noir" | "jungle_emerald" | "arctic_steel" | "coldwar_tungsten" | "cosmos_gold" | "vintage_sepia".
-   - ~7-8 planos "video_broll" por capítulo con 3 búsquedas cortas en inglés ("videoSearchQueries", 2-3 palabras concretas cinematográficas; PROHIBIDO playas turísticas, oficinas o gente sonriendo).
-   - ~2 planos "ai_cinema" por capítulo con "visualPromptEn" cinematográfico 70mm bien iluminado y realista (SIN texto, SIN letras).
+   - Cada plano DEBE incluir "spokenBeatEs": un fragmento textual exacto de la narración de ese capítulo, en el mismo orden. La unión de los beats debe reproducir exactamente toda la narración, sin omisiones, adiciones ni repeticiones.
+   - "videoSearchQueries" debe nombrar objetos, acciones y lugares concretos de SU "spokenBeatEs" (2-3 términos específicos en inglés); PROHIBIDO usar consultas de atmósfera genérica, playas, oficinas o gente sonriendo.
+   - Prioriza metraje documental real. Reserva "ai_cinema" para sucesos no filmables o procesos internos; en los demás casos usa "video_broll". Las imágenes IA deben describir exactamente el beat y parecer una toma documental natural, con luz disponible y color sobrio, no arte sintético/neón (SIN texto, SIN letras).
    - 1 plano "stat_dossier" por capítulo con cifra real verificada ("statOverlay": { "eyebrow", "value", "label", "detail" }). Exactitud total: jamás confundas "24,000 millones de km" con "24,000 km".
    - Al menos 2 capítulos con "animated_map" (coordenadas reales lat/lon) y 2 con "archival_evidence".
-6. "bridgeShort" (DISEÑO VIRAL DE BUCLE PERFECTO — 24 A 29 SEGUNDOS):
+7. "bridgeShort" (DISEÑO VIRAL DE BUCLE PERFECTO — 24 A 29 SEGUNDOS):
    - "narrationEs": ESTRICTAMENTE ENTRE ${shortMinW} Y ${shortMaxW} PALABRAS (ni una más).
+   - "shortBeats": exactamente 11 cortes en orden; cada uno contiene "spokenBeatEs" (aprox. ${Math.floor(shortMinW / 11)}-${Math.ceil(shortMaxW / 11)} palabras exactas de la narración final), "visualType", "visualPromptEn" y 2 búsquedas literales en inglés que representen ese texto. La unión de los 11 textos debe ser EXACTAMENTE igual a "narrationEs".
    - Segundos 0-2: Frase inicial explosiva y universal para frenar el dedo al instante (sin fechas aburridas).
    - Segundos 2-24: 4 datos o giros rápidos llenos de tensión humana y cifras reales.
    - Últimos 3 segundos (LOOP CIRCULAR INFINITO): PROHIBIDO despedirse, prohibido decir "Mira el documental completo" o "Suscríbete". Termina con una frase incompleta o conector intrigante que encaje gramaticalmente con la primera palabra del segundo 0:00.
    - "pinnedComment": Pregunta corta y polémica A vs B para desatar comentarios en el Short + mención natural al título del documental largo en el canal.
-   - Incluye 15 búsquedas verticales rápidas en inglés ("videoSearchQueries") y 3 prompts verticales ("visualPromptsEn").
-7. MINIATURA 16:9 DE ALTO IMPACTO MÓVIL:
+   - No inventes visuales de relleno; si una frase no tiene una toma de archivo plausible, escribe un prompt específico para una recreación IA documental.
+8. MINIATURA 16:9 DE ALTO IMPACTO MÓVIL:
    - "thumbnailHeadline": 2 o 3 PALABRAS COMPLETAS EN ESPAÑOL EN MAYÚSCULAS (máx 15 caracteres en total, ej. "HUNDIDO EN 20M", "NADIE VOLVIÓ", "SECRETO BAJO HIELO", "FALLO MORTAL"). PROHIBIDO dejar frases cortadas a la mitad como "11KM BAJO" o terminar en preposición ("DE", "BAJO", "EN"). PROHIBIDO equivocarse en escalas numéricas.
    - "thumbnailStatBadge": dato corto único y verificado (máx 11 caracteres, ej. "-30°C REAL", "24 MIL M KM", "1,300 TON", "72 SEG").
    - "thumbnailPromptEn": escena hiperrealista 70mm EN INGLÉS MUY BIEN ILUMINADA (alto contraste, luz dramática clara sobre el sujeto para verse nítido en pantallas de celular con poco brillo, NUNCA siluetas negras oscuras): ${thumbCompositionCue}. SIN texto, SIN letras.
@@ -352,6 +316,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
       "scenes": [
         {
           "sceneNumber": 1,
+          "spokenBeatEs": "Fragmento literal de la narración mostrado en este plano",
           "visualType": "video_broll | ai_cinema | animated_map | stat_dossier | archival_evidence",
           "visualPromptEn": "string",
           "videoSearchQueries": ["q1", "q2", "q3"],
@@ -369,6 +334,15 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
   "bridgeShort": {
     "hookTitle": "string (máx 30 chars)",
     "narrationEs": "string (${shortMinW}-${shortMaxW} palabras exactas, loop circular sin despedida)",
+    "shortBeats": [
+      {
+        "spokenBeatEs": "fragmento exacto de narrationEs; distribuye el total de palabras de forma pareja entre 11 beats",
+        "visualType": "video_broll | ai_cinema | animated_map",
+        "visualPromptEn": "Representación documental literal del beat",
+        "videoSearchQueries": ["búsqueda concreta 1", "búsqueda concreta 2"],
+        "mapSpec": { "title": "string", "from": { "name": "string", "lat": 0, "lon": 0 }, "to": { "name": "string", "lat": 0, "lon": 0 } }
+      }
+    ],
     "visualPromptsEn": ["p1", "p2", "p3"],
     "videoSearchQueries": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15"],
     "pexelsFallbackQueries": ["q1", "q2", "q3", "q4"],
@@ -425,8 +399,13 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
       const rawQueries: string[] = Array.isArray(src.videoSearchQueries)
         ? src.videoSearchQueries.map((q: any) => String(q).trim()).filter(Boolean)
         : [];
-      const fallbackQ = String(src.pexelsFallbackQuery || rawQueries[0] || 'dark storm clouds night').trim();
-      const videoSearchQueries = rawQueries.length > 0 ? rawQueries.slice(0, 3) : [fallbackQ];
+      const fallbackQ = String(src.pexelsFallbackQuery || rawQueries[0] || '').trim();
+      const videoSearchQueries = rawQueries.slice(0, 3);
+      const spokenBeatEs = String(src.spokenBeatEs || '')
+        .replace(/\[[^\]]*\]/g, '')
+        .replace(/\*\*|\*|##|#/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
 
       const motion: CameraMotion = MOTIONS.includes(src.cameraMotion)
         ? src.cameraMotion
@@ -435,9 +414,10 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
       scenes.push({
         sceneNumber: globalScene++,
         visualType: vType,
+        spokenBeatEs,
         visualPromptEn: String(
           src.visualPromptEn ||
-            `${topic.visualTheme}, feature-film 70mm cinema photography, high contrast natural dramatic lighting, volumetric atmosphere, fine film grain, no text, no watermark`
+              `${topic.visualTheme}, natural documentary still photography, physically plausible composition, authentic available light, restrained color grading, subtle film grain, no text, no watermark`
         ).trim(),
         videoSearchQueries,
         pexelsFallbackQuery: fallbackQ,
@@ -466,6 +446,26 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
       .replace(/\*\*|\*|##|#/g, '')
       .replace(/\s+/g, ' ')
       .trim();
+    const normalizeForMatch = (text: string) => text
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+    const normalizedNarration = normalizeForMatch(cleanNarration);
+    const normalizedSceneNarration = normalizeForMatch(scenes.map(scene => scene.spokenBeatEs).join(' '));
+    if (!normalizedSceneNarration || normalizedSceneNarration !== normalizedNarration) {
+      throw new Error(`Los beats visuales del capítulo ${chIdx + 1} no reproducen toda la narración en orden.`);
+    }
+    const totalSceneWords = scenes.reduce(
+      (total, scene) => total + scene.spokenBeatEs.split(/\s+/).filter(Boolean).length,
+      0
+    ) || 1;
+    for (const scene of scenes) {
+      scene.weight = Number(
+        (scene.spokenBeatEs.split(/\s+/).filter(Boolean).length / totalSceneWords).toFixed(4)
+      );
+    }
 
     return {
       chapterNumber: chIdx + 1,
@@ -478,25 +478,38 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
   });
 
   const rawShort = raw.bridgeShort || {};
-  const shortPrompts = Array.isArray(rawShort.visualPromptsEn) && rawShort.visualPromptsEn.length >= 2
-    ? rawShort.visualPromptsEn.slice(0, 4).map((s: any) => String(s).trim()).filter(Boolean)
-    : normalizedChapters[0].scenes.slice(0, 3).map((sc: any) => sc.visualPromptEn);
-
-  const shortVidQueries = Array.isArray(rawShort.videoSearchQueries) && rawShort.videoSearchQueries.length >= 4
-    ? rawShort.videoSearchQueries.slice(0, 16).map((s: any) => String(s).trim()).filter(Boolean)
-    : normalizedChapters
-        .flatMap((c: any) => c.scenes.map((sc: any) => sc.videoSearchQueries[0]))
-        .filter(Boolean)
-        .slice(0, 16);
-
-  const shortPexels = Array.isArray(rawShort.pexelsFallbackQueries) && rawShort.pexelsFallbackQueries.length >= 3
-    ? rawShort.pexelsFallbackQueries.slice(0, 8).map((s: any) => String(s).trim())
-    : shortVidQueries.slice(0, 6);
-
-  const shortNarration = enforceShortLoopWordBudget(
-    String(rawShort.narrationEs || normalizedChapters[0].narrationEs.slice(0, 420)),
-    shortMaxW
+  const rawShortBeats: any[] = Array.isArray(rawShort.shortBeats) ? rawShort.shortBeats : [];
+  const shortBeats = rawShortBeats.slice(0, 11).map((beat: any) => ({
+    spokenBeatEs: String(beat?.spokenBeatEs || '')
+      .replace(/\[[^\]]*\]/g, '')
+      .replace(/\*\*|\*/g, '')
+      .replace(/\s+/g, ' ')
+      .trim(),
+    visualType: (['video_broll', 'ai_cinema', 'animated_map'].includes(beat?.visualType)
+      ? beat.visualType
+      : 'video_broll') as 'video_broll' | 'ai_cinema' | 'animated_map',
+    visualPromptEn: String(beat?.visualPromptEn || '').trim(),
+    videoSearchQueries: Array.isArray(beat?.videoSearchQueries)
+      ? beat.videoSearchQueries.map((query: any) => String(query).trim()).filter(Boolean).slice(0, 3)
+      : [],
+    mapSpec: sanitizeMapSpec(beat?.mapSpec) || undefined,
+  }));
+  const shortWordCount = shortBeats.reduce(
+    (total, beat) => total + beat.spokenBeatEs.split(/\s+/).filter(Boolean).length,
+    0
   );
+  if (
+    shortBeats.length !== 11 ||
+    shortBeats.some(beat => !beat.spokenBeatEs || !beat.visualPromptEn || beat.videoSearchQueries.length === 0) ||
+    shortWordCount < shortMinW ||
+    shortWordCount > shortMaxW
+  ) {
+    throw new Error('El Short no devolvió 11 beats visuales sincronizados dentro del límite de palabras.');
+  }
+  const shortNarration = shortBeats.map(beat => beat.spokenBeatEs).join(' ');
+  const shortPrompts = shortBeats.map(beat => beat.visualPromptEn);
+  const shortVidQueries = shortBeats.flatMap(beat => beat.videoSearchQueries);
+  const shortPexels = shortVidQueries.slice(0, 8);
 
   const slug = `${slugify(topic.id)}-${new Date().toISOString().slice(0, 10)}`;
   const colorLook: CinemaColorLook = VALID_COLOR_LOOKS.includes(raw.colorLook)
@@ -520,6 +533,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
   }
 
   return {
+    visualAlignmentVersion: 2,
     topicId: topic.id,
     slug,
     category: topic.category,
@@ -537,7 +551,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
       : undefined,
     visualStyleGuideEn: String(
       raw.visualStyleGuideEn ||
-        `${topic.visualTheme}, feature-film 70mm anamorphic cinematography, rich luminous contrast, volumetric depth, fine film grain, ultra sharp, no text, no watermarks`
+        `${topic.visualTheme}, authentic documentary photography, natural available light, restrained color grading, subtle film grain, physically plausible details, no text, no watermarks`
     ).trim(),
     youtubeTitle: cleanYoutubeTitle,
     thumbnailHeadline: cleanHeadline,
@@ -554,6 +568,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
     bridgeShort: {
       hookTitle: String(rawShort.hookTitle || cleanHeadline).trim().slice(0, 32),
       narrationEs: shortNarration,
+      shortBeats,
       visualPromptsEn: shortPrompts,
       videoSearchQueries: shortVidQueries,
       pexelsFallbackQueries: shortPexels,

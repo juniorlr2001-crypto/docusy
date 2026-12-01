@@ -779,12 +779,24 @@ export async function assembleBridgeShortVideo(params: {
 
   // 1. Render continuous background montage (zero text yet -> seamless continuous motion!)
   const bgClipPaths: string[] = [];
-  const perBgSec = (shortDurationSec + 0.4) / Math.max(1, shortAssets.length);
+  const shortBeats = script.bridgeShort.shortBeats;
+  if (shortBeats.length !== shortAssets.length) {
+    throw new Error('El número de visuales del Short no coincide con sus beats narrados.');
+  }
+  const totalBeatWords = shortBeats.reduce(
+    (total, beat) => total + beat.spokenBeatEs.split(/\s+/).filter(Boolean).length,
+    0
+  );
+  const totalBgSec = shortDurationSec + 0.4;
+  const beatDurations = shortBeats.map(
+    beat => (beat.spokenBeatEs.split(/\s+/).filter(Boolean).length / totalBeatWords) * totalBgSec
+  );
   const motions: CameraMotion[] = ['zoom_in', 'zoom_out', 'pan_right', 'pan_left'];
 
   for (let i = 0; i < shortAssets.length; i++) {
     const asset = shortAssets[i];
     const bgOut = path.join(shortDir, `short_bg_${i}.mp4`);
+    const perBgSec = beatDurations[i];
 
     if (asset.mediaKind === 'animated_map' && asset.mapSpec) {
       await renderAnimatedMapClip({
@@ -888,10 +900,12 @@ export async function assembleBridgeShortVideo(params: {
 
   // 3. Mix Short audio: voice + sidechain-ducked Zimmer tension score + opening & midpoint BRAAAM impacts + transition whoosh on every visual cut!
   const shortCutWhooshes: number[] = [];
+  let cutSec = 0;
   for (let c = 1; c < bgClipPaths.length; c++) {
-    const cutSec = Number((c * perBgSec).toFixed(2));
-    if (cutSec > 0.4 && cutSec < shortDurationSec - 0.5) {
-      shortCutWhooshes.push(cutSec);
+    cutSec += beatDurations[c - 1];
+    const roundedCutSec = Number(cutSec.toFixed(2));
+    if (roundedCutSec > 0.4 && roundedCutSec < shortDurationSec - 0.5) {
+      shortCutWhooshes.push(roundedCutSec);
     }
   }
   await mixDocumentaryCinemaAudio({

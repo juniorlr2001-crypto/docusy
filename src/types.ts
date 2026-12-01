@@ -103,6 +103,7 @@ export interface DocumentaryTopic {
 export interface DocumentaryScene {
   sceneNumber: number;
   visualType: BeatVisualType;
+  spokenBeatEs: string;
   visualPromptEn: string;
   videoSearchQueries: string[];
   pexelsFallbackQuery: string;
@@ -127,6 +128,7 @@ export interface DocumentaryChapter {
 export interface BridgeShortPlan {
   hookTitle: string;
   narrationEs: string;
+  shortBeats: BridgeShortBeat[];
   visualPromptsEn: string[];
   videoSearchQueries: string[];
   pexelsFallbackQueries: string[];
@@ -138,7 +140,16 @@ export interface BridgeShortPlan {
   hashtags: string[];
 }
 
+export interface BridgeShortBeat {
+  spokenBeatEs: string;
+  visualType: BeatVisualType;
+  visualPromptEn: string;
+  videoSearchQueries: string[];
+  mapSpec?: MapSpec;
+}
+
 export interface DocumentaryScript {
+  visualAlignmentVersion: number;
   topicId: string;
   slug: string;
   category: TopicCategory;

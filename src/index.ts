@@ -34,6 +34,22 @@ function parseArg(flag: string): string | undefined {
   return found ? found.slice(prefix.length) : undefined;
 }
 
+function hasCurrentVisualAlignment(script: any): boolean {
+  return script?.visualAlignmentVersion === 2
+    && Array.isArray(script.chapters)
+    && script.chapters.length > 0
+    && script.chapters.every((chapter: any) =>
+      Array.isArray(chapter.scenes) && chapter.scenes.length > 0
+      && chapter.scenes.every((scene: any) => typeof scene.spokenBeatEs === 'string' && scene.spokenBeatEs.trim())
+    )
+    && Array.isArray(script.bridgeShort?.shortBeats)
+    && script.bridgeShort.shortBeats.length === 11
+    && script.bridgeShort.shortBeats.every((beat: any) =>
+      typeof beat.spokenBeatEs === 'string' && beat.spokenBeatEs.trim()
+      && Array.isArray(beat.videoSearchQueries) && beat.videoSearchQueries.length > 0
+    );
+}
+
 function computeMediaTelemetry(
   assets: CuratedBeatAsset[],
   durationSec: number
@@ -114,8 +130,16 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
   const scriptPath = path.join(outDir, 'script.json');
   let script: DocumentaryScript;
   if (fs.existsSync(scriptPath) && !process.argv.includes('--fresh')) {
-    console.log(`[Pipeline] ♻️ Reutilizando guion guardado: ${scriptPath}`);
-    script = JSON.parse(fs.readFileSync(scriptPath, 'utf-8'));
+    const savedScript = JSON.parse(fs.readFileSync(scriptPath, 'utf-8'));
+    if (hasCurrentVisualAlignment(savedScript)) {
+      console.log(`[Pipeline] ♻️ Reutilizando guion visual sincronizado: ${scriptPath}`);
+      script = savedScript;
+    } else {
+      console.log('[Pipeline] ♻️ El guion guardado no tiene beats visuales sincronizados; se volverá a generar.');
+      script = await generateDocumentaryScript(topic, { quickMode, creativePlan });
+      script.slug = episodeSlug;
+      fs.writeFileSync(scriptPath, JSON.stringify(script, null, 2), 'utf-8');
+    }
   } else {
     script = await generateDocumentaryScript(topic, { quickMode, creativePlan });
     script.slug = episodeSlug;
@@ -186,7 +210,6 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
   const shortAssets = await curator.curateBridgeShortAssets({
     script,
     workDir,
-    existingBeatAssets: allCuratedArr,
   });
 
   // 6. Guarantee a genuine high-contrast photographic 16:9 Thumbnail (uses curated AI/archival/HD video frame if Step 5 hit quota!)

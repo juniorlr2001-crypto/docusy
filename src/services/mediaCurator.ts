@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { createHash } from 'crypto';
 import sharp from 'sharp';
 import { CONFIG } from '../config.js';
 import { CuratedBeatAsset, DocumentaryScene, DocumentaryScript, DocumentaryTopic } from '../types.js';
@@ -26,50 +27,9 @@ const DEFAULT_BLACKLIST_WORDS = new Set([
   'grinder', 'welding', 'workshop', 'laundry', 'washing', 'graffiti', 'hello', 'programming', 'coding', 'hacker',
 ]);
 
-const MOOD_ATMOSPHERE_VIDEO_QUERIES: Record<string, string[]> = {
-  survival: [
-    'ocean waves',
-    'storm clouds',
-    'heavy rain',
-    'misty mountains',
-    'dark forest',
-    'lightning storm',
-    'sea twilight',
-    'fog aerial',
-  ],
-  tension: [
-    'storm clouds',
-    'dark rain',
-    'radar screen',
-    'smoke shadows',
-    'thunderstorm lightning',
-    'control room',
-    'satellite space',
-    'clock ticking',
-    'red light',
-    'dark corridor',
-  ],
-  mystery: [
-    'fog forest',
-    'night sky',
-    'lighthouse storm',
-    'moon clouds',
-    'abandoned building',
-    'underwater light',
-    'misty sea',
-    'dark shadows',
-  ],
-  awe: [
-    'earth space',
-    'milky way',
-    'underwater ocean',
-    'glacier ice',
-    'aurora borealis',
-    'clouds sunset',
-    'stars timelapse',
-    'volcano night',
-  ],
-};
+function contentCacheKey(parts: string[]): string {
+  return createHash('sha1').update(parts.join('\n')).digest('hex').slice(0, 10);
+}
 
 export class EpisodeMediaCurator {
   private usedVideoIds = new Set<string>();
@@ -107,7 +67,7 @@ export class EpisodeMediaCurator {
     const targetW = params.aspect === '16:9' ? 1920 : 1080;
     const targetH = params.aspect === '16:9' ? 1080 : 1920;
     const imageSize = params.aspect === '16:9' ? 'landscape_16_9' : 'portrait_16_9';
-    const fullPrompt = `${params.promptEn}. ${params.styleGuideEn}. Shot on 70mm feature-film cinema camera, authentic natural lighting matching the scene environment and era, volumetric atmospheric depth, ultra crisp focus, NO text, NO letters, NO watermarks.`;
+    const fullPrompt = `${params.promptEn}. ${params.styleGuideEn}. Natural documentary still, available light matching the real location and era, restrained color grading, subtle film grain, physically plausible details. Use a scientifically accurate 3D cutaway only for an unfilmable internal process. Avoid glossy synthetic CGI, neon effects, and decorative symbols. NO text, NO letters, NO watermarks.`;
 
     try {
       const model = CONFIG.FAL_IMAGE_MODEL || 'fal-ai/flux/dev';
@@ -263,30 +223,27 @@ export class EpisodeMediaCurator {
   private scoreCandidate(slugOrTags: string, query: string): number {
     const cleanText = slugOrTags.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
     const textTokens = new Set(cleanText.split(/\s+/).filter(Boolean));
+    const stopTokens = new Set([
+      'the', 'and', 'for', 'with', 'from', 'into', 'over', 'under', 'near', 'dark', 'slow',
+      'motion', 'view', 'close', 'shot', 'video', 'clip', 'scene', 'background', 'cinematic',
+    ]);
     const queryTokens = query
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, ' ')
       .split(/\s+/)
-      .filter(w => w.length >= 3);
+      .filter((w, index, all) => w.length >= 3 && !stopTokens.has(w) && all.indexOf(w) === index);
 
-    // Reject blacklisted stock cliches unless explicitly requested by the beat query
+    if (queryTokens.length === 0) return -1;
     for (const bad of DEFAULT_BLACKLIST_WORDS) {
       if (textTokens.has(bad) && !queryTokens.includes(bad)) {
         return -1000;
       }
     }
 
-    let score = 0;
-    for (const q of queryTokens) {
-      if (textTokens.has(q)) score += 10;
-      else if (cleanText.includes(q)) score += 5;
-    }
-
-    // Small bonus for cinematic atmosphere descriptors
-    for (const bonus of ['aerial', 'dark', 'storm', 'night', 'fog', 'mist', 'dramatic', 'slow', 'clouds', 'waves', 'ocean', 'space', 'cinematic']) {
-      if (textTokens.has(bonus)) score += 2;
-    }
-    return score;
+    const matched = queryTokens.filter(token => textTokens.has(token)).length;
+    const requiredMatches = Math.min(2, Math.ceil(queryTokens.length * 0.6));
+    if (matched < requiredMatches) return -1;
+    return matched * 12 + (matched / queryTokens.length) * 5;
   }
 
   /**
@@ -502,7 +459,7 @@ export class EpisodeMediaCurator {
   }
 
   /**
-   * Fetches a curated HD moving video clip using the beat's ordered queries + mood atmosphere fallback.
+   * Fetches a curated HD moving video clip using only queries tied to the spoken beat.
    */
   async fetchCuratedVideoClip(params: {
     queries: string[];
@@ -532,8 +489,7 @@ export class EpisodeMediaCurator {
         else expanded.push(words.slice(0, 2).join(' '));
       }
     }
-    const moodFallbacks = MOOD_ATMOSPHERE_VIDEO_QUERIES[params.mood] || MOOD_ATMOSPHERE_VIDEO_QUERIES.mystery;
-    const allQueries = Array.from(new Set([...expanded, ...moodFallbacks].map(q => q.trim()).filter(Boolean)));
+    const allQueries = Array.from(new Set(expanded.map(q => q.trim()).filter(Boolean)));
 
     for (const q of allQueries) {
       const pex = await this.tryPexelsVideo(q, params.aspect, params.outPath);
@@ -581,9 +537,9 @@ export class EpisodeMediaCurator {
       ? 'wide 16:9 horizontal cinema framing, main focal subject positioned on the right side of the frame'
       : 'vertical 9:16 portrait framing';
     const lightingCue = params.ignoreBudget
-      ? 'authentic 70mm IMAX documentary poster lighting, crisp rim light on right-side subject, dark atmospheric negative space on the left for typography, natural realistic skin texture, high contrast, NO cartoon look'
-      : `${params.styleGuideEn}, 35mm documentary photography, volumetric cinematic lighting`;
-    const fullPrompt = `${params.promptEn}. ${lightingCue}, ${aspectCue}, ultra sharp 8k detail, NO text, NO letters, NO watermark, NO logos.`;
+      ? 'natural documentary poster lighting, authentic available light, restrained colors, physically plausible subject detail, NO cartoon look'
+      : `${params.styleGuideEn}, natural documentary still with restrained color grading and available light; use a precise scientific 3D cutaway only for an unfilmable internal process; avoid glossy synthetic surfaces, neon effects, and decorative symbols`;
+    const fullPrompt = `${params.promptEn}. ${lightingCue}, ${aspectCue}, clear subject detail, NO text, NO letters, NO watermark, NO logos.`;
 
     const maxAttempts = params.ignoreBudget ? 3 : 1;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
@@ -663,13 +619,22 @@ export class EpisodeMediaCurator {
    * Downloads and frames a genuine archival Wikipedia/Wikimedia image as documentary evidence.
    */
   async tryFetchArchivalImage(params: {
+    queries: string[];
     aspect: '16:9' | '9:16';
     outPath: string;
   }): Promise<{ path: string; provider: string } | null> {
     if (fs.existsSync(params.outPath) && fs.statSync(params.outPath).size > 15_000) {
       return { path: params.outPath, provider: 'cache-archival' };
     }
-    const next = this.archivalPool.find(a => !this.usedArchivalUrls.has(a.url));
+    const ranked = this.archivalPool
+      .filter(candidate => !this.usedArchivalUrls.has(candidate.url))
+      .map(candidate => ({
+        candidate,
+        score: Math.max(0, ...params.queries.map(query => this.scoreCandidate(candidate.title, query))),
+      }))
+      .filter(item => item.score >= 8)
+      .sort((a, b) => b.score - a.score);
+    const next = ranked[0]?.candidate;
     if (!next) return null;
     this.usedArchivalUrls.add(next.url);
 
@@ -759,11 +724,13 @@ export class EpisodeMediaCurator {
   }): Promise<CuratedBeatAsset> {
     const { scene, script, workDir } = params;
     const pad = String(scene.sceneNumber).padStart(2, '0');
-    const vidOut = path.join(workDir, 'videos_16x9', `beat_${pad}.mp4`);
-    const imgOut = path.join(workDir, 'scenes_16x9', `beat_${pad}.jpg`);
+    const cacheKey = contentCacheKey([scene.spokenBeatEs, scene.visualPromptEn, ...(scene.videoSearchQueries || [])]);
+    const vidOut = path.join(workDir, 'videos_16x9', `beat_${pad}_${cacheKey}.mp4`);
+    const imgOut = path.join(workDir, 'scenes_16x9', `beat_${pad}_${cacheKey}.jpg`);
     const queries = scene.videoSearchQueries?.length
       ? scene.videoSearchQueries
-      : [scene.pexelsFallbackQuery].filter(Boolean);
+      : [];
+    const exactVisualPrompt = `Documentary subject: ${script.youtubeTitle}. Spoken beat: ${scene.spokenBeatEs}. Specific visual evidence: ${scene.visualPromptEn}`;
 
     // 1. Animated Geographic Map (100% programmatic, $0, zero quota!)
     if (scene.visualType === 'animated_map' && scene.mapSpec?.from) {
@@ -795,7 +762,7 @@ export class EpisodeMediaCurator {
 
     // 3. Genuine Archival Historical Evidence photo (Wikimedia Commons)
     if (scene.visualType === 'archival_evidence') {
-      const arch = await this.tryFetchArchivalImage({ aspect: '16:9', outPath: imgOut });
+      const arch = await this.tryFetchArchivalImage({ queries, aspect: '16:9', outPath: imgOut });
       if (arch) {
         return {
           sceneNumber: scene.sceneNumber,
@@ -833,7 +800,7 @@ export class EpisodeMediaCurator {
       }
 
       const ai = await this.tryGenerateHeroAiImage({
-        promptEn: scene.visualPromptEn,
+        promptEn: exactVisualPrompt,
         styleGuideEn: script.visualStyleGuideEn,
         aspect: '16:9',
         outPath: imgOut,
@@ -843,7 +810,7 @@ export class EpisodeMediaCurator {
         if (ai.imageUrl && CONFIG.FAL_KEY && this.aiVideosGenerated < CONFIG.MAX_AI_VIDEO_CLIPS_PER_EPISODE) {
           const i2v = await this.tryFalImageToVideo({
             imageUrl: ai.imageUrl,
-            motionPromptEn: scene.visualPromptEn,
+            motionPromptEn: exactVisualPrompt,
             aspect: '16:9',
             outPath: aiVidOut,
           });
@@ -896,7 +863,7 @@ export class EpisodeMediaCurator {
 
     // Last-resort AI image or atmospheric backdrop (still NEVER random unvetted stock photos)
     const aiLast = await this.tryGenerateHeroAiImage({
-      promptEn: scene.visualPromptEn,
+      promptEn: exactVisualPrompt,
       styleGuideEn: script.visualStyleGuideEn,
       aspect: '16:9',
       outPath: imgOut,
@@ -927,44 +894,30 @@ export class EpisodeMediaCurator {
   async curateBridgeShortAssets(params: {
     script: DocumentaryScript;
     workDir: string;
-    existingBeatAssets?: CuratedBeatAsset[];
   }): Promise<CuratedBeatAsset[]> {
-    const { script, workDir, existingBeatAssets = [] } = params;
-    const vidQueries = script.bridgeShort.videoSearchQueries?.length
-      ? script.bridgeShort.videoSearchQueries
-      : script.bridgeShort.pexelsFallbackQueries || [];
-    const prompts = script.bridgeShort.visualPromptsEn || [];
-    const totalSlots = Math.max(14, Math.min(16, Math.max(vidQueries.length, 15)));
-
-    const reusableVideos = existingBeatAssets.filter(
-      a => a.mediaKind === 'video' && a.filePath && fs.existsSync(a.filePath)
-    );
-    const reusableImages = existingBeatAssets.filter(
-      a => a.mediaKind === 'image' && a.filePath && fs.existsSync(a.filePath) && !a.provider.includes('procedural')
-    );
-
+    const { script, workDir } = params;
     const assets: CuratedBeatAsset[] = [];
-    for (let i = 0; i < totalSlots; i++) {
+    for (let i = 0; i < script.bridgeShort.shortBeats.length; i++) {
+      const beat = script.bridgeShort.shortBeats[i];
       const slotNum = i + 1;
-      const vidOut = path.join(workDir, 'videos_9x16', `short_vid_${slotNum}.mp4`);
-      const imgOut = path.join(workDir, 'scenes_9x16', `short_scene_${slotNum}.jpg`);
+      const cacheKey = contentCacheKey([beat.spokenBeatEs, beat.visualPromptEn, ...beat.videoSearchQueries]);
+      const vidOut = path.join(workDir, 'videos_9x16', `short_vid_${slotNum}_${cacheKey}.mp4`);
+      const imgOut = path.join(workDir, 'scenes_9x16', `short_scene_${slotNum}_${cacheKey}.jpg`);
+      const exactVisualPrompt = `Documentary subject: ${script.youtubeTitle}. Spoken beat: ${beat.spokenBeatEs}. Specific visual evidence: ${beat.visualPromptEn}`;
 
-      // Place vertical animated map at slot 3 (~5.5s in) if mapSpec exists!
-      if (i === 2 && (script.bridgeShort.mapSpec?.from || script.primaryMapSpec?.from)) {
+      if (beat.visualType === 'animated_map' && (beat.mapSpec?.from || script.bridgeShort.mapSpec?.from || script.primaryMapSpec?.from)) {
         assets.push({
           sceneNumber: slotNum,
           mediaKind: 'animated_map',
           provider: 'motion-graphics-map',
-          mapSpec: script.bridgeShort.mapSpec || script.primaryMapSpec,
+          mapSpec: beat.mapSpec || script.bridgeShort.mapSpec || script.primaryMapSpec,
         });
         continue;
       }
 
-      // Slot 1 (0.0s opening hook) or Slot 7 (mid-point reveal): try vertical AI hero or archival image
-      if ((i === 0 && prompts[0]) || (i === 6 && prompts[1])) {
-        const promptToUse = i === 0 ? prompts[0] : prompts[1];
+      if (beat.visualType === 'ai_cinema') {
         const aiHook = await this.tryGenerateHeroAiImage({
-          promptEn: promptToUse,
+          promptEn: exactVisualPrompt,
           styleGuideEn: script.visualStyleGuideEn,
           aspect: '9:16',
           outPath: imgOut,
@@ -980,22 +933,8 @@ export class EpisodeMediaCurator {
         }
       }
 
-      // For odd rapid-cut B-roll slots after slot 5, interleave already-downloaded HD moving video beats for speed + variety
-      if (i >= 5 && i % 2 === 1 && reusableVideos.length > 0) {
-        const picked = reusableVideos[(i * 3) % reusableVideos.length];
-        assets.push({
-          sceneNumber: slotNum,
-          mediaKind: 'video',
-          filePath: picked.filePath,
-          durationSec: picked.durationSec,
-          provider: `reused-hd:${picked.provider}`,
-        });
-        continue;
-      }
-
-      const q = vidQueries[i % Math.max(1, vidQueries.length)] || 'dark stormy ocean waves';
       const vid = await this.fetchCuratedVideoClip({
-        queries: [q],
+        queries: beat.videoSearchQueries,
         mood: script.mood,
         aspect: '9:16',
         outPath: vidOut,
@@ -1009,31 +948,19 @@ export class EpisodeMediaCurator {
           durationSec: vid.durationSec,
           provider: vid.provider,
         });
-      } else if (reusableVideos.length > 0) {
-        const picked = reusableVideos[i % reusableVideos.length];
-        assets.push({
-          sceneNumber: slotNum,
-          mediaKind: 'video',
-          filePath: picked.filePath,
-          durationSec: picked.durationSec,
-          provider: `reused-hd:${picked.provider}`,
-        });
-      } else if (reusableImages.length > 0) {
-        const picked = reusableImages[i % reusableImages.length];
-        assets.push({
-          sceneNumber: slotNum,
-          mediaKind: 'image',
-          filePath: picked.filePath,
-          provider: `reused-img:${picked.provider}`,
-        });
       } else {
-        const fallbackImg = await this.generateDarkProceduralBackdrop(imgOut, '9:16');
-        assets.push({
-          sceneNumber: slotNum,
-          mediaKind: 'image',
-          filePath: fallbackImg,
-          provider: 'procedural-backdrop',
+        const aiFallback = await this.tryGenerateHeroAiImage({
+          promptEn: exactVisualPrompt,
+          styleGuideEn: script.visualStyleGuideEn,
+          aspect: '9:16',
+          outPath: imgOut,
         });
+        if (aiFallback) {
+          assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: aiFallback.path, provider: aiFallback.provider });
+        } else {
+          const fallbackImg = await this.generateDarkProceduralBackdrop(imgOut, '9:16');
+          assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: fallbackImg, provider: 'procedural-backdrop' });
+        }
       }
     }
 
