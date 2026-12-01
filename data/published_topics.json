@@ -19,7 +19,8 @@
     "tormenta-solar-carrington-1859",
     "vasili-arkhipov-submarino-b59",
     "aron-ralston-127-horas",
-    "mary-celeste-barco-fantasma"
+    "mary-celeste-barco-fantasma",
+    "cueva-movile-aislada-5-millones-anios"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -44,7 +45,8 @@
     "tormenta_solar_de_1859",
     "vasili_arjipov",
     "aron_ralston",
-    "mary_celeste"
+    "mary_celeste",
+    "cueva_de_movile"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -67,9 +69,10 @@
     "el_dia_que_el_cielo_ardio_en_todo_el_planeta_que_pasaria_si_el_evento_carrington_ocurriera_hoy",
     "el_oficial_encerrado_en_un_submarino_sin_oxigeno_que_se_nego_a_disparar_un_torpedo_nuclear",
     "atrapado_127_horas_en_el_fondo_de_un_canon_sin_que_nadie_supiera_donde_estaba",
-    "el_barco_encontrado_intacto_en_mitad_del_atlantico_sin_un_solo_tripulante_a_bordo"
+    "el_barco_encontrado_intacto_en_mitad_del_atlantico_sin_un_solo_tripulante_a_bordo",
+    "la_cueva_sellada_durante_5_5_millones_de_anos_con_una_atmosfera_toxica_y_criaturas_que_jamas_vieron_el_sol"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "ciencia_extrema",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -210,6 +213,13 @@
       "wikiTitleEs": "Mary_Celeste",
       "titleSeed": "El barco encontrado intacto en mitad del Atlántico sin un solo tripulante a bordo",
       "usedAt": "2026-12-01T16:30:53.022Z"
+    },
+    {
+      "id": "cueva-movile-aislada-5-millones-anios",
+      "category": "ciencia_extrema",
+      "wikiTitleEs": "Cueva_de_Movile",
+      "titleSeed": "La cueva sellada durante 5.5 millones de años con una atmósfera tóxica y criaturas que jamás vieron el sol",
+      "usedAt": "2026-12-01T21:29:50.051Z"
     }
   ]
 }
