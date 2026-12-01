@@ -18,7 +18,8 @@
     "milagro-de-los-andes-1972",
     "tormenta-solar-carrington-1859",
     "vasili-arkhipov-submarino-b59",
-    "aron-ralston-127-horas"
+    "aron-ralston-127-horas",
+    "mary-celeste-barco-fantasma"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -42,7 +43,8 @@
     "accidente_del_avion_571_de_la_fuerza_aerea_uruguaya",
     "tormenta_solar_de_1859",
     "vasili_arjipov",
-    "aron_ralston"
+    "aron_ralston",
+    "mary_celeste"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -64,9 +66,10 @@
     "72_dias_a_4_000_metros_bajo_cero_como_sobrevivieron_al_accidente_de_los_andes_cuando_el_mundo_los_dio_por_muertos",
     "el_dia_que_el_cielo_ardio_en_todo_el_planeta_que_pasaria_si_el_evento_carrington_ocurriera_hoy",
     "el_oficial_encerrado_en_un_submarino_sin_oxigeno_que_se_nego_a_disparar_un_torpedo_nuclear",
-    "atrapado_127_horas_en_el_fondo_de_un_canon_sin_que_nadie_supiera_donde_estaba"
+    "atrapado_127_horas_en_el_fondo_de_un_canon_sin_que_nadie_supiera_donde_estaba",
+    "el_barco_encontrado_intacto_en_mitad_del_atlantico_sin_un_solo_tripulante_a_bordo"
   ],
-  "lastCategory": "supervivencia",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -200,6 +203,13 @@
       "wikiTitleEs": "Aron_Ralston",
       "titleSeed": "Atrapado 127 horas en el fondo de un cañón sin que nadie supiera dónde estaba",
       "usedAt": "2026-11-29T21:19:18.446Z"
+    },
+    {
+      "id": "mary-celeste-barco-fantasma",
+      "category": "misterios",
+      "wikiTitleEs": "Mary_Celeste",
+      "titleSeed": "El barco encontrado intacto en mitad del Atlántico sin un solo tripulante a bordo",
+      "usedAt": "2026-12-01T16:30:53.022Z"
     }
   ]
 }
