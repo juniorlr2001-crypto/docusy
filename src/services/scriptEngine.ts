@@ -142,7 +142,7 @@ function sanitizeMobileTitle(rawTitle: string, fallback: string): string {
   return title.slice(0, 72).trim();
 }
 
-async function callGeminiJson(prompt: string): Promise<any> {
+async function callGeminiJson<T = any>(prompt: string, validate?: (raw: any) => T): Promise<T> {
   if (!CONFIG.GEMINI_API_KEY) {
     throw new Error('Falta DOCU_GEMINI_API_KEY (o GEMINI_API_KEY) en .env para redactar el guion documental.');
   }
@@ -150,9 +150,9 @@ async function callGeminiJson(prompt: string): Promise<any> {
   const models = [
     'gemini-3.5-flash',
     'gemini-3.5-flash-lite',
-    'gemini-2.5-flash',
-    'gemini-2.5-flash-lite',
-    'gemini-2.0-flash',
+    'gemini-3.1-flash-lite',
+    'gemini-3.8-flash',
+    'gemini-flash-lite-latest',
   ];
   let lastError = '';
 
@@ -177,7 +177,7 @@ async function callGeminiJson(prompt: string): Promise<any> {
               responseMimeType: 'application/json',
             },
           }),
-          signal: AbortSignal.timeout(120_000),
+          signal: AbortSignal.timeout(90_000),
         });
 
         if (!res.ok) {
@@ -202,8 +202,9 @@ async function callGeminiJson(prompt: string): Promise<any> {
         }
 
         const parsed = extractJsonObject(text);
+        const result = validate ? validate(parsed) : (parsed as T);
         console.log(`[ScriptEngine] ✅ Guion + storyboard IMAX v2.5 generado con ${model} (${text.length} chars).`);
-        return parsed;
+        return result;
       } catch (err: any) {
         lastError = `${model}: ${err?.message || err}`;
         console.warn(`[ScriptEngine] ⚠️ ${lastError}`);
@@ -353,10 +354,11 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
   }
 }`;
 
-  const raw = await callGeminiJson(prompt);
-
-  if (!Array.isArray(raw?.chapters) || raw.chapters.length === 0) {
-    throw new Error('Gemini no devolvió capítulos válidos en el guion.');
+  const normalizeScript = (raw: any): DocumentaryScript => {
+  if (!Array.isArray(raw?.chapters) || raw.chapters.length < chapterCount) {
+    throw new Error(
+      `Gemini devolvió ${Array.isArray(raw?.chapters) ? raw.chapters.length : 0}/${chapterCount} capítulos válidos en el guion.`
+    );
   }
 
   const primaryMapSpec = sanitizeMapSpec(raw.primaryMapSpec);
@@ -400,7 +402,13 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
         ? src.videoSearchQueries.map((q: any) => String(q).trim()).filter(Boolean)
         : [];
       const fallbackQ = String(src.pexelsFallbackQuery || rawQueries[0] || '').trim();
-      const videoSearchQueries = rawQueries.slice(0, 3);
+      const visualPromptEn = String(
+        src.visualPromptEn ||
+            `${topic.visualTheme}, natural documentary still photography, physically plausible composition, authentic available light, restrained color grading, subtle film grain, no text, no watermark`
+      ).trim();
+      const videoSearchQueries = rawQueries.length > 0
+        ? rawQueries.slice(0, 3)
+        : [fallbackQ || topic.visualTheme.split(/[\s,]+/).filter(w => w.length > 3).slice(0, 2).join(' ') || 'historical documentary'];
       const spokenBeatEs = String(src.spokenBeatEs || '')
         .replace(/\[[^\]]*\]/g, '')
         .replace(/\*\*|\*|##|#/g, '')
@@ -415,12 +423,9 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
         sceneNumber: globalScene++,
         visualType: vType,
         spokenBeatEs,
-        visualPromptEn: String(
-          src.visualPromptEn ||
-              `${topic.visualTheme}, natural documentary still photography, physically plausible composition, authentic available light, restrained color grading, subtle film grain, no text, no watermark`
-        ).trim(),
+        visualPromptEn,
         videoSearchQueries,
-        pexelsFallbackQuery: fallbackQ,
+        pexelsFallbackQuery: fallbackQ || videoSearchQueries[0],
         cameraMotion: motion,
         subtitleCue: String(src.subtitleCue || ch.chapterTitle || '').trim().slice(0, 80),
         locationStamp: src.locationStamp ? String(src.locationStamp).trim().slice(0, 50) : undefined,
@@ -441,7 +446,8 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
       mapsAssigned++;
     }
 
-    const cleanNarration = String(ch.narrationEs || '')
+    const spokenParts = scenes.map(scene => scene.spokenBeatEs).filter(Boolean);
+    let cleanNarration = String(ch.narrationEs || spokenParts.join(' ') || '')
       .replace(/\[[^\]]*\]/g, '')
       .replace(/\*\*|\*|##|#/g, '')
       .replace(/\s+/g, ' ')
@@ -453,8 +459,12 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
       .replace(/[^a-z0-9]+/g, ' ')
       .trim();
     const normalizedNarration = normalizeForMatch(cleanNarration);
-    const normalizedSceneNarration = normalizeForMatch(scenes.map(scene => scene.spokenBeatEs).join(' '));
-    if (!normalizedSceneNarration || normalizedSceneNarration !== normalizedNarration) {
+    const normalizedSceneNarration = normalizeForMatch(spokenParts.join(' '));
+    if (
+      spokenParts.length !== scenes.length ||
+      !normalizedSceneNarration ||
+      normalizedSceneNarration !== normalizedNarration
+    ) {
       const narrationWords = cleanNarration.split(/\s+/).filter(Boolean);
       if (narrationWords.length < scenes.length) {
         throw new Error(`El capítulo ${chIdx + 1} no tiene suficiente narración para sincronizar sus escenas.`);
@@ -481,6 +491,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
         `[ScriptEngine] Los fragmentos narrados del capítulo ${chIdx + 1} no coincidían exactamente; se redistribuyó la narración original en orden entre las escenas.`
       );
     }
+    cleanNarration = scenes.map(scene => scene.spokenBeatEs).join(' ').replace(/\s+/g, ' ').trim();
     const totalSceneWords = scenes.reduce(
       (total, scene) => total + scene.spokenBeatEs.split(/\s+/).filter(Boolean).length,
       0
@@ -503,21 +514,143 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
 
   const rawShort = raw.bridgeShort || {};
   const rawShortBeats: any[] = Array.isArray(rawShort.shortBeats) ? rawShort.shortBeats : [];
-  const shortBeats = rawShortBeats.slice(0, 11).map((beat: any) => ({
-    spokenBeatEs: String(beat?.spokenBeatEs || '')
-      .replace(/\[[^\]]*\]/g, '')
-      .replace(/\*\*|\*/g, '')
-      .replace(/\s+/g, ' ')
-      .trim(),
-    visualType: (['video_broll', 'ai_cinema', 'animated_map'].includes(beat?.visualType)
-      ? beat.visualType
-      : 'video_broll') as 'video_broll' | 'ai_cinema' | 'animated_map',
-    visualPromptEn: String(beat?.visualPromptEn || '').trim(),
-    videoSearchQueries: Array.isArray(beat?.videoSearchQueries)
+  const shortQueryFallbacks: string[] = [
+    ...(Array.isArray(rawShort.videoSearchQueries) ? rawShort.videoSearchQueries : []),
+    ...(Array.isArray(rawShort.pexelsFallbackQueries) ? rawShort.pexelsFallbackQueries : []),
+    ...normalizedChapters.flatMap((c: any) => c.scenes.map((sc: any) => sc.videoSearchQueries?.[0])),
+  ]
+    .map((query: any) => String(query || '').trim())
+    .filter(Boolean);
+  const shortPromptFallbacks: string[] = [
+    ...(Array.isArray(rawShort.visualPromptsEn) ? rawShort.visualPromptsEn : []),
+    ...normalizedChapters.flatMap((c: any) => c.scenes.map((sc: any) => sc.visualPromptEn)),
+  ]
+    .map((p: any) => String(p || '').trim())
+    .filter(Boolean);
+
+  const shortBeats = rawShortBeats.slice(0, 11).map((beat: any, index: number) => {
+    const videoSearchQueries = Array.isArray(beat?.videoSearchQueries)
       ? beat.videoSearchQueries.map((query: any) => String(query).trim()).filter(Boolean).slice(0, 3)
-      : [],
-    mapSpec: sanitizeMapSpec(beat?.mapSpec) || undefined,
-  }));
+      : [];
+    if (videoSearchQueries.length === 0) {
+      const fb = shortQueryFallbacks[index % Math.max(1, shortQueryFallbacks.length)];
+      if (fb) videoSearchQueries.push(fb);
+    }
+    const visualPromptEn =
+      String(beat?.visualPromptEn || '').trim() ||
+      shortPromptFallbacks[index % Math.max(1, shortPromptFallbacks.length)] ||
+      `${topic.visualTheme}, natural documentary still photography, no text, no watermark`;
+
+    return {
+      spokenBeatEs: String(beat?.spokenBeatEs || '')
+        .replace(/\[[^\]]*\]/g, '')
+        .replace(/\*\*|\*/g, '')
+        .replace(/\s+/g, ' ')
+        .trim(),
+      visualType: (['video_broll', 'ai_cinema', 'animated_map'].includes(beat?.visualType)
+        ? beat.visualType
+        : 'video_broll') as 'video_broll' | 'ai_cinema' | 'animated_map',
+      visualPromptEn,
+      videoSearchQueries,
+      mapSpec: sanitizeMapSpec(beat?.mapSpec) || undefined,
+    };
+  });
+
+  const cleanShortNarration = (text: string) => text
+    .replace(/\[[^\]]*\]/g, '')
+    .replace(/\*\*|\*|##|#/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const rawShortNarration = cleanShortNarration(String(rawShort.narrationEs || ''));
+
+  while (shortBeats.length < 11) {
+    if (shortBeats.length >= 6) {
+      let splitIdx = 0;
+      let maxWords = -1;
+      for (let i = 0; i < shortBeats.length; i++) {
+        const wc = shortBeats[i].spokenBeatEs.split(/\s+/).filter(Boolean).length;
+        if (wc > maxWords) {
+          maxWords = wc;
+          splitIdx = i;
+        }
+      }
+      const target = shortBeats[splitIdx];
+      const words = target.spokenBeatEs.split(/\s+/).filter(Boolean);
+      const mid = Math.max(1, Math.floor(words.length / 2));
+      const firstHalf = { ...target, spokenBeatEs: words.slice(0, mid).join(' ') };
+      const secondHalf = {
+        ...target,
+        spokenBeatEs: words.slice(mid).join(' '),
+        videoSearchQueries: [...target.videoSearchQueries],
+      };
+      shortBeats.splice(splitIdx, 1, firstHalf, secondHalf);
+    } else {
+      const idx = shortBeats.length;
+      shortBeats.push({
+        spokenBeatEs: '',
+        visualType: 'video_broll',
+        visualPromptEn:
+          shortPromptFallbacks[idx % Math.max(1, shortPromptFallbacks.length)] ||
+          `${topic.visualTheme}, natural documentary still photography, no text, no watermark`,
+        videoSearchQueries: [
+          shortQueryFallbacks[idx % Math.max(1, shortQueryFallbacks.length)] || 'historical archive footage',
+        ],
+        mapSpec: undefined,
+      });
+    }
+  }
+
+  const beatShortNarration = shortBeats.map(beat => beat.spokenBeatEs).filter(Boolean).join(' ').trim();
+  const rawShortWordCount = rawShortNarration.split(/\s+/).filter(Boolean).length;
+  const beatShortWordCount = beatShortNarration.split(/\s+/).filter(Boolean).length;
+  const safeMinW = Math.max(32, shortMinW - 20);
+  const safeMaxW = Math.min(105, shortMaxW + 25);
+  const shortNarrationSource = rawShortWordCount >= shortMinW && rawShortWordCount <= shortMaxW
+    ? rawShortNarration
+    : beatShortWordCount >= shortMinW && beatShortWordCount <= shortMaxW
+      ? beatShortNarration
+      : rawShortWordCount >= safeMinW && rawShortWordCount <= safeMaxW
+        ? rawShortNarration
+        : beatShortWordCount >= safeMinW && beatShortWordCount <= safeMaxW
+          ? beatShortNarration
+          : rawShortNarration || beatShortNarration;
+  const sourceShortWords = shortNarrationSource.split(/\s+/).filter(Boolean);
+  const normalizeShortText = (text: string) => text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+  const sourceShortWordCount = sourceShortWords.length;
+  const shortNarrationMatchesBeats =
+    normalizeShortText(beatShortNarration) === normalizeShortText(shortNarrationSource) &&
+    shortBeats.every(b => b.spokenBeatEs.length > 0);
+
+  if (!shortNarrationMatchesBeats && sourceShortWordCount >= 11) {
+    const beatWeights = shortBeats.map(beat => Math.max(1, beat.spokenBeatEs.split(/\s+/).filter(Boolean).length));
+    const totalBeatWeight = beatWeights.reduce((total, weight) => total + weight, 0);
+    let wordOffset = 0;
+    let cumulativeWeight = 0;
+
+    for (let beatIndex = 0; beatIndex < shortBeats.length; beatIndex++) {
+      cumulativeWeight += beatWeights[beatIndex];
+      const remainingBeats = shortBeats.length - beatIndex - 1;
+      const proportionalEnd = Math.round((cumulativeWeight / totalBeatWeight) * sourceShortWordCount);
+      const wordEnd = beatIndex === shortBeats.length - 1
+        ? sourceShortWordCount
+        : Math.min(
+            sourceShortWordCount - remainingBeats,
+            Math.max(wordOffset + 1, proportionalEnd)
+          );
+      shortBeats[beatIndex].spokenBeatEs = sourceShortWords.slice(wordOffset, wordEnd).join(' ');
+      wordOffset = wordEnd;
+    }
+
+    console.warn(
+      '[ScriptEngine] Los fragmentos del Short no coincidían con su narración; se redistribuyó el texto original en orden entre los 11 visuales específicos.'
+    );
+  }
+
   const shortWordCount = shortBeats.reduce(
     (total, beat) => total + beat.spokenBeatEs.split(/\s+/).filter(Boolean).length,
     0
@@ -525,10 +658,17 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
   if (
     shortBeats.length !== 11 ||
     shortBeats.some(beat => !beat.spokenBeatEs || !beat.visualPromptEn || beat.videoSearchQueries.length === 0) ||
-    shortWordCount < shortMinW ||
-    shortWordCount > shortMaxW
+    shortWordCount < safeMinW ||
+    shortWordCount > safeMaxW
   ) {
-    throw new Error('El Short no devolvió 11 beats visuales sincronizados dentro del límite de palabras.');
+    throw new Error(
+      `El Short no devolvió 11 beats visuales sincronizados válidos (${shortBeats.length}/11, ${shortWordCount} palabras, rango seguro ${safeMinW}-${safeMaxW}).`
+    );
+  }
+  if (shortWordCount < shortMinW || shortWordCount > shortMaxW) {
+    console.warn(
+      `[ScriptEngine] ⚠️ Short con ${shortWordCount} palabras (objetivo ideal ${shortMinW}-${shortMaxW}); continuando dentro del rango seguro (${safeMinW}-${safeMaxW}).`
+    );
   }
   const shortNarration = shortBeats.map(beat => beat.spokenBeatEs).join(' ');
   const shortPrompts = shortBeats.map(beat => beat.visualPromptEn);
@@ -611,4 +751,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
         : ['#Documental', '#HistoriaReal', '#Supervivencia', '#Misterio', '#Shorts'],
     },
   };
+  };
+
+  return await callGeminiJson(prompt, normalizeScript);
 }
