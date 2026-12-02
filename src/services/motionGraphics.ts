@@ -533,66 +533,100 @@ export async function buildStatDossierOverlayPng(params: {
 
   const eyebrow = escXml((stat.eyebrow || 'DATO DOCUMENTADO').toUpperCase().slice(0, 38));
   const valueText = (stat.value || '').toUpperCase().slice(0, 22);
-  const labelLines = wrapLines((stat.label || '').toUpperCase(), isVertical ? 22 : 34, 2);
-  const detailLines = stat.detail ? wrapLines(stat.detail, isVertical ? 32 : 54, 2) : [];
+  const labelLines = wrapLines((stat.label || '').toUpperCase(), isVertical ? 26 : 40, 2);
+  const detailLines = stat.detail ? wrapLines(stat.detail, isVertical ? 36 : 56, 2) : [];
 
-  const cardW = isVertical ? width - 120 : 1220;
-  const cardH = isVertical ? 540 : 470;
-  const cardX = Math.round((width - cardW) / 2);
-  const cardY = Math.round((height - cardH) / 2);
+  // Sleek borderless editorial lower-left callout (leaves 80%+ of sharp moving footage unobstructed)
+  const padX = isVertical ? 76 : 112;
+  const textX = padX + 28;
+  const valFontSize = valueText.length <= 7
+    ? (isVertical ? 96 : 112)
+    : valueText.length <= 12
+      ? (isVertical ? 78 : 92)
+      : (isVertical ? 60 : 72);
 
-  const valFontSize = valueText.length <= 7 ? (isVertical ? 128 : 156) : valueText.length <= 12 ? (isVertical ? 96 : 122) : (isVertical ? 76 : 94);
-  const valY = cardY + (isVertical ? 235 : 225);
+  const labelStep = isVertical ? 38 : 40;
+  const detailStep = isVertical ? 30 : 30;
+  const blockH =
+    36 +
+    valFontSize * 0.92 +
+    22 +
+    labelLines.length * labelStep +
+    (detailLines.length > 0 ? 12 + detailLines.length * detailStep : 0);
+
+  const bottomSafe = isVertical ? 430 : 126;
+  const topY = Math.round(height - bottomSafe - blockH);
+  const eyebrowY = topY + 22;
+  const valY = eyebrowY + Math.round(valFontSize * 0.96) + 12;
+  const labelStartY = valY + 42;
+  const detailStartY = labelStartY + labelLines.length * labelStep + 8;
 
   const labelSvg = labelLines
     .map((line, i) =>
-      `<text x="${width / 2}" y="${valY + 74 + i * 48}" text-anchor="middle" fill="#FFFFFF" font-family="Arial Black, Segoe UI, sans-serif" font-size="${isVertical ? 34 : 38}" font-weight="900" letter-spacing="2">${escXml(line)}</text>`
+      outlinedSvgText({
+        x: textX,
+        y: labelStartY + i * labelStep,
+        text: line,
+        fontSize: isVertical ? 30 : 32,
+        fill: '#FFFFFF',
+        strokeColor: '#000000',
+        strokeWidth: 6,
+        anchor: 'start',
+        fontFamily: 'Arial Black, Segoe UI, sans-serif',
+        letterSpacing: 1.5,
+      })
     )
     .join('');
 
-  const detailStartY = valY + 74 + labelLines.length * 48 + 26;
   const detailSvg = detailLines
     .map((line, i) =>
-      `<text x="${width / 2}" y="${detailStartY + i * 34}" text-anchor="middle" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="${isVertical ? 25 : 26}" font-weight="600">${escXml(line)}</text>`
+      outlinedSvgText({
+        x: textX,
+        y: detailStartY + i * detailStep,
+        text: line,
+        fontSize: isVertical ? 22 : 23,
+        fill: '#E2E8F0',
+        strokeColor: '#000000',
+        strokeWidth: 4,
+        anchor: 'start',
+        fontFamily: 'Segoe UI, Arial, sans-serif',
+        letterSpacing: 0.4,
+      })
     )
     .join('');
 
+  const scrimY = Math.max(0, topY - 120);
   const svg = `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <radialGradient id="dimBg" cx="50%" cy="50%" r="70%">
-        <stop offset="0%" stop-color="#020617" stop-opacity="0.58"/>
-        <stop offset="100%" stop-color="#020617" stop-opacity="0.86"/>
-      </radialGradient>
+      <linearGradient id="calloutScrim" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#020617" stop-opacity="0.78"/>
+        <stop offset="55%" stop-color="#020617" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+      </linearGradient>
     </defs>
-    <rect width="${width}" height="${height}" fill="url(#dimBg)"/>
 
-    <!-- Glassmorphic dossier card -->
-    <rect x="${cardX}" y="${cardY}" width="${cardW}" height="${cardH}" rx="20" fill="#020617" fill-opacity="0.78" stroke="${accent.primary}" stroke-opacity="0.55" stroke-width="2.5"/>
+    <!-- Localized bottom gradient scrim only (no full-screen dimming box!) -->
+    <rect x="0" y="${scrimY}" width="${width}" height="${height - scrimY}" fill="url(#calloutScrim)"/>
 
-    <!-- Top glowing accent bar -->
-    <rect x="${width / 2 - 140}" y="${cardY + 34}" width="280" height="5" rx="2.5" fill="${accent.primary}"/>
-    <text x="${width / 2}" y="${cardY + 78}" text-anchor="middle" fill="${accent.primary}" font-family="Consolas, Segoe UI, monospace" font-size="22" font-weight="700" letter-spacing="5">${eyebrow}</text>
+    <!-- Sleek vertical editorial accent spine -->
+    <rect x="${padX}" y="${topY}" width="6" height="${Math.round(blockH)}" rx="3" fill="${accent.primary}"/>
 
-    <!-- Massive impact figure -->
+    <text x="${textX}" y="${eyebrowY}" text-anchor="start" fill="${accent.primary}" font-family="Consolas, Segoe UI, monospace" font-size="20" font-weight="700" letter-spacing="4">${eyebrow}</text>
+
     ${outlinedSvgText({
-      x: width / 2,
+      x: textX,
       y: valY,
       text: valueText,
       fontSize: valFontSize,
       fill: accent.primary,
       strokeColor: '#000000',
-      strokeWidth: 10,
-      letterSpacing: 3,
+      strokeWidth: 9,
+      anchor: 'start',
+      letterSpacing: 2,
     })}
-
-    <!-- Subtle horizontal divider -->
-    <line x1="${cardX + 120}" y1="${valY + 28}" x2="${cardX + cardW - 120}" y2="${valY + 28}" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>
 
     ${labelSvg}
     ${detailSvg}
-
-    <!-- Minimalist dossier corner accents -->
-    <path d="M ${cardX + 18} ${cardY + 46} L ${cardX + 18} ${cardY + 18} L ${cardX + 46} ${cardY + 18} M ${cardX + cardW - 46} ${cardY + 18} L ${cardX + cardW - 18} ${cardY + 18} L ${cardX + cardW - 18} ${cardY + 46} M ${cardX + 18} ${cardY + cardH - 46} L ${cardX + 18} ${cardY + cardH - 18} L ${cardX + 46} ${cardY + cardH - 18} M ${cardX + cardW - 46} ${cardY + cardH - 18} L ${cardX + cardW - 18} ${cardY + cardH - 18} L ${cardX + cardW - 18} ${cardY + cardH - 46}" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.5"/>
   </svg>`;
 
   fs.mkdirSync(path.dirname(outPath), { recursive: true });

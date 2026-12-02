@@ -278,12 +278,12 @@ REGLAS ESTRICTAS DE RETENCIÓN Y ANTI-MONOTONÍA:
    - Elige el "colorLook": "ocean_noir" | "jungle_emerald" | "arctic_steel" | "coldwar_tungsten" | "cosmos_gold" | "vintage_sepia".
    - Cada plano DEBE incluir "spokenBeatEs": un fragmento textual exacto de la narración de ese capítulo, en el mismo orden. La unión de los beats debe reproducir exactamente toda la narración, sin omisiones, adiciones ni repeticiones.
    - "videoSearchQueries" debe nombrar objetos, acciones y lugares concretos de SU "spokenBeatEs" (2-3 términos específicos en inglés); PROHIBIDO usar consultas de atmósfera genérica, playas, oficinas o gente sonriendo.
-   - Prioriza metraje documental real. Reserva "ai_cinema" para sucesos no filmables o procesos internos; en los demás casos usa "video_broll". Las imágenes IA deben describir exactamente el beat y parecer una toma documental natural, con luz disponible y color sobrio, no arte sintético/neón (SIN texto, SIN letras).
-   - 1 plano "stat_dossier" por capítulo con cifra real verificada ("statOverlay": { "eyebrow", "value", "label", "detail" }). Exactitud total: jamás confundas "24,000 millones de km" con "24,000 km".
-   - Al menos 2 capítulos con "animated_map" (coordenadas reales lat/lon) y 2 con "archival_evidence".
+   - Prioriza metraje documental real ("video_broll", 80-85% del episodio). Reserva "ai_cinema" SOLO para objetos, naves, lugares o fenómenos no filmables (máx 6-8 planos). PROHIBIDO en "visualPromptEn" pedir primeros planos de rostros, ojos, labios, piel o manos humanas (la IA los deforma y parecen de plástico); en escenas humanas describe planos amplios, siluetas, objetos, instrumentos o vistas desde atrás.
+   - Máximo 1 o 2 planos "stat_dossier" EN TODO EL EPISODIO (NO uno por capítulo, para no repetir tarjetas) solo para la cifra más impactante ("statOverlay": { "eyebrow", "value", "label", "detail" }). Exactitud total: jamás confundas "24,000 millones de km" con "24,000 km".
+   - Incluye al menos 2 capítulos con "archival_evidence" cuando existan registros reales; NO uses "animated_map" (usa tomas aéreas/oceánicas o recreaciones documentales reales en su lugar).
 7. "bridgeShort" (DISEÑO VIRAL DE BUCLE PERFECTO >=100% RETENCIÓN — 18 A 23 SEGUNDOS):
    - "narrationEs": ESTRICTAMENTE ENTRE ${shortMinW} Y ${shortMaxW} PALABRAS (ni una más).
-   - "shortBeats": exactamente 11 cortes en orden; cada uno contiene "spokenBeatEs" (aprox. ${Math.floor(shortMinW / 11)}-${Math.ceil(shortMaxW / 11)} palabras exactas de la narración final), "visualType", "visualPromptEn" y 2 búsquedas literales en inglés que representen ese texto. La unión de los 11 textos debe ser EXACTAMENTE igual a "narrationEs".
+   - "shortBeats": exactamente 6 escenas claras y respirables (~4-5 segundos cada una, SIN cortes frenéticos); cada una contiene "spokenBeatEs" (una frase completa de aprox. ${Math.floor(shortMinW / 6)}-${Math.ceil(shortMaxW / 6)} palabras exactas de "narrationEs"), "visualType" ("video_broll" | "ai_cinema", NUNCA "animated_map"), "visualPromptEn" LITERAL que ilustre exactamente lo que dice SU "spokenBeatEs" (sin primeros planos de rostros ni piel humana) y 2 búsquedas concretas en inglés que representen ESE objeto o acción exacta. La unión de los 6 textos debe ser EXACTAMENTE igual a "narrationEs".
    - Segundos 0-2: Frase inicial explosiva y universal para frenar el dedo al instante (sin fechas aburridas).
    - Segundos 2-19: 4 datos o giros rápidos llenos de tensión humana y cifras reales.
    - Últimos 2 segundos (LOOP CIRCULAR SIN PAUSA): PROHIBIDO despedirse, prohibido decir "Mira el documental completo" o "Suscríbete". Termina con una cláusula inconclusa ("...justo un segundo antes de que...", "...y por eso si...") que encaje gramaticalmente directo con la primera palabra del segundo 0:00.
@@ -343,11 +343,10 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
     "narrationEs": "string (${shortMinW}-${shortMaxW} palabras exactas, loop circular sin despedida)",
     "shortBeats": [
       {
-        "spokenBeatEs": "fragmento exacto de narrationEs; distribuye el total de palabras de forma pareja entre 11 beats",
-        "visualType": "video_broll | ai_cinema | animated_map",
-        "visualPromptEn": "Representación documental literal del beat",
-        "videoSearchQueries": ["búsqueda concreta 1", "búsqueda concreta 2"],
-        "mapSpec": { "title": "string", "from": { "name": "string", "lat": 0, "lon": 0 }, "to": { "name": "string", "lat": 0, "lon": 0 } }
+        "spokenBeatEs": "frase exacta de narrationEs; distribuye el total de palabras en exactamente 6 escenas completas y bien acompasadas",
+        "visualType": "video_broll | ai_cinema",
+        "visualPromptEn": "Representación documental literal y concreta de ESTE spokenBeatEs (sin close-up de rostros humanos)",
+        "videoSearchQueries": ["búsqueda concreta literal 1", "búsqueda concreta literal 2"]
       }
     ],
     "visualPromptsEn": ["p1", "p2", "p3"],
@@ -427,7 +426,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
 
       scenes.push({
         sceneNumber: globalScene++,
-        visualType: vType,
+        visualType: vType === 'animated_map' ? 'video_broll' : vType,
         spokenBeatEs,
         visualPromptEn,
         videoSearchQueries,
@@ -437,19 +436,9 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
         locationStamp: src.locationStamp ? String(src.locationStamp).trim().slice(0, 50) : undefined,
         keyQuoteEs: src.keyQuoteEs ? String(src.keyQuoteEs).trim().slice(0, 88) : undefined,
         statOverlay: vType === 'stat_dossier' ? parsedStat : undefined,
-        mapSpec: vType === 'animated_map' ? finalMapSpec : undefined,
+        mapSpec: undefined,
         weight: 1 / beatsPerChapter,
       });
-    }
-
-    if (chIdx === 0 && scenes.length > 0 && scenes[0].visualType === 'video_broll') {
-      scenes[0].visualType = 'ai_cinema';
-    }
-
-    if (chIdx === 0 && mapsAssigned === 0 && primaryMapSpec && scenes.length >= 4) {
-      scenes[3].visualType = 'animated_map';
-      scenes[3].mapSpec = primaryMapSpec;
-      mapsAssigned++;
     }
 
     const spokenParts = scenes.map(scene => scene.spokenBeatEs).filter(Boolean);
@@ -534,7 +523,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
     .map((p: any) => String(p || '').trim())
     .filter(Boolean);
 
-  const shortBeats = rawShortBeats.slice(0, 11).map((beat: any, index: number) => {
+  const shortBeats = rawShortBeats.slice(0, 6).map((beat: any, index: number) => {
     const videoSearchQueries = Array.isArray(beat?.videoSearchQueries)
       ? beat.videoSearchQueries.map((query: any) => String(query).trim()).filter(Boolean).slice(0, 3)
       : [];
@@ -553,9 +542,9 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
         .replace(/\*\*|\*/g, '')
         .replace(/\s+/g, ' ')
         .trim(),
-      visualType: (['video_broll', 'ai_cinema', 'animated_map'].includes(beat?.visualType)
+      visualType: (['video_broll', 'ai_cinema'].includes(beat?.visualType)
         ? beat.visualType
-        : 'video_broll') as 'video_broll' | 'ai_cinema' | 'animated_map',
+        : 'video_broll') as 'video_broll' | 'ai_cinema',
       visualPromptEn,
       videoSearchQueries,
       mapSpec: sanitizeMapSpec(beat?.mapSpec) || undefined,
@@ -569,8 +558,8 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
     .trim();
   const rawShortNarration = cleanShortNarration(String(rawShort.narrationEs || ''));
 
-  while (shortBeats.length < 11) {
-    if (shortBeats.length >= 6) {
+  while (shortBeats.length < 6) {
+    if (shortBeats.length >= 3) {
       let splitIdx = 0;
       let maxWords = -1;
       for (let i = 0; i < shortBeats.length; i++) {
@@ -632,7 +621,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
     normalizeShortText(beatShortNarration) === normalizeShortText(shortNarrationSource) &&
     shortBeats.every(b => b.spokenBeatEs.length > 0);
 
-  if (!shortNarrationMatchesBeats && sourceShortWordCount >= 11) {
+  if (!shortNarrationMatchesBeats && sourceShortWordCount >= 6) {
     const beatWeights = shortBeats.map(beat => Math.max(1, beat.spokenBeatEs.split(/\s+/).filter(Boolean).length));
     const totalBeatWeight = beatWeights.reduce((total, weight) => total + weight, 0);
     let wordOffset = 0;
@@ -653,7 +642,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
     }
 
     console.warn(
-      '[ScriptEngine] Los fragmentos del Short no coincidían con su narración; se redistribuyó el texto original en orden entre los 11 visuales específicos.'
+      '[ScriptEngine] Los fragmentos del Short no coincidían con su narración; se redistribuyó el texto original en orden entre los 6 visuales específicos.'
     );
   }
 
@@ -662,13 +651,13 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
     0
   );
   if (
-    shortBeats.length !== 11 ||
+    shortBeats.length !== 6 ||
     shortBeats.some(beat => !beat.spokenBeatEs || !beat.visualPromptEn || beat.videoSearchQueries.length === 0) ||
     shortWordCount < safeMinW ||
     shortWordCount > safeMaxW
   ) {
     throw new Error(
-      `El Short no devolvió 11 beats visuales sincronizados válidos (${shortBeats.length}/11, ${shortWordCount} palabras, rango seguro ${safeMinW}-${safeMaxW}).`
+      `El Short no devolvió 6 beats visuales sincronizados válidos (${shortBeats.length}/6, ${shortWordCount} palabras, rango seguro ${safeMinW}-${safeMaxW}).`
     );
   }
   if (shortWordCount < shortMinW || shortWordCount > shortMaxW) {

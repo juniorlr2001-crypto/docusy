@@ -31,6 +31,12 @@ function contentCacheKey(parts: string[]): string {
   return createHash('sha1').update(parts.join('\n')).digest('hex').slice(0, 10);
 }
 
+function isUncannyHumanCloseup(prompt: string): boolean {
+  return /\b(face|facial|lips?|mouth|nose|eyes?|eyelids?|skin|pores?|blister|wrinkle|portrait|headshot|hands?|fingers?|close[\s-]*up\s+of\s+(?:a\s+)?(?:man|woman|person|sailor|human|diver|survivor))\b/i.test(
+    prompt
+  );
+}
+
 export class EpisodeMediaCurator {
   private usedVideoIds = new Set<string>();
   private recentCrossEpisodeVideoIds = new Set<string>();
@@ -39,6 +45,7 @@ export class EpisodeMediaCurator {
   private falUnavailable = false;
   private aiImagesGenerated = 0;
   private aiVideosGenerated = 0;
+  private statDossiersUsed = 0;
   private archivalPool: Array<{ url: string; title: string }> = [];
   private archivalLoaded = false;
 
@@ -220,7 +227,7 @@ export class EpisodeMediaCurator {
     }
   }
 
-  private scoreCandidate(slugOrTags: string, query: string): number {
+  private scoreCandidate(slugOrTags: string, query: string, relaxed = false): number {
     const cleanText = slugOrTags.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
     const textTokens = new Set(cleanText.split(/\s+/).filter(Boolean));
     const stopTokens = new Set([
@@ -233,7 +240,7 @@ export class EpisodeMediaCurator {
       .split(/\s+/)
       .filter((w, index, all) => w.length >= 3 && !stopTokens.has(w) && all.indexOf(w) === index);
 
-    if (queryTokens.length === 0) return -1;
+    if (queryTokens.length === 0) return relaxed ? 1 : -1;
     for (const bad of DEFAULT_BLACKLIST_WORDS) {
       if (textTokens.has(bad) && !queryTokens.includes(bad)) {
         return -1000;
@@ -241,6 +248,9 @@ export class EpisodeMediaCurator {
     }
 
     const matched = queryTokens.filter(token => textTokens.has(token)).length;
+    if (relaxed) {
+      return matched * 10 + 1;
+    }
     const requiredMatches = Math.min(2, Math.ceil(queryTokens.length * 0.6));
     if (matched < requiredMatches) return -1;
     return matched * 12 + (matched / queryTokens.length) * 5;
@@ -301,10 +311,13 @@ export class EpisodeMediaCurator {
   private async tryPexelsVideo(
     query: string,
     aspect: '16:9' | '9:16',
-    outPath: string
+    outPath: string,
+    options: { relaxed?: boolean; excludeIds?: Set<string> } = {}
   ): Promise<{ path: string; durationSec: number; provider: string } | null> {
     if (!CONFIG.PEXELS_API_KEY) return null;
     const orientation = aspect === '16:9' ? 'landscape' : 'portrait';
+    const seenIds = options.excludeIds || this.usedVideoIds;
+    const relaxed = Boolean(options.relaxed);
 
     try {
       const url = `https://api.pexels.com/videos/search?query=${encodeURIComponent(query)}&orientation=${orientation}&per_page=15&size=medium`;
@@ -323,7 +336,7 @@ export class EpisodeMediaCurator {
       const ranked: Array<{ video: any; file: any; score: number }> = [];
       for (const v of videos) {
         const key = `pexels:${v.id}`;
-        if (this.usedVideoIds.has(key)) continue;
+        if (seenIds.has(key)) continue;
         if (Number(v.duration || 0) < 4) continue;
 
         // Enforce strict orientation
@@ -333,9 +346,11 @@ export class EpisodeMediaCurator {
         if (aspect === '9:16' && vh <= vw) continue;
 
         const slug = String(v.url || '').split('/video/')[1] || '';
-        let score = this.scoreCandidate(slug, query);
+        let score = this.scoreCandidate(slug, query, relaxed);
         if (score < 0) continue; // blacklisted!
-        if (this.recentCrossEpisodeVideoIds.has(key)) score -= 40; // deprioritize clips already seen in recent episodes!
+        if (!options.excludeIds && this.recentCrossEpisodeVideoIds.has(key)) {
+          score -= relaxed ? 12 : 40;
+        }
 
         const files: any[] = Array.isArray(v.video_files) ? v.video_files : [];
         const validMp4s = files
@@ -366,7 +381,7 @@ export class EpisodeMediaCurator {
 
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
       fs.writeFileSync(outPath, buf);
-      this.usedVideoIds.add(`pexels:${chosen.video.id}`);
+      seenIds.add(`pexels:${chosen.video.id}`);
 
       let dur = Number(chosen.video.duration || 8);
       try {
@@ -387,9 +402,12 @@ export class EpisodeMediaCurator {
   private async tryPixabayVideo(
     query: string,
     aspect: '16:9' | '9:16',
-    outPath: string
+    outPath: string,
+    options: { relaxed?: boolean; excludeIds?: Set<string> } = {}
   ): Promise<{ path: string; durationSec: number; provider: string } | null> {
     if (!CONFIG.PIXABAY_API_KEY) return null;
+    const seenIds = options.excludeIds || this.usedVideoIds;
+    const relaxed = Boolean(options.relaxed);
     try {
       const url = `https://pixabay.com/api/videos/?key=${encodeURIComponent(CONFIG.PIXABAY_API_KEY)}&q=${encodeURIComponent(query)}&per_page=25&safesearch=true`;
       const res = await fetch(url, { signal: AbortSignal.timeout(12_000) });
@@ -401,12 +419,14 @@ export class EpisodeMediaCurator {
 
       for (const h of hits) {
         const key = `pixabay:${h.id}`;
-        if (this.usedVideoIds.has(key)) continue;
+        if (seenIds.has(key)) continue;
         if (Number(h.duration || 0) < 4) continue;
 
-        let score = this.scoreCandidate(String(h.tags || ''), query);
+        let score = this.scoreCandidate(String(h.tags || ''), query, relaxed);
         if (score < 0) continue;
-        if (this.recentCrossEpisodeVideoIds.has(key)) score -= 40;
+        if (!options.excludeIds && this.recentCrossEpisodeVideoIds.has(key)) {
+          score -= relaxed ? 12 : 40;
+        }
 
         // Prefer crisp 1920x1080 (large) over 1280x720 (medium)
         const vChoice = h.videos?.large?.url
@@ -443,7 +463,7 @@ export class EpisodeMediaCurator {
 
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
       fs.writeFileSync(outPath, buf);
-      this.usedVideoIds.add(`pixabay:${chosen.hit.id}`);
+      seenIds.add(`pixabay:${chosen.hit.id}`);
 
       let dur = Number(chosen.hit.duration || 8);
       try {
@@ -458,14 +478,67 @@ export class EpisodeMediaCurator {
     }
   }
 
+  private async fetchCuratedPhotoFallback(params: {
+    queries: string[];
+    aspect: '16:9' | '9:16';
+    outPath: string;
+    excludeIds?: Set<string>;
+  }): Promise<{ path: string; provider: string } | null> {
+    if (!CONFIG.PEXELS_API_KEY) return null;
+    if (fs.existsSync(params.outPath) && fs.statSync(params.outPath).size > 15_000) {
+      return { path: params.outPath, provider: 'cache-photo' };
+    }
+    const seenIds = params.excludeIds || this.usedVideoIds;
+    const orientation = params.aspect === '16:9' ? 'landscape' : 'portrait';
+    const targetW = params.aspect === '16:9' ? 1920 : 1080;
+    const targetH = params.aspect === '16:9' ? 1080 : 1920;
+
+    for (const q of params.queries.map(s => s.trim()).filter(Boolean)) {
+      try {
+        const url = `https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&orientation=${orientation}&per_page=10`;
+        const res = await fetch(url, {
+          headers: { Authorization: CONFIG.PEXELS_API_KEY },
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (!res.ok) continue;
+        const json: any = await res.json();
+        const photos: any[] = Array.isArray(json?.photos) ? json.photos : [];
+        for (const p of photos) {
+          const key = `pexels-photo:${p.id}`;
+          if (seenIds.has(key)) continue;
+          const alt = String(p.alt || p.url || '');
+          if (this.scoreCandidate(alt, q, true) < 0) continue;
+          const srcUrl = p.src?.large2x || p.src?.original || p.src?.landscape || p.src?.portrait;
+          if (!srcUrl) continue;
+          const dl = await fetch(srcUrl, { signal: AbortSignal.timeout(20_000) });
+          if (!dl.ok) continue;
+          const buf = Buffer.from(await dl.arrayBuffer());
+          if (buf.length < 15_000) continue;
+          fs.mkdirSync(path.dirname(params.outPath), { recursive: true });
+          await sharp(buf)
+            .resize(targetW, targetH, { fit: 'cover', position: 'center', kernel: 'lanczos3' })
+            .jpeg({ quality: 92, mozjpeg: true })
+            .toFile(params.outPath);
+          seenIds.add(key);
+          return { path: params.outPath, provider: `pexels-photo:${p.id}` };
+        }
+      } catch {
+        // try next query
+      }
+    }
+    return null;
+  }
+
   /**
    * Fetches a curated HD moving video clip using only queries tied to the spoken beat.
+   * Two-pass relevance: strict slug/tag match first, then Pexels/Pixabay search-ranked match (no blank dark screens!).
    */
   async fetchCuratedVideoClip(params: {
     queries: string[];
     mood: string;
     aspect: '16:9' | '9:16';
     outPath: string;
+    excludeIds?: Set<string>;
   }): Promise<{ path: string; durationSec: number; provider: string } | null> {
     if (fs.existsSync(params.outPath) && fs.statSync(params.outPath).size > 40_000) {
       try {
@@ -492,9 +565,16 @@ export class EpisodeMediaCurator {
     const allQueries = Array.from(new Set(expanded.map(q => q.trim()).filter(Boolean)));
 
     for (const q of allQueries) {
-      const pex = await this.tryPexelsVideo(q, params.aspect, params.outPath);
+      const pex = await this.tryPexelsVideo(q, params.aspect, params.outPath, { relaxed: false, excludeIds: params.excludeIds });
       if (pex) return pex;
-      const pix = await this.tryPixabayVideo(q, params.aspect, params.outPath);
+      const pix = await this.tryPixabayVideo(q, params.aspect, params.outPath, { relaxed: false, excludeIds: params.excludeIds });
+      if (pix) return pix;
+    }
+
+    for (const q of allQueries) {
+      const pex = await this.tryPexelsVideo(q, params.aspect, params.outPath, { relaxed: true, excludeIds: params.excludeIds });
+      if (pex) return pex;
+      const pix = await this.tryPixabayVideo(q, params.aspect, params.outPath, { relaxed: true, excludeIds: params.excludeIds });
       if (pix) return pix;
     }
     return null;
@@ -538,8 +618,8 @@ export class EpisodeMediaCurator {
       : 'vertical 9:16 portrait framing';
     const lightingCue = params.ignoreBudget
       ? 'natural documentary poster lighting, authentic available light, restrained colors, physically plausible subject detail, NO cartoon look'
-      : `${params.styleGuideEn}, natural documentary still with restrained color grading and available light; use a precise scientific 3D cutaway only for an unfilmable internal process; avoid glossy synthetic surfaces, neon effects, and decorative symbols`;
-    const fullPrompt = `${params.promptEn}. ${lightingCue}, ${aspectCue}, clear subject detail, NO text, NO letters, NO watermark, NO logos.`;
+      : `${params.styleGuideEn}, natural 35mm documentary film still, authentic available light, subtle film grain, wide or medium framing; avoid close-up faces, plastic waxy skin, glossy synthetic CGI, and neon`;
+    const fullPrompt = `${params.promptEn}. ${lightingCue}, ${aspectCue}, clear subject detail, NO deformed faces, NO skin close-up, NO text, NO letters, NO watermark, NO logos.`;
 
     const maxAttempts = params.ignoreBudget ? 3 : 1;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
@@ -732,30 +812,35 @@ export class EpisodeMediaCurator {
       : [];
     const exactVisualPrompt = `Documentary subject: ${script.youtubeTitle}. Spoken beat: ${scene.spokenBeatEs}. Specific visual evidence: ${scene.visualPromptEn}`;
 
-    // 1. Animated Geographic Map (100% programmatic, $0, zero quota!)
-    if (scene.visualType === 'animated_map' && scene.mapSpec?.from) {
-      return {
-        sceneNumber: scene.sceneNumber,
-        mediaKind: 'animated_map',
-        provider: 'motion-graphics-map',
-        mapSpec: scene.mapSpec,
-      };
-    }
-
-    // 2. Animated Stat / Dossier Card over live moving HD B-roll video
-    if (scene.visualType === 'stat_dossier' && scene.statOverlay?.value) {
+    // 1. Stat callout capped at max 2 per episode over sharp HD video (avoid repetitive cards)
+    if (scene.visualType === 'stat_dossier' && scene.statOverlay?.value && this.statDossiersUsed < 2) {
+      this.statDossiersUsed++;
       const bgVid = await this.fetchCuratedVideoClip({
         queries,
         mood: script.mood,
         aspect: '16:9',
         outPath: vidOut,
       });
+      if (bgVid) {
+        return {
+          sceneNumber: scene.sceneNumber,
+          mediaKind: 'stat_dossier',
+          backgroundVideoPath: bgVid.path,
+          durationSec: bgVid.durationSec,
+          provider: `motion-graphics-dossier+${bgVid.provider}`,
+          statOverlay: scene.statOverlay,
+        };
+      }
+      const bgPhoto = await this.fetchCuratedPhotoFallback({
+        queries: [...queries, ...script.chapters.flatMap(c => c.scenes.slice(0, 2).map(s => s.videoSearchQueries?.[0] || '')).filter(Boolean)],
+        aspect: '16:9',
+        outPath: imgOut,
+      });
       return {
         sceneNumber: scene.sceneNumber,
         mediaKind: 'stat_dossier',
-        backgroundVideoPath: bgVid?.path,
-        durationSec: bgVid?.durationSec,
-        provider: bgVid ? `motion-graphics-dossier+${bgVid.provider}` : 'motion-graphics-dossier',
+        filePath: bgPhoto?.path,
+        provider: bgPhoto ? `motion-graphics-dossier+${bgPhoto.provider}` : 'motion-graphics-dossier',
         statOverlay: scene.statOverlay,
       };
     }
@@ -784,8 +869,8 @@ export class EpisodeMediaCurator {
       }
     }
 
-    // 4. Hero AI Cinematic Reconstruction (fal.ai IMAX + Image-to-Video OR Cloudflare FLUX.1 Schnell -> real HD Video fallback!)
-    if (scene.visualType === 'ai_cinema') {
+    // 4. Hero AI Cinematic Reconstruction (skip uncanny human face/skin close-ups -> real HD Video!)
+    if (scene.visualType === 'ai_cinema' && !isUncannyHumanCloseup(scene.visualPromptEn)) {
       // Check if an animated AI cinema clip was already cached for this beat
       const aiVidOut = path.join(workDir, 'videos_16x9', `beat_${pad}_i2v.mp4`);
       if (fs.existsSync(aiVidOut) && fs.statSync(aiVidOut).size > 60_000) {
@@ -831,17 +916,6 @@ export class EpisodeMediaCurator {
           provider: ai.provider,
         };
       }
-      // NEVER fall back to random Pexels still photos: promote cleanly to real HD moving video!
-      const vid = await this.fetchCuratedVideoClip({ queries, mood: script.mood, aspect: '16:9', outPath: vidOut });
-      if (vid) {
-        return {
-          sceneNumber: scene.sceneNumber,
-          mediaKind: 'video',
-          filePath: vid.path,
-          durationSec: vid.durationSec,
-          provider: vid.provider,
-        };
-      }
     }
 
     // 5. Primary Moving HD Video B-Roll
@@ -861,20 +935,72 @@ export class EpisodeMediaCurator {
       };
     }
 
-    // Last-resort AI image or atmospheric backdrop (still NEVER random unvetted stock photos)
-    const aiLast = await this.tryGenerateHeroAiImage({
-      promptEn: exactVisualPrompt,
-      styleGuideEn: script.visualStyleGuideEn,
+    // 6. Crisp matching HD Photo / Archival fallback BEFORE AI or emergency canvas (prevents dark blank screens!)
+    const photo = await this.fetchCuratedPhotoFallback({
+      queries,
       aspect: '16:9',
       outPath: imgOut,
     });
-    if (aiLast) {
+    if (photo) {
       return {
         sceneNumber: scene.sceneNumber,
         mediaKind: 'image',
-        filePath: aiLast.path,
-        provider: aiLast.provider,
+        filePath: photo.path,
+        provider: photo.provider,
       };
+    }
+
+    const archFallback = await this.tryFetchArchivalImage({ queries, aspect: '16:9', outPath: imgOut });
+    if (archFallback) {
+      return {
+        sceneNumber: scene.sceneNumber,
+        mediaKind: 'image',
+        filePath: archFallback.path,
+        provider: archFallback.provider,
+      };
+    }
+
+    if (!isUncannyHumanCloseup(scene.visualPromptEn)) {
+      const aiLast = await this.tryGenerateHeroAiImage({
+        promptEn: exactVisualPrompt,
+        styleGuideEn: script.visualStyleGuideEn,
+        aspect: '16:9',
+        outPath: imgOut,
+      });
+      if (aiLast) {
+        return {
+          sceneNumber: scene.sceneNumber,
+          mediaKind: 'image',
+          filePath: aiLast.path,
+          provider: aiLast.provider,
+        };
+      }
+    }
+
+    // Broad episode atmospheric video safety net so dark procedural screens only happen if 100% offline
+    const episodeFallbackQueries = Array.from(
+      new Set(
+        script.chapters
+          .flatMap(ch => ch.scenes.slice(0, 3).flatMap(sc => sc.videoSearchQueries || []))
+          .filter(Boolean)
+      )
+    ).slice(0, 8);
+    if (episodeFallbackQueries.length > 0) {
+      const broadVid = await this.fetchCuratedVideoClip({
+        queries: episodeFallbackQueries,
+        mood: script.mood,
+        aspect: '16:9',
+        outPath: vidOut,
+      });
+      if (broadVid) {
+        return {
+          sceneNumber: scene.sceneNumber,
+          mediaKind: 'video',
+          filePath: broadVid.path,
+          durationSec: broadVid.durationSec,
+          provider: broadVid.provider,
+        };
+      }
     }
 
     const fallbackImg = await this.generateDarkProceduralBackdrop(imgOut, '16:9');
@@ -887,9 +1013,8 @@ export class EpisodeMediaCurator {
   }
 
   /**
-   * Curates 13-15 rapid-fire vertical 9:16 assets (~2.6-3.0s per cut!) for the Bridge Short:
-   * - Mixes vertical AI hero hooks, vertical animated map, archival evidence, fresh vertical 9:16 HD video clips,
-   *   and crisp 1080p HD video beats from the episode so viewers get a visual change every ~2.7 seconds.
+   * Curates 6 comfortable-pace vertical 9:16 assets (~4-5s per scene) for the Bridge Short:
+   * - Uses isolated Short deduplication so the Short never gets starved of the best on-topic HD clips.
    */
   async curateBridgeShortAssets(params: {
     script: DocumentaryScript;
@@ -897,6 +1022,8 @@ export class EpisodeMediaCurator {
   }): Promise<CuratedBeatAsset[]> {
     const { script, workDir } = params;
     const assets: CuratedBeatAsset[] = [];
+    const shortUsedIds = new Set<string>();
+
     for (let i = 0; i < script.bridgeShort.shortBeats.length; i++) {
       const beat = script.bridgeShort.shortBeats[i];
       const slotNum = i + 1;
@@ -905,17 +1032,7 @@ export class EpisodeMediaCurator {
       const imgOut = path.join(workDir, 'scenes_9x16', `short_scene_${slotNum}_${cacheKey}.jpg`);
       const exactVisualPrompt = `Documentary subject: ${script.youtubeTitle}. Spoken beat: ${beat.spokenBeatEs}. Specific visual evidence: ${beat.visualPromptEn}`;
 
-      if (beat.visualType === 'animated_map' && (beat.mapSpec?.from || script.bridgeShort.mapSpec?.from || script.primaryMapSpec?.from)) {
-        assets.push({
-          sceneNumber: slotNum,
-          mediaKind: 'animated_map',
-          provider: 'motion-graphics-map',
-          mapSpec: beat.mapSpec || script.bridgeShort.mapSpec || script.primaryMapSpec,
-        });
-        continue;
-      }
-
-      if (beat.visualType === 'ai_cinema') {
+      if (beat.visualType === 'ai_cinema' && !isUncannyHumanCloseup(beat.visualPromptEn)) {
         const aiHook = await this.tryGenerateHeroAiImage({
           promptEn: exactVisualPrompt,
           styleGuideEn: script.visualStyleGuideEn,
@@ -938,6 +1055,7 @@ export class EpisodeMediaCurator {
         mood: script.mood,
         aspect: '9:16',
         outPath: vidOut,
+        excludeIds: shortUsedIds,
       });
 
       if (vid) {
@@ -948,7 +1066,21 @@ export class EpisodeMediaCurator {
           durationSec: vid.durationSec,
           provider: vid.provider,
         });
-      } else {
+        continue;
+      }
+
+      const photo = await this.fetchCuratedPhotoFallback({
+        queries: beat.videoSearchQueries,
+        aspect: '9:16',
+        outPath: imgOut,
+        excludeIds: shortUsedIds,
+      });
+      if (photo) {
+        assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: photo.path, provider: photo.provider });
+        continue;
+      }
+
+      if (!isUncannyHumanCloseup(beat.visualPromptEn)) {
         const aiFallback = await this.tryGenerateHeroAiImage({
           promptEn: exactVisualPrompt,
           styleGuideEn: script.visualStyleGuideEn,
@@ -957,11 +1089,12 @@ export class EpisodeMediaCurator {
         });
         if (aiFallback) {
           assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: aiFallback.path, provider: aiFallback.provider });
-        } else {
-          const fallbackImg = await this.generateDarkProceduralBackdrop(imgOut, '9:16');
-          assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: fallbackImg, provider: 'procedural-backdrop' });
+          continue;
         }
       }
+
+      const fallbackImg = await this.generateDarkProceduralBackdrop(imgOut, '9:16');
+      assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: fallbackImg, provider: 'procedural-backdrop' });
     }
 
     return assets;

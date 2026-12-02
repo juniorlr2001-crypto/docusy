@@ -126,7 +126,7 @@ export async function generateNarrationAudio(options: {
     const candidateVoices = Array.from(new Set([primaryVoice, 'Fenrir', 'Charon']));
     const styleDirective =
       options.style === 'short'
-        ? 'Lee en español latinoamericano neutro con ritmo RÁPIDO, urgente, directo e hipnótico de narrador viral: cero pausas largas, máxima tensión desde la primera sílaba. Lee ÚNICAMENTE el texto exacto:'
+        ? 'Lee en español latinoamericano neutro con ritmo claro, envolvente y natural, articulando cada dato con pausas breves para que cada imagen se aprecie bien sin correr ni acelerar la voz. Lee ÚNICAMENTE el texto exacto:'
         : 'Lee en español latinoamericano neutro como un narrador profesional de documentales de National Geographic y Netflix: voz grave, humana, autoritativa y dinámica, atrapando desde la primera palabra sin sonar lento ni robótico. Lee ÚNICAMENTE el texto exacto:';
 
     // gemini-2.5-flash-preview-tts obeys style directives without speaking them.
@@ -225,7 +225,7 @@ export async function generateNarrationAudio(options: {
       const tts = new EdgeTTS({
         voice,
         lang: voice.slice(0, 5),
-        rate: options.style === 'short' ? '+11%' : '+3%',
+        rate: options.style === 'short' ? '+2%' : '+3%',
         pitch: 'default',
       });
       await tts.ttsPromise(cleanText, mp3Path);

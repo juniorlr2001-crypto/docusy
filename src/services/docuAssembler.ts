@@ -594,8 +594,8 @@ export async function assembleDocumentaryVideo(params: {
           });
           const dossierOverlay: TimedOverlaySpec = {
             pngPath: dossierPng,
-            startSec: 0.25,
-            endSec: Math.max(2.0, perBeatSec - 0.25),
+            startSec: 0.05,
+            endSec: Math.max(2.0, perBeatSec - 0.05),
           };
 
           if (asset.backgroundVideoPath && fs.existsSync(asset.backgroundVideoPath)) {
@@ -609,7 +609,22 @@ export async function assembleDocumentaryVideo(params: {
               fps: FPS,
               mood: script.mood,
               colorLook: script.colorLook,
-              blurSigma: 7,
+              blurSigma: 0,
+              overlay: dossierOverlay,
+              fadeInChapter,
+              fadeOutChapter,
+            });
+          } else if (asset.filePath && fs.existsSync(asset.filePath)) {
+            await renderStillCinemaBeat({
+              imagePath: asset.filePath,
+              outPath: clipPath,
+              durationSec: perBeatSec,
+              width: WIDTH,
+              height: HEIGHT,
+              fps: FPS,
+              motion: sc.cameraMotion,
+              mood: script.mood,
+              colorLook: script.colorLook,
               overlay: dossierOverlay,
               fadeInChapter,
               fadeOutChapter,
@@ -849,8 +864,8 @@ export async function assembleBridgeShortVideo(params: {
   for (let i = 0; i < captionChunks.length; i++) {
     const share = (captionChunks[i].length / totalChars) * shortDurationSec;
     const segDur = i === captionChunks.length - 1
-      ? Math.max(0.8, shortDurationSec - cursor)
-      : Math.max(0.9, share);
+      ? Math.max(0.85, shortDurationSec - cursor)
+      : Math.max(1.25, share);
 
     const ovPng = path.join(shortDir, `short_ov_${i}.png`);
     await buildShortKineticOverlayPng({
@@ -904,7 +919,7 @@ export async function assembleBridgeShortVideo(params: {
   for (let c = 1; c < bgClipPaths.length; c++) {
     cutSec += beatDurations[c - 1];
     const roundedCutSec = Number(cutSec.toFixed(2));
-    if (roundedCutSec > 0.4 && roundedCutSec < shortDurationSec - 0.5) {
+    if (c % 2 === 1 && roundedCutSec > 0.6 && roundedCutSec < shortDurationSec - 0.6 && shortCutWhooshes.length < 3) {
       shortCutWhooshes.push(roundedCutSec);
     }
   }
