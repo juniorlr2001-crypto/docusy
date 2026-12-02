@@ -42,6 +42,41 @@ export function getMediaDurationSec(filePath: string): Promise<number> {
   });
 }
 
+function trimEdgeSilenceForLoop(filePath: string): Promise<void> {
+  const ext = path.extname(filePath);
+  const tmpOut = `${filePath.slice(0, -ext.length)}_trimmed${ext}`;
+  return new Promise(resolve => {
+    ffmpeg()
+      .input(filePath)
+      .audioFilters(
+        'silenceremove=start_periods=1:start_duration=0:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_duration=0:start_threshold=-42dB,areverse'
+      )
+      .outputOptions(['-y'])
+      .output(tmpOut)
+      .on('end', () => {
+        try {
+          if (fs.existsSync(tmpOut) && fs.statSync(tmpOut).size > 4000) {
+            fs.renameSync(tmpOut, filePath);
+          } else if (fs.existsSync(tmpOut)) {
+            fs.unlinkSync(tmpOut);
+          }
+        } catch {
+          // non-fatal
+        }
+        resolve();
+      })
+      .on('error', () => {
+        try {
+          if (fs.existsSync(tmpOut)) fs.unlinkSync(tmpOut);
+        } catch {
+          // ignore
+        }
+        resolve();
+      })
+      .run();
+  });
+}
+
 function sanitizeSpokenEs(text: string): string {
   return text
     .replace(/\[[^\]]*\]/g, '')
@@ -153,6 +188,9 @@ export async function generateNarrationAudio(options: {
               const wavBuf = /wav/i.test(mime) ? rawBuf : wrapPcm16ToWav(rawBuf, sampleRate, 1, 16);
               if (wavBuf.length > 4000) {
                 fs.writeFileSync(wavPath, wavBuf);
+                if (options.style === 'short') {
+                  await trimEdgeSilenceForLoop(wavPath);
+                }
                 const dur = await getMediaDurationSec(wavPath);
                 console.log(
                   `[NarratorTTS] 🎙️ ${ttsModel} (${selectedVoice}) -> ${path.basename(wavPath)} (${dur.toFixed(1)}s)`

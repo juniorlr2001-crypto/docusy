@@ -149,17 +149,22 @@ async function callGeminiJson<T = any>(prompt: string, validate?: (raw: any) => 
 
   const models = [
     'gemini-3.5-flash',
+    'gemini-3.6-flash',
+    'gemini-3.7-flash',
+    'gemini-3.8-flash',
+    'gemini-2.5-flash',
+    'gemini-flash-latest',
     'gemini-3.5-flash-lite',
     'gemini-3.1-flash-lite',
-    'gemini-3.8-flash',
+    'gemini-2.5-flash-lite',
     'gemini-flash-lite-latest',
   ];
   let lastError = '';
 
-  for (let round = 1; round <= 3; round++) {
+  for (let round = 1; round <= 4; round++) {
     if (round > 1) {
-      const waitSec = round * 10;
-      console.log(`[ScriptEngine] ⏳ Reintentando ronda ${round}/3 tras ${waitSec}s de espera...`);
+      const waitSec = round * 12;
+      console.log(`[ScriptEngine] ⏳ Reintentando ronda ${round}/4 tras ${waitSec}s de espera...`);
       await new Promise(r => setTimeout(r, waitSec * 1000));
     }
 
@@ -185,7 +190,7 @@ async function callGeminiJson<T = any>(prompt: string, validate?: (raw: any) => 
           lastError = `${model} HTTP ${res.status}: ${errText.slice(0, 260)}`;
           console.warn(`[ScriptEngine] ⚠️ ${lastError}`);
           if (res.status === 429 || res.status === 503) {
-            await new Promise(r => setTimeout(r, 6000));
+            await new Promise(r => setTimeout(r, 8000));
           }
           continue;
         }
@@ -221,15 +226,15 @@ export async function generateDocumentaryScript(
 ): Promise<DocumentaryScript> {
   const isQuick = Boolean(options.quickMode);
   const plan = options.creativePlan;
-  const chapterCount = isQuick ? 2 : 6;
-  const beatsPerChapter = isQuick ? 6 : 12;
-  const wordsPerChapter = isQuick ? '75 a 95' : '215 a 245';
+  const chapterCount = isQuick ? 2 : 5;
+  const beatsPerChapter = isQuick ? 6 : 14;
+  const wordsPerChapter = isQuick ? '75 a 95' : '170 a 200';
   const totalTargetWords = isQuick
     ? '160 a 190 palabras (~1 min)'
-    : '1,320 a 1,460 palabras (8.5 a 9.5 minutos de alta densidad sin relleno)';
+    : '850 a 1,000 palabras (5.8 a 6.7 minutos de ritmo implacable y cero relleno)';
 
-  const shortMinW = plan?.targetShortMinWords || 62;
-  const shortMaxW = plan?.targetShortMaxWords || 75;
+  const shortMinW = plan?.targetShortMinWords || 50;
+  const shortMaxW = plan?.targetShortMaxWords || 62;
 
   const factsBlock = topic.verifiedFacts
     ? topic.verifiedFacts.slice(0, 4200)
@@ -262,25 +267,26 @@ ${factsBlock}
 
 REGLAS ESTRICTAS DE RETENCIÓN Y ANTI-MONOTONÍA:
 1. Extensión 16:9: ${totalTargetWords}, dividido en exactamente ${chapterCount} capítulos de ${wordsPerChapter} palabras cada uno (sin asteriscos, sin markdown, sin relleno poético repetitivo).
-2. SEGUNDO 0.0 (COLD OPEN UNIVERSAL PARA PÚBLICO FRÍO): PROHIBIDO empezar con fechas secas ("El 10 de agosto de 1628...") o nombres desconocidos sin contexto. La PRIMERA ORACIÓN debe lanzar una situación humana, física o sensorial inmediata que cualquiera entienda y no pueda ignorar (ej. "Imagina construir la máquina más cara del planeta y verla hundirse frente a miles de personas veinte minutos después de zarpar", "A treinta grados bajo cero, nueve excursionistas rasgaron su propia tienda desde adentro y corrieron descalzos hacia la nieve"). En los primeros 18 segundos plantea el misterio central.
+2. SEGUNDO 0.0 + OPEN LOOP ACUMULATIVO (RETENCIÓN >=75%): PROHIBIDO empezar con fechas secas ("El 10 de agosto de 1628...") o nombres desconocidos sin contexto. La PRIMERA ORACIÓN debe lanzar una situación humana, física o sensorial inmediata que cualquiera entienda y no pueda ignorar. En los primeros 15 segundos abre una incógnita central sin respuesta ("lo que ocurrió en el último minuto contradice toda lógica...") que NO se resuelve hasta el capítulo final. Además, el capítulo 3 debe abrir con un giro de re-enganche ("Pero aquí es donde todos cometieron el error...") para evitar caídas a mitad del video.
 3. VOZ HUMANA Y HECHOS: evita frases de plantilla, repeticiones de ganchos, adjetivos grandilocuentes y transiciones previsibles. Alterna frases cortas y largas; usa detalles concretos del dossier y no inventes citas, cifras ni pensamientos de personas reales.
 4. Cada capítulo (excepto el último) cierra con un giro revelador ("micro-cliffhanger") que obligue a escuchar el siguiente acto. El último capítulo entrega la verdad científica/histórica verificada + una pregunta debatible A vs B.
-5. "youtubeTitle" (EMPAQUETADO MÓVIL DE ALTO CTR):
-   - Máximo 58 caracteres ideales (tope absoluto 64 caracteres) para que NUNCA se corte con "..." en teléfonos móviles.
-   - Directo, emocional, curioso y comprensible para cualquier edad. PROHIBIDO usar títulos lentos de libro de texto o dos frases largas separadas por dos puntos ":".
-6. Storyboard visual dinámico (${beatsPerChapter} planos por capítulo = 72 cortes rápidos cada ~6.5 segundos):
+5. "youtubeTitle" (EMPAQUETADO MÓVIL DE ALTO CTR >=5% — CERO SPOILERS):
+   - Máximo 54 caracteres ideales (tope absoluto 60) para verse COMPLETO en móvil.
+   - PROHIBIDO dar el spoiler/desenlace en el título ("Sin Salida", "y sobrevivió", "se negó a") y PROHIBIDO repetir literalmente las palabras de "thumbnailHeadline".
+   - Debe crear una brecha de curiosidad clara + escala humana/peligro concreto que complemente la miniatura.
+6. Storyboard visual dinámico (${beatsPerChapter} planos por capítulo = ${chapterCount * beatsPerChapter} cortes rápidos cada ~5.2 segundos):
    - Elige el "colorLook": "ocean_noir" | "jungle_emerald" | "arctic_steel" | "coldwar_tungsten" | "cosmos_gold" | "vintage_sepia".
    - Cada plano DEBE incluir "spokenBeatEs": un fragmento textual exacto de la narración de ese capítulo, en el mismo orden. La unión de los beats debe reproducir exactamente toda la narración, sin omisiones, adiciones ni repeticiones.
    - "videoSearchQueries" debe nombrar objetos, acciones y lugares concretos de SU "spokenBeatEs" (2-3 términos específicos en inglés); PROHIBIDO usar consultas de atmósfera genérica, playas, oficinas o gente sonriendo.
    - Prioriza metraje documental real. Reserva "ai_cinema" para sucesos no filmables o procesos internos; en los demás casos usa "video_broll". Las imágenes IA deben describir exactamente el beat y parecer una toma documental natural, con luz disponible y color sobrio, no arte sintético/neón (SIN texto, SIN letras).
    - 1 plano "stat_dossier" por capítulo con cifra real verificada ("statOverlay": { "eyebrow", "value", "label", "detail" }). Exactitud total: jamás confundas "24,000 millones de km" con "24,000 km".
    - Al menos 2 capítulos con "animated_map" (coordenadas reales lat/lon) y 2 con "archival_evidence".
-7. "bridgeShort" (DISEÑO VIRAL DE BUCLE PERFECTO — 24 A 29 SEGUNDOS):
+7. "bridgeShort" (DISEÑO VIRAL DE BUCLE PERFECTO >=100% RETENCIÓN — 18 A 23 SEGUNDOS):
    - "narrationEs": ESTRICTAMENTE ENTRE ${shortMinW} Y ${shortMaxW} PALABRAS (ni una más).
    - "shortBeats": exactamente 11 cortes en orden; cada uno contiene "spokenBeatEs" (aprox. ${Math.floor(shortMinW / 11)}-${Math.ceil(shortMaxW / 11)} palabras exactas de la narración final), "visualType", "visualPromptEn" y 2 búsquedas literales en inglés que representen ese texto. La unión de los 11 textos debe ser EXACTAMENTE igual a "narrationEs".
    - Segundos 0-2: Frase inicial explosiva y universal para frenar el dedo al instante (sin fechas aburridas).
-   - Segundos 2-24: 4 datos o giros rápidos llenos de tensión humana y cifras reales.
-   - Últimos 3 segundos (LOOP CIRCULAR INFINITO): PROHIBIDO despedirse, prohibido decir "Mira el documental completo" o "Suscríbete". Termina con una frase incompleta o conector intrigante que encaje gramaticalmente con la primera palabra del segundo 0:00.
+   - Segundos 2-19: 4 datos o giros rápidos llenos de tensión humana y cifras reales.
+   - Últimos 2 segundos (LOOP CIRCULAR SIN PAUSA): PROHIBIDO despedirse, prohibido decir "Mira el documental completo" o "Suscríbete". Termina con una cláusula inconclusa ("...justo un segundo antes de que...", "...y por eso si...") que encaje gramaticalmente directo con la primera palabra del segundo 0:00.
    - "pinnedComment": Pregunta corta y polémica A vs B para desatar comentarios en el Short + mención natural al título del documental largo en el canal.
    - No inventes visuales de relleno; si una frase no tiene una toma de archivo plausible, escribe un prompt específico para una recreación IA documental.
 8. MINIATURA 16:9 DE ALTO IMPACTO MÓVIL:

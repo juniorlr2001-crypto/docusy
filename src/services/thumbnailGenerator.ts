@@ -171,20 +171,19 @@ export async function generateDocumentaryThumbnail(
   const meanLum = imgStats
     ? (imgStats.channels[0].mean + imgStats.channels[1].mean + imgStats.channels[2].mean) / 3
     : 75;
-  const brightnessBoost = meanLum < 38 ? 1.38 : meanLum < 56 ? 1.22 : 1.08;
-  const gammaBoost = meanLum < 45 ? 1.32 : 1.05;
+  const brightnessBoost = meanLum < 45 ? 1.44 : meanLum < 68 ? 1.24 : 1.08;
+  const gammaBoost = meanLum < 52 ? 1.35 : 1.06;
 
   const [line1, line2] = splitHeadlineLines(script.thumbnailHeadline);
-  const rawSubBadge = (script.thumbnailSubBadge || 'EXPEDIENTE REAL').toUpperCase().trim().slice(0, 22);
-  const badgeText = escXml(rawSubBadge);
-  const rawStatBadge = script.thumbnailStatBadge
-    ? script.thumbnailStatBadge.toUpperCase().trim().slice(0, 15)
-    : '';
-  const statBadge = escXml(rawStatBadge);
+  const rawSinglePill = (script.thumbnailStatBadge || script.thumbnailSubBadge || '')
+    .toUpperCase()
+    .trim()
+    .slice(0, 16);
+  const singlePillText = escXml(rawSinglePill);
 
-  const statFontSize = rawStatBadge.length > 12 ? 29 : rawStatBadge.length > 9 ? 32 : 36;
-  const statPillW = rawStatBadge
-    ? Math.min(460, Math.max(205, Math.round(rawStatBadge.length * (statFontSize * 0.72) + 62)))
+  const statFontSize = rawSinglePill.length > 12 ? 28 : rawSinglePill.length > 9 ? 31 : 35;
+  const statPillW = rawSinglePill
+    ? Math.min(440, Math.max(195, Math.round(rawSinglePill.length * (statFontSize * 0.72) + 56)))
     : 0;
 
   let overlaySvg = '';
@@ -193,77 +192,60 @@ export async function generateDocumentaryThumbnail(
   if (archetype === 'editorial_right') {
     cropPosition = 'west';
     const maxChars = Math.max(line1.length, line2.length, 5);
-    const fontSize = Math.min(124, Math.max(68, Math.floor(600 / (maxChars * 0.65))));
-    const line1Y = line2 ? 415 : 468;
-    const line2Y = line1Y + Math.round(fontSize * 1.08);
-    const subBadgeFontSize = rawSubBadge.length > 18 ? 22 : 24;
-    const subBadgeW = Math.min(520, Math.max(230, Math.round(rawSubBadge.length * (subBadgeFontSize * 0.70) + 52)));
-    const barTopY = line2 ? 232 : 284;
-    const barHeight = line2 ? Math.round(fontSize * 2.25 + 86) : Math.round(fontSize * 1.25 + 86);
+    const fontSize = Math.min(132, Math.max(72, Math.floor(620 / (maxChars * 0.64))));
+    const line1Y = line2 ? 340 : 410;
+    const line2Y = line1Y + Math.round(fontSize * 1.06);
 
-    const statSvg = rawStatBadge
-      ? `<rect x="44" y="40" width="${statPillW}" height="68" rx="14" fill="#020617" fill-opacity="0.90" stroke="${accentColor}" stroke-width="4"/>
-         <text x="${Math.round(44 + statPillW / 2)}" y="${Math.round(40 + 34 + statFontSize * 0.36)}" text-anchor="middle" fill="${accentColor}" font-family="Arial Black, Liberation Sans, Impact, sans-serif" font-size="${statFontSize}" font-weight="900" letter-spacing="1.5">${statBadge}</text>`
+    const statSvg = rawSinglePill
+      ? `<rect x="44" y="40" width="${statPillW}" height="64" rx="14" fill="#020617" fill-opacity="0.90" stroke="${accentColor}" stroke-width="4"/>
+         <text x="${Math.round(44 + statPillW / 2)}" y="${Math.round(40 + 32 + statFontSize * 0.36)}" text-anchor="middle" fill="${accentColor}" font-family="Arial Black, Liberation Sans, Impact, sans-serif" font-size="${statFontSize}" font-weight="900" letter-spacing="1.5">${singlePillText}</text>`
       : '';
 
     overlaySvg = `<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="rightScrim" x1="100%" y1="0%" x2="0%" y2="0%">
-          <stop offset="0%" stop-color="#020617" stop-opacity="0.90"/>
-          <stop offset="38%" stop-color="#020617" stop-opacity="0.56"/>
-          <stop offset="58%" stop-color="#020617" stop-opacity="0.04"/>
-          <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#020617" stop-opacity="0.88"/>
+          <stop offset="36%" stop-color="#020617" stop-opacity="0.48"/>
+          <stop offset="56%" stop-color="#020617" stop-opacity="0"/>
         </linearGradient>
       </defs>
       <rect width="1280" height="720" fill="url(#rightScrim)"/>
-      <rect x="1226" y="${barTopY}" width="12" height="${barHeight}" rx="6" fill="${accentColor}"/>
-      <rect x="${1212 - subBadgeW}" y="${barTopY}" width="${subBadgeW}" height="54" rx="11" fill="${palette.badgeBg}" stroke="#FFFFFF" stroke-width="2"/>
-      <text x="${Math.round(1212 - subBadgeW / 2)}" y="${Math.round(barTopY + 27 + subBadgeFontSize * 0.36)}" text-anchor="middle" fill="#FFFFFF" font-family="Arial Black, Liberation Sans, Impact, sans-serif" font-size="${subBadgeFontSize}" font-weight="900" letter-spacing="2">${badgeText}</text>
-      ${outlinedPosterText({ x: 1210, y: line1Y, text: line1, fontSize, fill: '#FFFFFF', anchor: 'end' })}
-      ${line2 ? outlinedPosterText({ x: 1210, y: line2Y, text: line2, fontSize, fill: accentColor, anchor: 'end' }) : ''}
+      ${outlinedPosterText({ x: 1222, y: line1Y, text: line1, fontSize, fill: '#FFFFFF', anchor: 'end' })}
+      ${line2 ? outlinedPosterText({ x: 1222, y: line2Y, text: line2, fontSize, fill: accentColor, anchor: 'end' }) : ''}
       ${statSvg}
-      <rect x="0" y="708" width="1280" height="12" fill="${accentColor}"/>
     </svg>`;
   } else if (archetype === 'cinema_bottom') {
     cropPosition = 'center';
     const fullText = [line1, line2].filter(Boolean).join(' ');
-    const fontSize = Math.min(122, Math.max(74, Math.floor(1120 / (Math.max(6, fullText.length) * 0.64))));
-    const statSvg = rawStatBadge
-      ? `<rect x="${1236 - statPillW}" y="38" width="${statPillW}" height="68" rx="14" fill="#020617" fill-opacity="0.90" stroke="${accentColor}" stroke-width="4"/>
-         <text x="${Math.round(1236 - statPillW / 2)}" y="${Math.round(38 + 34 + statFontSize * 0.36)}" text-anchor="middle" fill="${accentColor}" font-family="Arial Black, Liberation Sans, Impact, sans-serif" font-size="${statFontSize}" font-weight="900" letter-spacing="1.5">${statBadge}</text>`
+    const fontSize = Math.min(128, Math.max(76, Math.floor(1140 / (Math.max(6, fullText.length) * 0.63))));
+    const statSvg = rawSinglePill
+      ? `<rect x="${1236 - statPillW}" y="38" width="${statPillW}" height="64" rx="14" fill="#020617" fill-opacity="0.90" stroke="${accentColor}" stroke-width="4"/>
+         <text x="${Math.round(1236 - statPillW / 2)}" y="${Math.round(38 + 32 + statFontSize * 0.36)}" text-anchor="middle" fill="${accentColor}" font-family="Arial Black, Liberation Sans, Impact, sans-serif" font-size="${statFontSize}" font-weight="900" letter-spacing="1.5">${singlePillText}</text>`
       : '';
-    const subW = Math.min(500, Math.max(240, rawSubBadge.length * 18 + 56));
     overlaySvg = `<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="cinemaBot" x1="0%" y1="100%" x2="0%" y2="0%">
-          <stop offset="0%" stop-color="#020617" stop-opacity="0.93"/>
-          <stop offset="34%" stop-color="#020617" stop-opacity="0.52"/>
-          <stop offset="56%" stop-color="#020617" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#020617" stop-opacity="0.90"/>
+          <stop offset="32%" stop-color="#020617" stop-opacity="0.44"/>
+          <stop offset="54%" stop-color="#020617" stop-opacity="0"/>
         </linearGradient>
       </defs>
       <rect width="1280" height="720" fill="url(#cinemaBot)"/>
-      <rect x="44" y="40" width="${subW}" height="52" rx="10" fill="${palette.badgeBg}" stroke="#FFFFFF" stroke-width="2"/>
-      <text x="${Math.round(44 + subW / 2)}" y="74" text-anchor="middle" fill="#FFFFFF" font-family="Arial Black, Liberation Sans, sans-serif" font-size="23" font-weight="900" letter-spacing="2">${badgeText}</text>
       ${statSvg}
       ${outlinedPosterText({ x: 640, y: 656, text: fullText, fontSize, fill: accentColor, anchor: 'middle' })}
-      <rect x="0" y="708" width="1280" height="12" fill="${accentColor}"/>
     </svg>`;
   } else {
     // `editorial_left` & `forensic_dossier`
     cropPosition = 'east';
     const maxChars = Math.max(line1.length, line2.length, 5);
-    const fontSize = Math.min(126, Math.max(68, Math.floor(610 / (maxChars * 0.65))));
-    const line1Y = line2 ? 412 : 466;
-    const line2Y = line1Y + Math.round(fontSize * 1.08);
-    const subBadgeFontSize = rawSubBadge.length > 18 ? 23 : 25;
-    const subBadgeW = Math.min(530, Math.max(240, Math.round(rawSubBadge.length * (subBadgeFontSize * 0.70) + 56)));
-    const barTopY = line2 ? 228 : 280;
-    const barHeight = line2 ? Math.round(fontSize * 2.25 + 88) : Math.round(fontSize * 1.25 + 88);
+    const fontSize = Math.min(132, Math.max(72, Math.floor(620 / (maxChars * 0.64))));
+    const line1Y = line2 ? 340 : 410;
+    const line2Y = line1Y + Math.round(fontSize * 1.06);
 
     const statPillX = 1236 - statPillW;
-    const statPillSvg = rawStatBadge
-      ? `<rect x="${statPillX}" y="40" width="${statPillW}" height="68" rx="14" fill="#020617" fill-opacity="0.90" stroke="${accentColor}" stroke-width="4"/>
-         <text x="${Math.round(statPillX + statPillW / 2)}" y="${Math.round(40 + 34 + statFontSize * 0.36)}" text-anchor="middle" fill="${accentColor}" font-family="Arial Black, Liberation Sans, Impact, Segoe UI, sans-serif" font-size="${statFontSize}" font-weight="900" letter-spacing="1.5">${statBadge}</text>`
+    const statPillSvg = rawSinglePill
+      ? `<rect x="${statPillX}" y="40" width="${statPillW}" height="64" rx="14" fill="#020617" fill-opacity="0.90" stroke="${accentColor}" stroke-width="4"/>
+         <text x="${Math.round(statPillX + statPillW / 2)}" y="${Math.round(40 + 32 + statFontSize * 0.36)}" text-anchor="middle" fill="${accentColor}" font-family="Arial Black, Liberation Sans, Impact, Segoe UI, sans-serif" font-size="${statFontSize}" font-weight="900" letter-spacing="1.5">${singlePillText}</text>`
       : '';
 
     const dossierBrackets =
@@ -275,26 +257,16 @@ export async function generateDocumentaryThumbnail(
     overlaySvg = `<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="leftScrim" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#020617" stop-opacity="0.88"/>
-          <stop offset="36%" stop-color="#020617" stop-opacity="0.52"/>
-          <stop offset="56%" stop-color="#020617" stop-opacity="0.04"/>
-          <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="bottomScrim" x1="0%" y1="100%" x2="0%" y2="0%">
-          <stop offset="0%" stop-color="#020617" stop-opacity="0.58"/>
-          <stop offset="26%" stop-color="#020617" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#020617" stop-opacity="0.86"/>
+          <stop offset="36%" stop-color="#020617" stop-opacity="0.46"/>
+          <stop offset="56%" stop-color="#020617" stop-opacity="0"/>
         </linearGradient>
       </defs>
       <rect width="1280" height="720" fill="url(#leftScrim)"/>
-      <rect width="1280" height="720" fill="url(#bottomScrim)"/>
       ${dossierBrackets}
-      <rect x="42" y="${barTopY}" width="12" height="${barHeight}" rx="6" fill="${accentColor}"/>
-      <rect x="68" y="${barTopY}" width="${subBadgeW}" height="56" rx="11" fill="${palette.badgeBg}" stroke="#FFFFFF" stroke-width="2.2"/>
-      <text x="${Math.round(68 + subBadgeW / 2)}" y="${Math.round(barTopY + 28 + subBadgeFontSize * 0.36)}" text-anchor="middle" fill="#FFFFFF" font-family="Arial Black, Liberation Sans, Impact, Segoe UI, sans-serif" font-size="${subBadgeFontSize}" font-weight="900" letter-spacing="2">${badgeText}</text>
-      ${outlinedPosterText({ x: 68, y: line1Y, text: line1, fontSize, fill: '#FFFFFF' })}
-      ${line2 ? outlinedPosterText({ x: 68, y: line2Y, text: line2, fontSize, fill: accentColor }) : ''}
+      ${outlinedPosterText({ x: 58, y: line1Y, text: line1, fontSize, fill: '#FFFFFF' })}
+      ${line2 ? outlinedPosterText({ x: 58, y: line2Y, text: line2, fontSize, fill: accentColor }) : ''}
       ${statPillSvg}
-      <rect x="0" y="708" width="1280" height="12" fill="${accentColor}"/>
     </svg>`;
   }
 
@@ -302,7 +274,7 @@ export async function generateDocumentaryThumbnail(
   await sharp(bgPath)
     .resize(1280, 720, { fit: 'cover', position: cropPosition, kernel: 'lanczos3' })
     .gamma(gammaBoost)
-    .modulate({ brightness: brightnessBoost, saturation: 1.15 })
+    .modulate({ brightness: brightnessBoost, saturation: 1.18 })
     .linear(1.1, -2)
     .sharpen({ sigma: 1.18 })
     .composite([{ input: Buffer.from(overlaySvg), top: 0, left: 0 }])

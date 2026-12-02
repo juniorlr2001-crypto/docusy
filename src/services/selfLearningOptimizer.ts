@@ -637,16 +637,16 @@ function pickAdaptiveVariant<T extends string>(
  */
 function computeOptimalShortWordBounds(liveVideos: LiveVideoMetric[]): { minWords: number; maxWords: number } {
   const matureShorts = liveVideos.filter(
-    v => v.isShort && v.durationSec >= 18 && v.durationSec <= 85 && v.views >= 50
+    v => v.isShort && v.durationSec >= 16 && v.durationSec <= 85 && v.views >= 50
   );
   if (matureShorts.length < 4) {
-    return { minWords: 62, maxWords: 75 }; // ~24-29s proven loop sweet spot
+    return { minWords: 50, maxWords: 62 }; // ~18-22s high-loop sweet spot (>=100% retention)
   }
 
   const buckets = [
-    { minSec: 18, maxSec: 33, minWords: 60, maxWords: 74, scores: [] as number[] },
-    { minSec: 34, maxSec: 44, minWords: 74, maxWords: 88, scores: [] as number[] },
-    { minSec: 45, maxSec: 90, minWords: 86, maxWords: 98, scores: [] as number[] },
+    { minSec: 16, maxSec: 25, minWords: 50, maxWords: 62, scores: [] as number[] },
+    { minSec: 26, maxSec: 34, minWords: 62, maxWords: 72, scores: [] as number[] },
+    { minSec: 35, maxSec: 90, minWords: 74, maxWords: 88, scores: [] as number[] },
   ];
 
   for (const s of matureShorts) {
@@ -654,10 +654,10 @@ function computeOptimalShortWordBounds(liveVideos: LiveVideoMetric[]): { minWord
     if (b) b.scores.push(s.compositeScore);
   }
 
-  // Prefer crisp 24-31s loop unless a longer bucket beats it by >20%
+  // Prefer crisp 18-23s loop unless a longer bucket beats it by >20%
   let bestBucket = buckets[0];
   let bestAvg = buckets[0].scores.length
-    ? (buckets[0].scores.reduce((a, c) => a + c, 0) / buckets[0].scores.length) * 1.12
+    ? (buckets[0].scores.reduce((a, c) => a + c, 0) / buckets[0].scores.length) * 1.15
     : 1200;
 
   for (const b of buckets.slice(1)) {
@@ -798,6 +798,16 @@ export function buildSelfLearningCreativePlan(
         .join(' | ');
       lines.push(
         `- Títulos que FRENARON el alcance en público frío (EVITAR su tono académico/lento o falta de urgencia humana): ${weakSample}.`
+      );
+    }
+    const lowCtrLongs = matureLongs
+      .filter(l => typeof l.impressionClickThroughRate === 'number' && (l.impressions || 0) >= 300 && (l.impressionClickThroughRate || 0) < 0.02)
+      .slice(0, 3);
+    if (lowCtrLongs.length > 0) {
+      lines.push(
+        `- Títulos 16:9 con CTR BAJO (<2% en impresiones reales — PROHIBIDO repetir ese estilo con spoiler o vago): ${lowCtrLongs
+          .map(l => `"${l.title}" (${((l.impressionClickThroughRate || 0) * 100).toFixed(1)}% CTR en ${l.impressions} imp)`)
+          .join(' | ')}.`
       );
     }
     lines.push(
