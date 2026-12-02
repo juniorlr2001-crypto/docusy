@@ -20,7 +20,8 @@
     "vasili-arkhipov-submarino-b59",
     "aron-ralston-127-horas",
     "mary-celeste-barco-fantasma",
-    "cueva-movile-aislada-5-millones-anios"
+    "cueva-movile-aislada-5-millones-anios",
+    "steven-callahan-76-dias-atlantico"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -46,7 +47,8 @@
     "vasili_arjipov",
     "aron_ralston",
     "mary_celeste",
-    "cueva_de_movile"
+    "cueva_de_movile",
+    "burning_kingdom"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -70,9 +72,10 @@
     "el_oficial_encerrado_en_un_submarino_sin_oxigeno_que_se_nego_a_disparar_un_torpedo_nuclear",
     "atrapado_127_horas_en_el_fondo_de_un_canon_sin_que_nadie_supiera_donde_estaba",
     "el_barco_encontrado_intacto_en_mitad_del_atlantico_sin_un_solo_tripulante_a_bordo",
-    "la_cueva_sellada_durante_5_5_millones_de_anos_con_una_atmosfera_toxica_y_criaturas_que_jamas_vieron_el_sol"
+    "la_cueva_sellada_durante_5_5_millones_de_anos_con_una_atmosfera_toxica_y_criaturas_que_jamas_vieron_el_sol",
+    "76_dias_solo_en_una_balsa_inflable_de_1_8_metros_cruzando_el_atlantico"
   ],
-  "lastCategory": "ciencia_extrema",
+  "lastCategory": "supervivencia",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -220,6 +223,13 @@
       "wikiTitleEs": "Cueva_de_Movile",
       "titleSeed": "La cueva sellada durante 5.5 millones de años con una atmósfera tóxica y criaturas que jamás vieron el sol",
       "usedAt": "2026-12-01T21:29:50.051Z"
+    },
+    {
+      "id": "steven-callahan-76-dias-atlantico",
+      "category": "supervivencia",
+      "wikiTitleEs": "Burning_Kingdom",
+      "titleSeed": "76 días solo en una balsa inflable de 1.8 metros cruzando el Atlántico",
+      "usedAt": "2026-12-02T21:17:41.895Z"
     }
   ]
 }
