@@ -21,7 +21,8 @@
     "aron-ralston-127-horas",
     "mary-celeste-barco-fantasma",
     "cueva-movile-aislada-5-millones-anios",
-    "steven-callahan-76-dias-atlantico"
+    "steven-callahan-76-dias-atlantico",
+    "reactor-nuclear-natural-oklo"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -48,7 +49,9 @@
     "aron_ralston",
     "mary_celeste",
     "cueva_de_movile",
-    "burning_kingdom"
+    "burning_kingdom",
+    "steven_callahan",
+    "reactor_nuclear_natural_de_oklo"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -73,9 +76,10 @@
     "atrapado_127_horas_en_el_fondo_de_un_canon_sin_que_nadie_supiera_donde_estaba",
     "el_barco_encontrado_intacto_en_mitad_del_atlantico_sin_un_solo_tripulante_a_bordo",
     "la_cueva_sellada_durante_5_5_millones_de_anos_con_una_atmosfera_toxica_y_criaturas_que_jamas_vieron_el_sol",
-    "76_dias_solo_en_una_balsa_inflable_de_1_8_metros_cruzando_el_atlantico"
+    "76_dias_solo_en_una_balsa_inflable_de_1_8_metros_cruzando_el_atlantico",
+    "el_reactor_nuclear_que_funciono_solo_bajo_tierra_hace_2_000_millones_de_anos_antes_de_que_existiera_el_ser_humano"
   ],
-  "lastCategory": "supervivencia",
+  "lastCategory": "ciencia_extrema",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -230,6 +234,13 @@
       "wikiTitleEs": "Burning_Kingdom",
       "titleSeed": "76 días solo en una balsa inflable de 1.8 metros cruzando el Atlántico",
       "usedAt": "2026-12-02T21:17:41.895Z"
+    },
+    {
+      "id": "reactor-nuclear-natural-oklo",
+      "category": "ciencia_extrema",
+      "wikiTitleEs": "Reactor_nuclear_natural_de_Oklo",
+      "titleSeed": "El reactor nuclear que funcionó solo bajo tierra hace 2,000 millones de años antes de que existiera el ser humano",
+      "usedAt": "2026-12-03T15:19:01.380Z"
     }
   ]
 }
