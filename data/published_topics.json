@@ -22,7 +22,8 @@
     "mary-celeste-barco-fantasma",
     "cueva-movile-aislada-5-millones-anios",
     "steven-callahan-76-dias-atlantico",
-    "reactor-nuclear-natural-oklo"
+    "reactor-nuclear-natural-oklo",
+    "manuscrito-voynich-codigo"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -51,7 +52,8 @@
     "cueva_de_movile",
     "burning_kingdom",
     "steven_callahan",
-    "reactor_nuclear_natural_de_oklo"
+    "reactor_nuclear_natural_de_oklo",
+    "manuscrito_voynich"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -77,9 +79,10 @@
     "el_barco_encontrado_intacto_en_mitad_del_atlantico_sin_un_solo_tripulante_a_bordo",
     "la_cueva_sellada_durante_5_5_millones_de_anos_con_una_atmosfera_toxica_y_criaturas_que_jamas_vieron_el_sol",
     "76_dias_solo_en_una_balsa_inflable_de_1_8_metros_cruzando_el_atlantico",
-    "el_reactor_nuclear_que_funciono_solo_bajo_tierra_hace_2_000_millones_de_anos_antes_de_que_existiera_el_ser_humano"
+    "el_reactor_nuclear_que_funciono_solo_bajo_tierra_hace_2_000_millones_de_anos_antes_de_que_existiera_el_ser_humano",
+    "el_libro_ilustrado_del_siglo_xv_escrito_en_un_idioma_que_ningun_criptografo_ni_supercomputadora_ha_podido_leer"
   ],
-  "lastCategory": "ciencia_extrema",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -241,6 +244,13 @@
       "wikiTitleEs": "Reactor_nuclear_natural_de_Oklo",
       "titleSeed": "El reactor nuclear que funcionó solo bajo tierra hace 2,000 millones de años antes de que existiera el ser humano",
       "usedAt": "2026-12-03T15:19:01.380Z"
+    },
+    {
+      "id": "manuscrito-voynich-codigo",
+      "category": "misterios",
+      "wikiTitleEs": "Manuscrito_Voynich",
+      "titleSeed": "El libro ilustrado del siglo XV escrito en un idioma que ningún criptógrafo ni supercomputadora ha podido leer",
+      "usedAt": "2026-12-03T21:15:08.052Z"
     }
   ]
 }
