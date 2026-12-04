@@ -23,7 +23,8 @@
     "cueva-movile-aislada-5-millones-anios",
     "steven-callahan-76-dias-atlantico",
     "reactor-nuclear-natural-oklo",
-    "manuscrito-voynich-codigo"
+    "manuscrito-voynich-codigo",
+    "cueva-de-los-cristales-naica"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -53,7 +54,8 @@
     "burning_kingdom",
     "steven_callahan",
     "reactor_nuclear_natural_de_oklo",
-    "manuscrito_voynich"
+    "manuscrito_voynich",
+    "mina_de_naica"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -80,9 +82,10 @@
     "la_cueva_sellada_durante_5_5_millones_de_anos_con_una_atmosfera_toxica_y_criaturas_que_jamas_vieron_el_sol",
     "76_dias_solo_en_una_balsa_inflable_de_1_8_metros_cruzando_el_atlantico",
     "el_reactor_nuclear_que_funciono_solo_bajo_tierra_hace_2_000_millones_de_anos_antes_de_que_existiera_el_ser_humano",
-    "el_libro_ilustrado_del_siglo_xv_escrito_en_un_idioma_que_ningun_criptografo_ni_supercomputadora_ha_podido_leer"
+    "el_libro_ilustrado_del_siglo_xv_escrito_en_un_idioma_que_ningun_criptografo_ni_supercomputadora_ha_podido_leer",
+    "a_300_metros_bajo_tierra_a_58_grados_la_camara_subterranea_donde_el_cuerpo_humano_solo_resiste_10_minutos"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "ciencia_extrema",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -251,6 +254,13 @@
       "wikiTitleEs": "Manuscrito_Voynich",
       "titleSeed": "El libro ilustrado del siglo XV escrito en un idioma que ningún criptógrafo ni supercomputadora ha podido leer",
       "usedAt": "2026-12-03T21:15:08.052Z"
+    },
+    {
+      "id": "cueva-de-los-cristales-naica",
+      "category": "ciencia_extrema",
+      "wikiTitleEs": "Mina_de_Naica",
+      "titleSeed": "A 300 metros bajo tierra a 58 grados: la cámara subterránea donde el cuerpo humano solo resiste 10 minutos",
+      "usedAt": "2026-12-04T15:23:24.199Z"
     }
   ]
 }
