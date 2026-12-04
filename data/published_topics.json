@@ -24,7 +24,8 @@
     "steven-callahan-76-dias-atlantico",
     "reactor-nuclear-natural-oklo",
     "manuscrito-voynich-codigo",
-    "cueva-de-los-cristales-naica"
+    "cueva-de-los-cristales-naica",
+    "incidente-vela-1979-doble-destello"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -55,7 +56,8 @@
     "steven_callahan",
     "reactor_nuclear_natural_de_oklo",
     "manuscrito_voynich",
-    "mina_de_naica"
+    "mina_de_naica",
+    "incidente_vela"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -83,9 +85,10 @@
     "76_dias_solo_en_una_balsa_inflable_de_1_8_metros_cruzando_el_atlantico",
     "el_reactor_nuclear_que_funciono_solo_bajo_tierra_hace_2_000_millones_de_anos_antes_de_que_existiera_el_ser_humano",
     "el_libro_ilustrado_del_siglo_xv_escrito_en_un_idioma_que_ningun_criptografo_ni_supercomputadora_ha_podido_leer",
-    "a_300_metros_bajo_tierra_a_58_grados_la_camara_subterranea_donde_el_cuerpo_humano_solo_resiste_10_minutos"
+    "a_300_metros_bajo_tierra_a_58_grados_la_camara_subterranea_donde_el_cuerpo_humano_solo_resiste_10_minutos",
+    "el_doble_destello_en_el_oceano_indico_de_1979_que_ningun_pais_admitio_jamas"
   ],
-  "lastCategory": "ciencia_extrema",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -261,6 +264,13 @@
       "wikiTitleEs": "Mina_de_Naica",
       "titleSeed": "A 300 metros bajo tierra a 58 grados: la cámara subterránea donde el cuerpo humano solo resiste 10 minutos",
       "usedAt": "2026-12-04T15:23:24.199Z"
+    },
+    {
+      "id": "incidente-vela-1979-doble-destello",
+      "category": "misterios",
+      "wikiTitleEs": "Incidente_Vela",
+      "titleSeed": "El doble destello en el océano Índico de 1979 que ningún país admitió jamás",
+      "usedAt": "2026-12-04T21:16:37.409Z"
     }
   ]
 }
