@@ -26,7 +26,8 @@
     "manuscrito-voynich-codigo",
     "cueva-de-los-cristales-naica",
     "incidente-vela-1979-doble-destello",
-    "evento-tunguska-1908-siberia"
+    "evento-tunguska-1908-siberia",
+    "expedicion-franklin-terror-erebus"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -59,7 +60,9 @@
     "manuscrito_voynich",
     "mina_de_naica",
     "incidente_vela",
-    "bolido_de_tunguska"
+    "bolido_de_tunguska",
+    "evento_de_tunguska",
+    "expedicion_perdida_de_franklin"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -89,9 +92,10 @@
     "el_libro_ilustrado_del_siglo_xv_escrito_en_un_idioma_que_ningun_criptografo_ni_supercomputadora_ha_podido_leer",
     "a_300_metros_bajo_tierra_a_58_grados_la_camara_subterranea_donde_el_cuerpo_humano_solo_resiste_10_minutos",
     "el_doble_destello_en_el_oceano_indico_de_1979_que_ningun_pais_admitio_jamas",
-    "la_explosion_sin_crater_que_arraso_80_millones_de_arboles_en_siberia_con_la_fuerza_de_185_bombas_de_hiroshima"
+    "la_explosion_sin_crater_que_arraso_80_millones_de_arboles_en_siberia_con_la_fuerza_de_185_bombas_de_hiroshima",
+    "los_dos_barcos_que_desaparecieron_con_129_hombres_en_el_artico_y_tardaron_169_anos_en_aparecer_bajo_el_hielo"
   ],
-  "lastCategory": "ciencia_extrema",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -281,6 +285,13 @@
       "wikiTitleEs": "Bólido_de_Tunguska",
       "titleSeed": "La explosión sin cráter que arrasó 80 millones de árboles en Siberia con la fuerza de 185 bombas de Hiroshima",
       "usedAt": "2026-12-05T15:31:38.405Z"
+    },
+    {
+      "id": "expedicion-franklin-terror-erebus",
+      "category": "misterios",
+      "wikiTitleEs": "Expedición_perdida_de_Franklin",
+      "titleSeed": "Los dos barcos que desaparecieron con 129 hombres en el Ártico y tardaron 169 años en aparecer bajo el hielo",
+      "usedAt": "2026-12-05T21:21:53.255Z"
     }
   ]
 }
