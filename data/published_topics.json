@@ -25,7 +25,8 @@
     "reactor-nuclear-natural-oklo",
     "manuscrito-voynich-codigo",
     "cueva-de-los-cristales-naica",
-    "incidente-vela-1979-doble-destello"
+    "incidente-vela-1979-doble-destello",
+    "evento-tunguska-1908-siberia"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -57,7 +58,8 @@
     "reactor_nuclear_natural_de_oklo",
     "manuscrito_voynich",
     "mina_de_naica",
-    "incidente_vela"
+    "incidente_vela",
+    "bolido_de_tunguska"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -86,9 +88,10 @@
     "el_reactor_nuclear_que_funciono_solo_bajo_tierra_hace_2_000_millones_de_anos_antes_de_que_existiera_el_ser_humano",
     "el_libro_ilustrado_del_siglo_xv_escrito_en_un_idioma_que_ningun_criptografo_ni_supercomputadora_ha_podido_leer",
     "a_300_metros_bajo_tierra_a_58_grados_la_camara_subterranea_donde_el_cuerpo_humano_solo_resiste_10_minutos",
-    "el_doble_destello_en_el_oceano_indico_de_1979_que_ningun_pais_admitio_jamas"
+    "el_doble_destello_en_el_oceano_indico_de_1979_que_ningun_pais_admitio_jamas",
+    "la_explosion_sin_crater_que_arraso_80_millones_de_arboles_en_siberia_con_la_fuerza_de_185_bombas_de_hiroshima"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "ciencia_extrema",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -271,6 +274,13 @@
       "wikiTitleEs": "Incidente_Vela",
       "titleSeed": "El doble destello en el océano Índico de 1979 que ningún país admitió jamás",
       "usedAt": "2026-12-04T21:16:37.409Z"
+    },
+    {
+      "id": "evento-tunguska-1908-siberia",
+      "category": "ciencia_extrema",
+      "wikiTitleEs": "Bólido_de_Tunguska",
+      "titleSeed": "La explosión sin cráter que arrasó 80 millones de árboles en Siberia con la fuerza de 185 bombas de Hiroshima",
+      "usedAt": "2026-12-05T15:31:38.405Z"
     }
   ]
 }
