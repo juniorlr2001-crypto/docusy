@@ -27,7 +27,8 @@
     "cueva-de-los-cristales-naica",
     "incidente-vela-1979-doble-destello",
     "evento-tunguska-1908-siberia",
-    "expedicion-franklin-terror-erebus"
+    "expedicion-franklin-terror-erebus",
+    "harrison-okene-60-horas-bajo-el-mar"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -62,7 +63,8 @@
     "incidente_vela",
     "bolido_de_tunguska",
     "evento_de_tunguska",
-    "expedicion_perdida_de_franklin"
+    "expedicion_perdida_de_franklin",
+    "acuanauta"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -93,9 +95,10 @@
     "a_300_metros_bajo_tierra_a_58_grados_la_camara_subterranea_donde_el_cuerpo_humano_solo_resiste_10_minutos",
     "el_doble_destello_en_el_oceano_indico_de_1979_que_ningun_pais_admitio_jamas",
     "la_explosion_sin_crater_que_arraso_80_millones_de_arboles_en_siberia_con_la_fuerza_de_185_bombas_de_hiroshima",
-    "los_dos_barcos_que_desaparecieron_con_129_hombres_en_el_artico_y_tardaron_169_anos_en_aparecer_bajo_el_hielo"
+    "los_dos_barcos_que_desaparecieron_con_129_hombres_en_el_artico_y_tardaron_169_anos_en_aparecer_bajo_el_hielo",
+    "sobrevivio_60_horas_en_el_fondo_del_oceano_dentro_de_una_burbuja_de_aire_de_1_metro"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "supervivencia",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -292,6 +295,13 @@
       "wikiTitleEs": "Expedición_perdida_de_Franklin",
       "titleSeed": "Los dos barcos que desaparecieron con 129 hombres en el Ártico y tardaron 169 años en aparecer bajo el hielo",
       "usedAt": "2026-12-05T21:21:53.255Z"
+    },
+    {
+      "id": "harrison-okene-60-horas-bajo-el-mar",
+      "category": "supervivencia",
+      "wikiTitleEs": "Acuanauta",
+      "titleSeed": "Sobrevivió 60 horas en el fondo del océano dentro de una burbuja de aire de 1 metro",
+      "usedAt": "2026-12-06T15:19:11.995Z"
     }
   ]
 }
