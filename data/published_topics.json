@@ -28,7 +28,8 @@
     "incidente-vela-1979-doble-destello",
     "evento-tunguska-1908-siberia",
     "expedicion-franklin-terror-erebus",
-    "harrison-okene-60-horas-bajo-el-mar"
+    "harrison-okene-60-horas-bajo-el-mar",
+    "manhattan-project-trinity"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -64,7 +65,9 @@
     "bolido_de_tunguska",
     "evento_de_tunguska",
     "expedicion_perdida_de_franklin",
-    "acuanauta"
+    "acuanauta",
+    "harrison_okene",
+    "prueba_trinity"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -96,9 +99,10 @@
     "el_doble_destello_en_el_oceano_indico_de_1979_que_ningun_pais_admitio_jamas",
     "la_explosion_sin_crater_que_arraso_80_millones_de_arboles_en_siberia_con_la_fuerza_de_185_bombas_de_hiroshima",
     "los_dos_barcos_que_desaparecieron_con_129_hombres_en_el_artico_y_tardaron_169_anos_en_aparecer_bajo_el_hielo",
-    "sobrevivio_60_horas_en_el_fondo_del_oceano_dentro_de_una_burbuja_de_aire_de_1_metro"
+    "sobrevivio_60_horas_en_el_fondo_del_oceano_dentro_de_una_burbuja_de_aire_de_1_metro",
+    "el_dia_que_la_atmosfera_terrestre_estuvo_a_punto_de_arder"
   ],
-  "lastCategory": "supervivencia",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -302,6 +306,13 @@
       "wikiTitleEs": "Acuanauta",
       "titleSeed": "Sobrevivió 60 horas en el fondo del océano dentro de una burbuja de aire de 1 metro",
       "usedAt": "2026-12-06T15:19:11.995Z"
+    },
+    {
+      "id": "manhattan-project-trinity",
+      "category": "misterios",
+      "wikiTitleEs": "Prueba_Trinity",
+      "titleSeed": "El día que la atmósfera terrestre estuvo a punto de arder",
+      "usedAt": "2026-12-06T21:20:44.418Z"
     }
   ]
 }

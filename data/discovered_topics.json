@@ -1,0 +1,38 @@
+[
+  {
+    "id": "manhattan-project-trinity",
+    "category": "misterios",
+    "titleSeed": "El día que la atmósfera terrestre estuvo a punto de arder",
+    "angle": "Los científicos del Proyecto Manhattan calcularon brevemente si la primera detonación nuclear en Alamogordo en 1945 desencadenaría una reacción en cadena global.",
+    "wikiTitleEs": "Prueba_Trinity",
+    "mood": "tension",
+    "visualTheme": "Intense IMAX 70mm cinematography showing vast desert expanses at dawn, dramatic contrasting shadows, and raw anticipation before a blinding flash of light"
+  },
+  {
+    "id": "el-nino-fenomeno",
+    "category": "misterios",
+    "titleSeed": "El monstruo marino invisible que altera el clima global",
+    "angle": "Una corriente cálida anómala en el Pacífico bautizada por pescadores peruanos desata sequías extremas y huracanes catastróficos en todo el planeta.",
+    "wikiTitleEs": "El_Niño_(fenómeno)",
+    "mood": "awe",
+    "visualTheme": "Breathtaking IMAX 70mm aerial shots of turbulent ocean waves, torrential rains battering rugged coastlines, and satellite-view atmospheric pressure dynamics"
+  },
+  {
+    "id": "cueva-de-altamira",
+    "category": "misterios",
+    "titleSeed": "La pinacoteca rupestre oculta durante 14 mil años",
+    "angle": "Un cazador descubrió por casualidad en Cantabria en 1879 un santuario paleolítico con pinturas rupestres tan perfectas que la ciencia tardó décadas en creer que eran reales.",
+    "wikiTitleEs": "Cueva_de_Altamira",
+    "mood": "awe",
+    "visualTheme": "Deep subterranean IMAX 70mm lighting revealing vivid ochre and charcoal bison paintings on uneven limestone rock walls illuminated by a single handheld torch"
+  },
+  {
+    "id": "terremoto-de-valdivia-1960",
+    "category": "misterios",
+    "titleSeed": "El terremoto más violento jamás registrado en la Tierra",
+    "angle": "El cataclismo de magnitud 9.5 sacudió Chile el 22 de mayo de 1960, alterando el eje de rotación del planeta y generando tsunamis que cruzaron el Pacífico.",
+    "wikiTitleEs": "Terremoto_de_Valdivia_de_1960",
+    "mood": "survival",
+    "visualTheme": "Dramatic IMAX 70mm wide-angle historical footage and cinematic recreations of massive coastal waves crashing against shattered concrete infrastructure under gray skies"
+  }
+]
