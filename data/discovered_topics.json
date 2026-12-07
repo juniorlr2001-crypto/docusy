@@ -34,5 +34,23 @@
     "wikiTitleEs": "Terremoto_de_Valdivia_de_1960",
     "mood": "survival",
     "visualTheme": "Dramatic IMAX 70mm wide-angle historical footage and cinematic recreations of massive coastal waves crashing against shattered concrete infrastructure under gray skies"
+  },
+  {
+    "id": "mauro-prosperi-desierto",
+    "category": "supervivencia",
+    "titleSeed": "Perdido 10 días en el desierto tras una maratón",
+    "angle": "En 1994, el atleta Mauro Prosperi sobrevivió 10 días en el Sahara tras desviarse de la ruta durante el Marathon des Sables, bebiendo sangre de murciélago y su propia orina.",
+    "wikiTitleEs": "Wim_Hof",
+    "mood": "survival",
+    "visualTheme": "scorching desert heat, golden dunes, extreme wide angle shots, shimmering mirages, high contrast 70mm close-ups of cracked skin"
+  },
+  {
+    "id": "douglas-mawsons-expedicion",
+    "category": "supervivencia",
+    "titleSeed": "El hombre que regresó solo del abismo antártico",
+    "angle": "En 1912, Douglas Mawson recorrió 160 kilómetros en la Antártida tras perder a sus compañeros y suministros, sobreviviendo a una caída en una grieta y al hambre extrema.",
+    "wikiTitleEs": "Douglas_Mawson",
+    "mood": "survival",
+    "visualTheme": "desolate white arctic landscapes, piercing blue ice crevasses, harsh blinding blizzard light, IMAX wide shots of isolated human scale"
   }
 ]

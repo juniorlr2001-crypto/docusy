@@ -30,7 +30,8 @@
     "expedicion-franklin-terror-erebus",
     "harrison-okene-60-horas-bajo-el-mar",
     "manhattan-project-trinity",
-    "gimly-glider-vuelo-143"
+    "gimly-glider-vuelo-143",
+    "mauro-prosperi-desierto"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -69,7 +70,8 @@
     "acuanauta",
     "harrison_okene",
     "prueba_trinity",
-    "vuelo_143_de_air_canada"
+    "vuelo_143_de_air_canada",
+    "wim_hof"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -103,9 +105,10 @@
     "los_dos_barcos_que_desaparecieron_con_129_hombres_en_el_artico_y_tardaron_169_anos_en_aparecer_bajo_el_hielo",
     "sobrevivio_60_horas_en_el_fondo_del_oceano_dentro_de_una_burbuja_de_aire_de_1_metro",
     "el_dia_que_la_atmosfera_terrestre_estuvo_a_punto_de_arder",
-    "sin_una_gota_de_combustible_a_12_000_metros_el_error_de_litros_y_libras_del_planeador_de_gimli"
+    "sin_una_gota_de_combustible_a_12_000_metros_el_error_de_litros_y_libras_del_planeador_de_gimli",
+    "perdido_10_dias_en_el_desierto_tras_una_maraton"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "supervivencia",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -323,6 +326,13 @@
       "wikiTitleEs": "Vuelo_143_de_Air_Canada",
       "titleSeed": "Sin una gota de combustible a 12,000 metros: el error de litros y libras del Planeador de Gimli",
       "usedAt": "2026-12-07T15:12:23.132Z"
+    },
+    {
+      "id": "mauro-prosperi-desierto",
+      "category": "supervivencia",
+      "wikiTitleEs": "Wim_Hof",
+      "titleSeed": "Perdido 10 días en el desierto tras una maratón",
+      "usedAt": "2026-12-07T21:15:26.910Z"
     }
   ]
 }
