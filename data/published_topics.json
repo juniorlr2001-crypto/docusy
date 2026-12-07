@@ -29,7 +29,8 @@
     "evento-tunguska-1908-siberia",
     "expedicion-franklin-terror-erebus",
     "harrison-okene-60-horas-bajo-el-mar",
-    "manhattan-project-trinity"
+    "manhattan-project-trinity",
+    "gimly-glider-vuelo-143"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -67,7 +68,8 @@
     "expedicion_perdida_de_franklin",
     "acuanauta",
     "harrison_okene",
-    "prueba_trinity"
+    "prueba_trinity",
+    "vuelo_143_de_air_canada"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -100,9 +102,10 @@
     "la_explosion_sin_crater_que_arraso_80_millones_de_arboles_en_siberia_con_la_fuerza_de_185_bombas_de_hiroshima",
     "los_dos_barcos_que_desaparecieron_con_129_hombres_en_el_artico_y_tardaron_169_anos_en_aparecer_bajo_el_hielo",
     "sobrevivio_60_horas_en_el_fondo_del_oceano_dentro_de_una_burbuja_de_aire_de_1_metro",
-    "el_dia_que_la_atmosfera_terrestre_estuvo_a_punto_de_arder"
+    "el_dia_que_la_atmosfera_terrestre_estuvo_a_punto_de_arder",
+    "sin_una_gota_de_combustible_a_12_000_metros_el_error_de_litros_y_libras_del_planeador_de_gimli"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -313,6 +316,13 @@
       "wikiTitleEs": "Prueba_Trinity",
       "titleSeed": "El día que la atmósfera terrestre estuvo a punto de arder",
       "usedAt": "2026-12-06T21:20:44.418Z"
+    },
+    {
+      "id": "gimly-glider-vuelo-143",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Vuelo_143_de_Air_Canada",
+      "titleSeed": "Sin una gota de combustible a 12,000 metros: el error de litros y libras del Planeador de Gimli",
+      "usedAt": "2026-12-07T15:12:23.132Z"
     }
   ]
 }
