@@ -52,5 +52,41 @@
     "wikiTitleEs": "Douglas_Mawson",
     "mood": "survival",
     "visualTheme": "desolate white arctic landscapes, piercing blue ice crevasses, harsh blinding blizzard light, IMAX wide shots of isolated human scale"
+  },
+  {
+    "id": "lago-nyos-explosion",
+    "category": "ciencia_extrema",
+    "titleSeed": "El lago que asfixió a 1.746 personas en una noche",
+    "angle": "En 1986, el lago Nyos en Camerún liberó una nube invisible de CO2 que exterminó instantáneamente a toda forma de vida en un radio de 25 kilómetros.",
+    "wikiTitleEs": "Lago_Nyos",
+    "mood": "survival",
+    "visualTheme": "hazy misty atmosphere, high contrast, eerie silence in a desolate tropical landscape, cinematic 70mm aerial shots"
+  },
+  {
+    "id": "vuelo-232-impacto",
+    "category": "ciencia_extrema",
+    "titleSeed": "Sobrevivir a un avión sin controles a 300 km/h",
+    "angle": "En 1989, el vuelo 232 de United Airlines perdió todos sus sistemas hidráulicos y la tripulación logró aterrizar usando solo el empuje asimétrico de los motores.",
+    "wikiTitleEs": "Vuelo_232_de_United_Airlines",
+    "mood": "tension",
+    "visualTheme": "grainy cockpit footage, intense close-ups of mechanical failure, sweeping wide shots of a burning fuselage on a runway, IMAX 70mm realism"
+  },
+  {
+    "id": "batiscafo-trieste-abismo",
+    "category": "ciencia_extrema",
+    "titleSeed": "El descenso a 10.911 metros de profundidad",
+    "angle": "En 1960, Jacques Piccard y Don Walsh se convirtieron en los primeros humanos en alcanzar el punto más profundo de la Tierra en el batiscafo Trieste.",
+    "wikiTitleEs": "Batiscafo_Trieste",
+    "mood": "awe",
+    "visualTheme": "crushing oceanic pressure, deep dark blue tones, metallic claustrophobic interior, high-resolution textures of deep-sea exploration"
+  },
+  {
+    "id": "desastre-bhopal-quimico",
+    "category": "ciencia_extrema",
+    "titleSeed": "La fuga tóxica que marcó a medio millón de vidas",
+    "angle": "En 1984, el escape de 40 toneladas de isocianato de metilo en una planta de pesticidas en India causó el peor desastre industrial de la historia moderna.",
+    "wikiTitleEs": "Desastre_de_Bhopal",
+    "mood": "tension",
+    "visualTheme": "nocturnal industrial nightmare, thick chemical fog illuminated by orange sodium vapor streetlights, high-contrast silhouettes"
   }
 ]

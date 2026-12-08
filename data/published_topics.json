@@ -32,7 +32,8 @@
     "manhattan-project-trinity",
     "gimly-glider-vuelo-143",
     "mauro-prosperi-desierto",
-    "ariane-5-vuelo-501-codigo"
+    "ariane-5-vuelo-501-codigo",
+    "lago-nyos-explosion"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -73,7 +74,9 @@
     "prueba_trinity",
     "vuelo_143_de_air_canada",
     "wim_hof",
-    "ariane_5"
+    "ariane_5",
+    "vuelo_501_del_ariane_5",
+    "lago_nyos"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -109,9 +112,10 @@
     "el_dia_que_la_atmosfera_terrestre_estuvo_a_punto_de_arder",
     "sin_una_gota_de_combustible_a_12_000_metros_el_error_de_litros_y_libras_del_planeador_de_gimli",
     "perdido_10_dias_en_el_desierto_tras_una_maraton",
-    "los_37_segundos_que_costaron_370_millones_la_linea_de_codigo_que_hizo_explotar_al_cohete_ariane_5"
+    "los_37_segundos_que_costaron_370_millones_la_linea_de_codigo_que_hizo_explotar_al_cohete_ariane_5",
+    "el_lago_que_asfixio_a_1_746_personas_en_una_noche"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "ciencia_extrema",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -343,6 +347,13 @@
       "wikiTitleEs": "Ariane_5",
       "titleSeed": "Los 37 segundos que costaron 370 millones: la línea de código que hizo explotar al cohete Ariane 5",
       "usedAt": "2026-12-08T15:21:25.543Z"
+    },
+    {
+      "id": "lago-nyos-explosion",
+      "category": "ciencia_extrema",
+      "wikiTitleEs": "Lago_Nyos",
+      "titleSeed": "El lago que asfixió a 1.746 personas en una noche",
+      "usedAt": "2026-12-08T21:15:56.004Z"
     }
   ]
 }
