@@ -33,7 +33,8 @@
     "gimly-glider-vuelo-143",
     "mauro-prosperi-desierto",
     "ariane-5-vuelo-501-codigo",
-    "lago-nyos-explosion"
+    "lago-nyos-explosion",
+    "lago-peigneur-remolino-taladro"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -76,7 +77,8 @@
     "wim_hof",
     "ariane_5",
     "vuelo_501_del_ariane_5",
-    "lago_nyos"
+    "lago_nyos",
+    "lago_peigneur"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -113,9 +115,10 @@
     "sin_una_gota_de_combustible_a_12_000_metros_el_error_de_litros_y_libras_del_planeador_de_gimli",
     "perdido_10_dias_en_el_desierto_tras_una_maraton",
     "los_37_segundos_que_costaron_370_millones_la_linea_de_codigo_que_hizo_explotar_al_cohete_ariane_5",
-    "el_lago_que_asfixio_a_1_746_personas_en_una_noche"
+    "el_lago_que_asfixio_a_1_746_personas_en_una_noche",
+    "el_dia_que_un_taladro_perforo_por_error_una_mina_de_sal_y_se_trago_un_lago_entero_en_minutos"
   ],
-  "lastCategory": "ciencia_extrema",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -354,6 +357,13 @@
       "wikiTitleEs": "Lago_Nyos",
       "titleSeed": "El lago que asfixió a 1.746 personas en una noche",
       "usedAt": "2026-12-08T21:15:56.004Z"
+    },
+    {
+      "id": "lago-peigneur-remolino-taladro",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Lago_Peigneur",
+      "titleSeed": "El día que un taladro perforó por error una mina de sal y se tragó un lago entero en minutos",
+      "usedAt": "2026-12-09T15:31:03.714Z"
     }
   ]
 }
