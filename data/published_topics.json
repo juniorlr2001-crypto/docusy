@@ -35,7 +35,8 @@
     "ariane-5-vuelo-501-codigo",
     "lago-nyos-explosion",
     "lago-peigneur-remolino-taladro",
-    "vuelo-232-impacto"
+    "vuelo-232-impacto",
+    "el-nino-fenomeno"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -80,7 +81,8 @@
     "vuelo_501_del_ariane_5",
     "lago_nyos",
     "lago_peigneur",
-    "vuelo_232_de_united_airlines"
+    "vuelo_232_de_united_airlines",
+    "el_nino_fenomeno"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -119,9 +121,10 @@
     "los_37_segundos_que_costaron_370_millones_la_linea_de_codigo_que_hizo_explotar_al_cohete_ariane_5",
     "el_lago_que_asfixio_a_1_746_personas_en_una_noche",
     "el_dia_que_un_taladro_perforo_por_error_una_mina_de_sal_y_se_trago_un_lago_entero_en_minutos",
-    "sobrevivir_a_un_avion_sin_controles_a_300_km_h"
+    "sobrevivir_a_un_avion_sin_controles_a_300_km_h",
+    "el_monstruo_marino_invisible_que_altera_el_clima_global"
   ],
-  "lastCategory": "ciencia_extrema",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -374,6 +377,13 @@
       "wikiTitleEs": "Vuelo_232_de_United_Airlines",
       "titleSeed": "Sobrevivir a un avión sin controles a 300 km/h",
       "usedAt": "2026-12-09T21:14:03.743Z"
+    },
+    {
+      "id": "el-nino-fenomeno",
+      "category": "misterios",
+      "wikiTitleEs": "El_Niño_(fenómeno)",
+      "titleSeed": "El monstruo marino invisible que altera el clima global",
+      "usedAt": "2026-12-10T21:12:07.676Z"
     }
   ]
 }
