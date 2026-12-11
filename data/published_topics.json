@@ -36,7 +36,8 @@
     "lago-nyos-explosion",
     "lago-peigneur-remolino-taladro",
     "vuelo-232-impacto",
-    "el-nino-fenomeno"
+    "el-nino-fenomeno",
+    "batiscafo-trieste-abismo"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -82,7 +83,8 @@
     "lago_nyos",
     "lago_peigneur",
     "vuelo_232_de_united_airlines",
-    "el_nino_fenomeno"
+    "el_nino_fenomeno",
+    "batiscafo_trieste"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -122,9 +124,10 @@
     "el_lago_que_asfixio_a_1_746_personas_en_una_noche",
     "el_dia_que_un_taladro_perforo_por_error_una_mina_de_sal_y_se_trago_un_lago_entero_en_minutos",
     "sobrevivir_a_un_avion_sin_controles_a_300_km_h",
-    "el_monstruo_marino_invisible_que_altera_el_clima_global"
+    "el_monstruo_marino_invisible_que_altera_el_clima_global",
+    "el_descenso_a_10_911_metros_de_profundidad"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "ciencia_extrema",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -384,6 +387,13 @@
       "wikiTitleEs": "El_Niño_(fenómeno)",
       "titleSeed": "El monstruo marino invisible que altera el clima global",
       "usedAt": "2026-12-10T21:12:07.676Z"
+    },
+    {
+      "id": "batiscafo-trieste-abismo",
+      "category": "ciencia_extrema",
+      "wikiTitleEs": "Batiscafo_Trieste",
+      "titleSeed": "El descenso a 10.911 metros de profundidad",
+      "usedAt": "2026-12-11T15:21:47.618Z"
     }
   ]
 }
