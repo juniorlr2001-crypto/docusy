@@ -37,7 +37,8 @@
     "lago-peigneur-remolino-taladro",
     "vuelo-232-impacto",
     "el-nino-fenomeno",
-    "batiscafo-trieste-abismo"
+    "batiscafo-trieste-abismo",
+    "cueva-de-altamira"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -84,7 +85,8 @@
     "lago_peigneur",
     "vuelo_232_de_united_airlines",
     "el_nino_fenomeno",
-    "batiscafo_trieste"
+    "batiscafo_trieste",
+    "cueva_de_altamira"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -125,9 +127,10 @@
     "el_dia_que_un_taladro_perforo_por_error_una_mina_de_sal_y_se_trago_un_lago_entero_en_minutos",
     "sobrevivir_a_un_avion_sin_controles_a_300_km_h",
     "el_monstruo_marino_invisible_que_altera_el_clima_global",
-    "el_descenso_a_10_911_metros_de_profundidad"
+    "el_descenso_a_10_911_metros_de_profundidad",
+    "la_pinacoteca_rupestre_oculta_durante_14_mil_anos"
   ],
-  "lastCategory": "ciencia_extrema",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -394,6 +397,13 @@
       "wikiTitleEs": "Batiscafo_Trieste",
       "titleSeed": "El descenso a 10.911 metros de profundidad",
       "usedAt": "2026-12-11T15:21:47.618Z"
+    },
+    {
+      "id": "cueva-de-altamira",
+      "category": "misterios",
+      "wikiTitleEs": "Cueva_de_Altamira",
+      "titleSeed": "La pinacoteca rupestre oculta durante 14 mil años",
+      "usedAt": "2026-12-11T21:16:34.301Z"
     }
   ]
 }
