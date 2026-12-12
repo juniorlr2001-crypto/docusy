@@ -39,7 +39,8 @@
     "el-nino-fenomeno",
     "batiscafo-trieste-abismo",
     "cueva-de-altamira",
-    "desastre-bhopal-quimico"
+    "desastre-bhopal-quimico",
+    "terremoto-de-valdivia-1960"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -88,7 +89,8 @@
     "el_nino_fenomeno",
     "batiscafo_trieste",
     "cueva_de_altamira",
-    "desastre_de_bhopal"
+    "desastre_de_bhopal",
+    "terremoto_de_valdivia_de_1960"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -131,9 +133,10 @@
     "el_monstruo_marino_invisible_que_altera_el_clima_global",
     "el_descenso_a_10_911_metros_de_profundidad",
     "la_pinacoteca_rupestre_oculta_durante_14_mil_anos",
-    "la_fuga_toxica_que_marco_a_medio_millon_de_vidas"
+    "la_fuga_toxica_que_marco_a_medio_millon_de_vidas",
+    "el_terremoto_mas_violento_jamas_registrado_en_la_tierra"
   ],
-  "lastCategory": "ciencia_extrema",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -414,6 +417,13 @@
       "wikiTitleEs": "Desastre_de_Bhopal",
       "titleSeed": "La fuga tóxica que marcó a medio millón de vidas",
       "usedAt": "2026-12-12T15:22:26.062Z"
+    },
+    {
+      "id": "terremoto-de-valdivia-1960",
+      "category": "misterios",
+      "wikiTitleEs": "Terremoto_de_Valdivia_de_1960",
+      "titleSeed": "El terremoto más violento jamás registrado en la Tierra",
+      "usedAt": "2026-12-12T21:18:53.014Z"
     }
   ]
 }
