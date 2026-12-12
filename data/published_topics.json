@@ -38,7 +38,8 @@
     "vuelo-232-impacto",
     "el-nino-fenomeno",
     "batiscafo-trieste-abismo",
-    "cueva-de-altamira"
+    "cueva-de-altamira",
+    "desastre-bhopal-quimico"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -86,7 +87,8 @@
     "vuelo_232_de_united_airlines",
     "el_nino_fenomeno",
     "batiscafo_trieste",
-    "cueva_de_altamira"
+    "cueva_de_altamira",
+    "desastre_de_bhopal"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -128,9 +130,10 @@
     "sobrevivir_a_un_avion_sin_controles_a_300_km_h",
     "el_monstruo_marino_invisible_que_altera_el_clima_global",
     "el_descenso_a_10_911_metros_de_profundidad",
-    "la_pinacoteca_rupestre_oculta_durante_14_mil_anos"
+    "la_pinacoteca_rupestre_oculta_durante_14_mil_anos",
+    "la_fuga_toxica_que_marco_a_medio_millon_de_vidas"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "ciencia_extrema",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -404,6 +407,13 @@
       "wikiTitleEs": "Cueva_de_Altamira",
       "titleSeed": "La pinacoteca rupestre oculta durante 14 mil años",
       "usedAt": "2026-12-11T21:16:34.301Z"
+    },
+    {
+      "id": "desastre-bhopal-quimico",
+      "category": "ciencia_extrema",
+      "wikiTitleEs": "Desastre_de_Bhopal",
+      "titleSeed": "La fuga tóxica que marcó a medio millón de vidas",
+      "usedAt": "2026-12-12T15:22:26.062Z"
     }
   ]
 }
