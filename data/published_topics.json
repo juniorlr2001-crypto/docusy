@@ -41,7 +41,8 @@
     "cueva-de-altamira",
     "desastre-bhopal-quimico",
     "terremoto-de-valdivia-1960",
-    "terremoto-alaska-1964"
+    "terremoto-alaska-1964",
+    "barco-fantasma-joyita-octubre"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -92,7 +93,8 @@
     "cueva_de_altamira",
     "desastre_de_bhopal",
     "terremoto_de_valdivia_de_1960",
-    "terremoto_de_alaska_de_1964"
+    "terremoto_de_alaska_de_1964",
+    "mv_joyita"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -137,9 +139,10 @@
     "la_pinacoteca_rupestre_oculta_durante_14_mil_anos",
     "la_fuga_toxica_que_marco_a_medio_millon_de_vidas",
     "el_terremoto_mas_violento_jamas_registrado_en_la_tierra",
-    "el_megaterremoto_de_9_2_que_agrieto_la_tierra"
+    "el_megaterremoto_de_9_2_que_agrieto_la_tierra",
+    "el_bergantin_fantasma_hallado_sin_tripulacion"
   ],
-  "lastCategory": "ciencia_extrema",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -434,6 +437,13 @@
       "wikiTitleEs": "Terremoto_de_Alaska_de_1964",
       "titleSeed": "El megaterremoto de 9.2 que agrietó la Tierra",
       "usedAt": "2026-12-13T15:18:07.923Z"
+    },
+    {
+      "id": "barco-fantasma-joyita-octubre",
+      "category": "misterios",
+      "wikiTitleEs": "MV_Joyita",
+      "titleSeed": "El bergantín fantasma hallado sin tripulación",
+      "usedAt": "2026-12-13T21:14:20.384Z"
     }
   ]
 }

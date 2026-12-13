@@ -124,5 +124,23 @@
     "wikiTitleEs": "Krakatoa",
     "mood": "tension",
     "visualTheme": "Epic IMAX wide shot of a colossal dark volcanic ash column piercing the stratosphere over a churning ocean, fiery lightning bolts cutting through smoke"
+  },
+  {
+    "id": "barco-fantasma-joyita-octubre",
+    "category": "misterios",
+    "titleSeed": "El bergantín fantasma hallado sin tripulación",
+    "angle": "En octubre de 1955, el bergantín Joyita apareció flotando a la deriva en el Pacífico Sur con 25 personas a bordo desaparecidas sin rastro y sin señales de lucha.",
+    "wikiTitleEs": "MV_Joyita",
+    "mood": "mystery",
+    "visualTheme": "dark cinematic IMAX 70mm shot of an abandoned wooden ship adrift in the vast Pacific Ocean, moody overcast lighting, weathered deck, high contrast, photorealistic"
+  },
+  {
+    "id": "expedicion-perdida-novaya-zemlya",
+    "category": "misterios",
+    "titleSeed": "Los exploradores atrapados en la noche polar",
+    "angle": "En 1612, la tripulación holandesa liderada por Willem Barentsz sobrevivió un año entero en el Ártico construyendo una casa de madera frente a temperaturas mortales.",
+    "wikiTitleEs": "Willem_Barents",
+    "mood": "survival",
+    "visualTheme": "frozen IMAX 70mm arctic landscape at twilight, a lonely wooden cabin engulfed in deep snow, dramatic blue hour lighting, freezing mist, cinematic scale"
   }
 ]
