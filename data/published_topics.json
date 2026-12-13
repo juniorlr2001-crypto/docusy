@@ -40,7 +40,8 @@
     "batiscafo-trieste-abismo",
     "cueva-de-altamira",
     "desastre-bhopal-quimico",
-    "terremoto-de-valdivia-1960"
+    "terremoto-de-valdivia-1960",
+    "terremoto-alaska-1964"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -90,7 +91,8 @@
     "batiscafo_trieste",
     "cueva_de_altamira",
     "desastre_de_bhopal",
-    "terremoto_de_valdivia_de_1960"
+    "terremoto_de_valdivia_de_1960",
+    "terremoto_de_alaska_de_1964"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -134,9 +136,10 @@
     "el_descenso_a_10_911_metros_de_profundidad",
     "la_pinacoteca_rupestre_oculta_durante_14_mil_anos",
     "la_fuga_toxica_que_marco_a_medio_millon_de_vidas",
-    "el_terremoto_mas_violento_jamas_registrado_en_la_tierra"
+    "el_terremoto_mas_violento_jamas_registrado_en_la_tierra",
+    "el_megaterremoto_de_9_2_que_agrieto_la_tierra"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "ciencia_extrema",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -424,6 +427,13 @@
       "wikiTitleEs": "Terremoto_de_Valdivia_de_1960",
       "titleSeed": "El terremoto más violento jamás registrado en la Tierra",
       "usedAt": "2026-12-12T21:18:53.014Z"
+    },
+    {
+      "id": "terremoto-alaska-1964",
+      "category": "ciencia_extrema",
+      "wikiTitleEs": "Terremoto_de_Alaska_de_1964",
+      "titleSeed": "El megaterremoto de 9.2 que agrietó la Tierra",
+      "usedAt": "2026-12-13T15:18:07.923Z"
     }
   ]
 }

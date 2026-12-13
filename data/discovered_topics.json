@@ -88,5 +88,41 @@
     "wikiTitleEs": "Desastre_de_Bhopal",
     "mood": "tension",
     "visualTheme": "nocturnal industrial nightmare, thick chemical fog illuminated by orange sodium vapor streetlights, high-contrast silhouettes"
+  },
+  {
+    "id": "terremoto-alaska-1964",
+    "category": "ciencia_extrema",
+    "titleSeed": "El megaterremoto de 9.2 que agrietó la Tierra",
+    "angle": "El 27 de marzo de 1964, el sismo más potente de la historia de Norteamérica sacudió Alaska durante 4 minutos y medio, generando tsunamis devastadores.",
+    "wikiTitleEs": "Terremoto_de_Alaska_de_1964",
+    "mood": "tension",
+    "visualTheme": "Cinematic IMAX 70mm shot of massive ground fissures opening up in daylight, realistic documentary lighting, high contrast, detailed textures"
+  },
+  {
+    "id": "sonda-cassini-gran-final",
+    "category": "ciencia_extrema",
+    "titleSeed": "La sonda espacial que se suicidó en Saturno",
+    "angle": "En septiembre de 2017, la nave Cassini se precipitó deliberadamente contra la atmósfera de Saturno tras 20 años de misión para evitar contaminar lunas.",
+    "wikiTitleEs": "Cassini-Huygens",
+    "mood": "awe",
+    "visualTheme": "High-end sci-fi IMAX visual of a golden space probe plunging into the swirling orange and brown storms of Saturn, dramatic starfield backdrop"
+  },
+  {
+    "id": "cueva-krubera-voronia",
+    "category": "ciencia_extrema",
+    "titleSeed": "El descenso al abismo más profundo del planeta",
+    "angle": "La Cueva Krubera-Voronia desciende más de 2.190 metros bajo la tierra en Abjasia, siendo el inframundo rocoso más extremo explorado por humanos.",
+    "wikiTitleEs": "Cueva_de_Voronia",
+    "mood": "survival",
+    "visualTheme": "Dark, claustrophobic IMAX cave cinematography with powerful headlamps cutting through thick underground mist and echoing subterranean waterfalls"
+  },
+  {
+    "id": "erupcion-krakatoa-1883",
+    "category": "ciencia_extrema",
+    "titleSeed": "La explosión volcánica más ruidosa de la historia",
+    "angle": "En agosto de 1883, el volcán Krakatoa colapsó con una detonación escuchada a 4.800 km de distancia, desatando olas gigantescas que arrasaron 165 pueblos.",
+    "wikiTitleEs": "Krakatoa",
+    "mood": "tension",
+    "visualTheme": "Epic IMAX wide shot of a colossal dark volcanic ash column piercing the stratosphere over a churning ocean, fiery lightning bolts cutting through smoke"
   }
 ]
