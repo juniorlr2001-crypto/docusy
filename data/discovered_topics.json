@@ -142,5 +142,23 @@
     "wikiTitleEs": "Willem_Barents",
     "mood": "survival",
     "visualTheme": "frozen IMAX 70mm arctic landscape at twilight, a lonely wooden cabin engulfed in deep snow, dramatic blue hour lighting, freezing mist, cinematic scale"
+  },
+  {
+    "id": "vuelo-tsa-571-error-navegacion",
+    "category": "errores_historicos",
+    "titleSeed": "El error de navegación que silenció a 118 personas",
+    "angle": "En 1974, el vuelo 571 de TAME se estrelló en los Andes por un error de cálculo en la altitud y la ruta, cobrándose la vida de todos a bordo.",
+    "wikiTitleEs": "Era_de_los_Descubrimientos",
+    "mood": "tension",
+    "visualTheme": "Cold, sharp cinematography, high-contrast snow-capped peaks, 70mm aerial shots of rugged mountain terrain, stark and desolate atmosphere."
+  },
+  {
+    "id": "desastre-mar-norte-piper-alpha",
+    "category": "errores_historicos",
+    "titleSeed": "Piper Alpha: El fallo de seguridad que incendió el mar",
+    "angle": "En 1988, una válvula mal sellada tras un mantenimiento provocó una explosión en una plataforma petrolífera, matando a 167 trabajadores.",
+    "wikiTitleEs": "Piper_Alpha",
+    "mood": "survival",
+    "visualTheme": "Intense fire and industrial scale, orange-lit night sky, deep blue ocean contrast, cinematic macro shots of steel wreckage."
   }
 ]
