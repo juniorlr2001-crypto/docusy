@@ -43,7 +43,8 @@
     "terremoto-de-valdivia-1960",
     "terremoto-alaska-1964",
     "barco-fantasma-joyita-octubre",
-    "vuelo-tsa-571-error-navegacion"
+    "vuelo-tsa-571-error-navegacion",
+    "expedicion-perdida-novaya-zemlya"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -96,7 +97,8 @@
     "terremoto_de_valdivia_de_1960",
     "terremoto_de_alaska_de_1964",
     "mv_joyita",
-    "era_de_los_descubrimientos"
+    "era_de_los_descubrimientos",
+    "willem_barents"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -143,9 +145,10 @@
     "el_terremoto_mas_violento_jamas_registrado_en_la_tierra",
     "el_megaterremoto_de_9_2_que_agrieto_la_tierra",
     "el_bergantin_fantasma_hallado_sin_tripulacion",
-    "el_error_de_navegacion_que_silencio_a_118_personas"
+    "el_error_de_navegacion_que_silencio_a_118_personas",
+    "los_exploradores_atrapados_en_la_noche_polar"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -454,6 +457,13 @@
       "wikiTitleEs": "Era_de_los_Descubrimientos",
       "titleSeed": "El error de navegación que silenció a 118 personas",
       "usedAt": "2026-12-14T15:18:35.390Z"
+    },
+    {
+      "id": "expedicion-perdida-novaya-zemlya",
+      "category": "misterios",
+      "wikiTitleEs": "Willem_Barents",
+      "titleSeed": "Los exploradores atrapados en la noche polar",
+      "usedAt": "2026-12-14T21:18:55.657Z"
     }
   ]
 }
