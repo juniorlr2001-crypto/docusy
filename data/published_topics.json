@@ -44,7 +44,8 @@
     "terremoto-alaska-1964",
     "barco-fantasma-joyita-octubre",
     "vuelo-tsa-571-error-navegacion",
-    "expedicion-perdida-novaya-zemlya"
+    "expedicion-perdida-novaya-zemlya",
+    "desastre-mar-norte-piper-alpha"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -98,7 +99,8 @@
     "terremoto_de_alaska_de_1964",
     "mv_joyita",
     "era_de_los_descubrimientos",
-    "willem_barents"
+    "willem_barents",
+    "piper_alpha"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -146,9 +148,10 @@
     "el_megaterremoto_de_9_2_que_agrieto_la_tierra",
     "el_bergantin_fantasma_hallado_sin_tripulacion",
     "el_error_de_navegacion_que_silencio_a_118_personas",
-    "los_exploradores_atrapados_en_la_noche_polar"
+    "los_exploradores_atrapados_en_la_noche_polar",
+    "piper_alpha_el_fallo_de_seguridad_que_incendio_el_mar"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -464,6 +467,13 @@
       "wikiTitleEs": "Willem_Barents",
       "titleSeed": "Los exploradores atrapados en la noche polar",
       "usedAt": "2026-12-14T21:18:55.657Z"
+    },
+    {
+      "id": "desastre-mar-norte-piper-alpha",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Piper_Alpha",
+      "titleSeed": "Piper Alpha: El fallo de seguridad que incendió el mar",
+      "usedAt": "2026-12-15T15:23:05.859Z"
     }
   ]
 }
