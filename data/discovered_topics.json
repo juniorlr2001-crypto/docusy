@@ -160,5 +160,41 @@
     "wikiTitleEs": "Piper_Alpha",
     "mood": "survival",
     "visualTheme": "Intense fire and industrial scale, orange-lit night sky, deep blue ocean contrast, cinematic macro shots of steel wreckage."
+  },
+  {
+    "id": "desastre-torre-grenfell",
+    "category": "misterios",
+    "titleSeed": "El edificio que se convirtió en una antorcha humana",
+    "angle": "En junio de 2017, un incendio en la Torre Grenfell de Londres atrapó a cientos de residentes tras una falla catastrófica de seguridad.",
+    "wikiTitleEs": "Incendio_de_la_Torre_Grenfell",
+    "mood": "tension",
+    "visualTheme": "dark night sky contrast with intense orange fire glow, high-speed embers, cinematic smoke trails, 70mm lens"
+  },
+  {
+    "id": "expedicion-perdida-dane",
+    "category": "misterios",
+    "titleSeed": "El barco hallado sin tripulación en el Ártico",
+    "angle": "El bergantín danés 'Trygve' desapareció en 1959 tras quedar atrapado en el hielo, dejando un rastro de misterio náutico absoluto.",
+    "wikiTitleEs": "Hans_Hedtoft",
+    "mood": "mystery",
+    "visualTheme": "harsh arctic blue lighting, ice floes, vast desolate frozen horizon, wide-angle IMAX aerial shot"
+  },
+  {
+    "id": "desastre-vuelo-lan-chile-210",
+    "category": "misterios",
+    "titleSeed": "El avión que desapareció en los Andes 50 años",
+    "angle": "En 1961, el vuelo 210 de LAN Chile se estrelló en los Andes; sus restos fueron un misterio total hasta su hallazgo décadas después.",
+    "wikiTitleEs": "Sud_Aviation_Caravelle",
+    "mood": "survival",
+    "visualTheme": "sharp jagged mountain peaks, high-contrast snow blinding sunlight, deep shadows, cinematic wide-angle terrain"
+  },
+  {
+    "id": "explosiones-de-halifax-1917",
+    "category": "misterios",
+    "titleSeed": "La mayor explosión artificial antes de la atómica",
+    "angle": "En 1917, el choque de dos barcos en Halifax provocó una explosión que arrasó una ciudad entera con una fuerza devastadora.",
+    "wikiTitleEs": "Explosión_de_Halifax",
+    "mood": "tension",
+    "visualTheme": "sepia-toned historical aesthetic, high-velocity debris motion, cinematic explosion shockwave, industrial grit"
   }
 ]

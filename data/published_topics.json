@@ -45,7 +45,8 @@
     "barco-fantasma-joyita-octubre",
     "vuelo-tsa-571-error-navegacion",
     "expedicion-perdida-novaya-zemlya",
-    "desastre-mar-norte-piper-alpha"
+    "desastre-mar-norte-piper-alpha",
+    "desastre-torre-grenfell"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -100,7 +101,8 @@
     "mv_joyita",
     "era_de_los_descubrimientos",
     "willem_barents",
-    "piper_alpha"
+    "piper_alpha",
+    "incendio_de_la_torre_grenfell"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -149,9 +151,10 @@
     "el_bergantin_fantasma_hallado_sin_tripulacion",
     "el_error_de_navegacion_que_silencio_a_118_personas",
     "los_exploradores_atrapados_en_la_noche_polar",
-    "piper_alpha_el_fallo_de_seguridad_que_incendio_el_mar"
+    "piper_alpha_el_fallo_de_seguridad_que_incendio_el_mar",
+    "el_edificio_que_se_convirtio_en_una_antorcha_humana"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -474,6 +477,13 @@
       "wikiTitleEs": "Piper_Alpha",
       "titleSeed": "Piper Alpha: El fallo de seguridad que incendió el mar",
       "usedAt": "2026-12-15T15:23:05.859Z"
+    },
+    {
+      "id": "desastre-torre-grenfell",
+      "category": "misterios",
+      "wikiTitleEs": "Incendio_de_la_Torre_Grenfell",
+      "titleSeed": "El edificio que se convirtió en una antorcha humana",
+      "usedAt": "2026-12-15T21:18:23.821Z"
     }
   ]
 }
