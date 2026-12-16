@@ -46,7 +46,8 @@
     "vuelo-tsa-571-error-navegacion",
     "expedicion-perdida-novaya-zemlya",
     "desastre-mar-norte-piper-alpha",
-    "desastre-torre-grenfell"
+    "desastre-torre-grenfell",
+    "vuelo-447-desorientacion"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -102,7 +103,8 @@
     "era_de_los_descubrimientos",
     "willem_barents",
     "piper_alpha",
-    "incendio_de_la_torre_grenfell"
+    "incendio_de_la_torre_grenfell",
+    "vuelo_447_de_air_france"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -152,9 +154,10 @@
     "el_error_de_navegacion_que_silencio_a_118_personas",
     "los_exploradores_atrapados_en_la_noche_polar",
     "piper_alpha_el_fallo_de_seguridad_que_incendio_el_mar",
-    "el_edificio_que_se_convirtio_en_una_antorcha_humana"
+    "el_edificio_que_se_convirtio_en_una_antorcha_humana",
+    "el_vuelo_que_cayo_al_abismo_en_4_minutos"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -484,6 +487,13 @@
       "wikiTitleEs": "Incendio_de_la_Torre_Grenfell",
       "titleSeed": "El edificio que se convirtió en una antorcha humana",
       "usedAt": "2026-12-15T21:18:23.821Z"
+    },
+    {
+      "id": "vuelo-447-desorientacion",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Vuelo_447_de_Air_France",
+      "titleSeed": "El vuelo que cayó al abismo en 4 minutos",
+      "usedAt": "2026-12-16T15:26:51.084Z"
     }
   ]
 }

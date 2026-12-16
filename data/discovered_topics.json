@@ -196,5 +196,32 @@
     "wikiTitleEs": "Explosión_de_Halifax",
     "mood": "tension",
     "visualTheme": "sepia-toned historical aesthetic, high-velocity debris motion, cinematic explosion shockwave, industrial grit"
+  },
+  {
+    "id": "vuelo-447-desorientacion",
+    "category": "errores_historicos",
+    "titleSeed": "El vuelo que cayó al abismo en 4 minutos",
+    "angle": "En 2009, el fallo de los sensores Pitot y la confusión de la tripulación provocaron la caída del vuelo 447 de Air France al Atlántico con 228 personas.",
+    "wikiTitleEs": "Vuelo_447_de_Air_France",
+    "mood": "tension",
+    "visualTheme": "dark stormy night, interior cockpit lit by flickering red emergency instrument lights, rain lashing against reinforced glass"
+  },
+  {
+    "id": "desastre-chernobil-error-humano",
+    "category": "errores_historicos",
+    "titleSeed": "El botón que desató el infierno nuclear",
+    "angle": "En 1986, una prueba de seguridad mal ejecutada en el reactor 4 de Chernóbil provocó una explosión masiva que liberó radiación letal en toda Europa.",
+    "wikiTitleEs": "Accidente_de_Chernóbil",
+    "mood": "survival",
+    "visualTheme": "gritty industrial Soviet-era concrete, harsh fluorescent flickers, swirling radioactive dust motes, dramatic shadows"
+  },
+  {
+    "id": "skylab-reentrada-atmosferica",
+    "category": "errores_historicos",
+    "titleSeed": "Cuando una estación espacial cayó sobre la Tierra",
+    "angle": "En 1979, los cálculos erróneos de la NASA sobre la resistencia atmosférica causaron que la estación Skylab se estrellara inesperadamente en Australia.",
+    "wikiTitleEs": "Skylab",
+    "mood": "awe",
+    "visualTheme": "high altitude view of glowing metal debris re-entering the atmosphere, vast Australian outback horizon, cinematic wide angle"
   }
 ]
