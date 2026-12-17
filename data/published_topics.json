@@ -49,7 +49,8 @@
     "desastre-torre-grenfell",
     "vuelo-447-desorientacion",
     "expedicion-perdida-dane",
-    "desastre-chernobil-error-humano"
+    "desastre-chernobil-error-humano",
+    "desastre-vuelo-lan-chile-210"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -108,7 +109,8 @@
     "incendio_de_la_torre_grenfell",
     "vuelo_447_de_air_france",
     "hans_hedtoft",
-    "accidente_de_chernobil"
+    "accidente_de_chernobil",
+    "sud_aviation_caravelle"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -161,9 +163,10 @@
     "el_edificio_que_se_convirtio_en_una_antorcha_humana",
     "el_vuelo_que_cayo_al_abismo_en_4_minutos",
     "el_barco_hallado_sin_tripulacion_en_el_artico",
-    "el_boton_que_desato_el_infierno_nuclear"
+    "el_boton_que_desato_el_infierno_nuclear",
+    "el_avion_que_desaparecio_en_los_andes_50_anos"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -514,6 +517,13 @@
       "wikiTitleEs": "Accidente_de_Chernóbil",
       "titleSeed": "El botón que desató el infierno nuclear",
       "usedAt": "2026-12-17T15:20:21.723Z"
+    },
+    {
+      "id": "desastre-vuelo-lan-chile-210",
+      "category": "misterios",
+      "wikiTitleEs": "Sud_Aviation_Caravelle",
+      "titleSeed": "El avión que desapareció en los Andes 50 años",
+      "usedAt": "2026-12-17T21:21:21.026Z"
     }
   ]
 }
