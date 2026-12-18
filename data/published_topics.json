@@ -50,7 +50,8 @@
     "vuelo-447-desorientacion",
     "expedicion-perdida-dane",
     "desastre-chernobil-error-humano",
-    "desastre-vuelo-lan-chile-210"
+    "desastre-vuelo-lan-chile-210",
+    "skylab-reentrada-atmosferica"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -110,7 +111,8 @@
     "vuelo_447_de_air_france",
     "hans_hedtoft",
     "accidente_de_chernobil",
-    "sud_aviation_caravelle"
+    "sud_aviation_caravelle",
+    "skylab"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -164,9 +166,10 @@
     "el_vuelo_que_cayo_al_abismo_en_4_minutos",
     "el_barco_hallado_sin_tripulacion_en_el_artico",
     "el_boton_que_desato_el_infierno_nuclear",
-    "el_avion_que_desaparecio_en_los_andes_50_anos"
+    "el_avion_que_desaparecio_en_los_andes_50_anos",
+    "cuando_una_estacion_espacial_cayo_sobre_la_tierra"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -524,6 +527,13 @@
       "wikiTitleEs": "Sud_Aviation_Caravelle",
       "titleSeed": "El avión que desapareció en los Andes 50 años",
       "usedAt": "2026-12-17T21:21:21.026Z"
+    },
+    {
+      "id": "skylab-reentrada-atmosferica",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Skylab",
+      "titleSeed": "Cuando una estación espacial cayó sobre la Tierra",
+      "usedAt": "2026-12-18T15:21:12.079Z"
     }
   ]
 }
