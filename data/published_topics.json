@@ -53,7 +53,8 @@
     "desastre-vuelo-lan-chile-210",
     "skylab-reentrada-atmosferica",
     "explosiones-de-halifax-1917",
-    "vuelo-asiana-214-san-francisco"
+    "vuelo-asiana-214-san-francisco",
+    "expedicion-ballena-essex"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -116,7 +117,8 @@
     "sud_aviation_caravelle",
     "skylab",
     "explosion_de_halifax",
-    "vuelo_214_de_asiana_airlines"
+    "vuelo_214_de_asiana_airlines",
+    "ballenero_essex"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -173,9 +175,10 @@
     "el_avion_que_desaparecio_en_los_andes_50_anos",
     "cuando_una_estacion_espacial_cayo_sobre_la_tierra",
     "la_mayor_explosion_artificial_antes_de_la_atomica",
-    "el_error_de_un_segundo_que_partio_un_avion_en_dos"
+    "el_error_de_un_segundo_que_partio_un_avion_en_dos",
+    "el_barco_hundido_por_una_ballena_gigante"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -554,6 +557,13 @@
       "wikiTitleEs": "Vuelo_214_de_Asiana_Airlines",
       "titleSeed": "El error de un segundo que partió un avión en dos",
       "usedAt": "2026-12-19T15:14:56.560Z"
+    },
+    {
+      "id": "expedicion-ballena-essex",
+      "category": "misterios",
+      "wikiTitleEs": "Ballenero_Essex",
+      "titleSeed": "El barco hundido por una ballena gigante",
+      "usedAt": "2026-12-19T21:19:46.564Z"
     }
   ]
 }

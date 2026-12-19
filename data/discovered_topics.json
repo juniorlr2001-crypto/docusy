@@ -259,5 +259,23 @@
     "wikiTitleEs": "Accidente_del_Hindenburg",
     "mood": "tension",
     "visualTheme": "historic style IMAX 70mm cinematography, sepia and fiery orange tones, massive airframe engulfed in violent flames, panicked crowd silhouettes below"
+  },
+  {
+    "id": "expedicion-ballena-essex",
+    "category": "misterios",
+    "titleSeed": "El barco hundido por una ballena gigante",
+    "angle": "En 1820, el ballenero Essex fue embestido por un cachalote, dejando a 20 hombres a la deriva en el Pacífico durante 90 días.",
+    "wikiTitleEs": "Ballenero_Essex",
+    "mood": "survival",
+    "visualTheme": "vast oceanic horizons, stark 70mm close-ups of splintering wood, high-contrast sunlight on salt-crusted skin"
+  },
+  {
+    "id": "vuelo-flying-tiger-739",
+    "category": "misterios",
+    "titleSeed": "96 soldados desaparecidos en el Pacífico",
+    "angle": "En 1962, un avión militar L-1049 con 107 personas a bordo se desvaneció sin rastro ni señal de socorro sobre el océano.",
+    "wikiTitleEs": "Vuelo_739_de_Flying_Tiger_Line",
+    "mood": "mystery",
+    "visualTheme": "eerie atmospheric fog, grainy radar screens, cold blue tones of the deep ocean, cinematic wide-angle shots of empty skies"
   }
 ]
