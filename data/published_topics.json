@@ -52,7 +52,8 @@
     "desastre-chernobil-error-humano",
     "desastre-vuelo-lan-chile-210",
     "skylab-reentrada-atmosferica",
-    "explosiones-de-halifax-1917"
+    "explosiones-de-halifax-1917",
+    "vuelo-asiana-214-san-francisco"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -114,7 +115,8 @@
     "accidente_de_chernobil",
     "sud_aviation_caravelle",
     "skylab",
-    "explosion_de_halifax"
+    "explosion_de_halifax",
+    "vuelo_214_de_asiana_airlines"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -170,9 +172,10 @@
     "el_boton_que_desato_el_infierno_nuclear",
     "el_avion_que_desaparecio_en_los_andes_50_anos",
     "cuando_una_estacion_espacial_cayo_sobre_la_tierra",
-    "la_mayor_explosion_artificial_antes_de_la_atomica"
+    "la_mayor_explosion_artificial_antes_de_la_atomica",
+    "el_error_de_un_segundo_que_partio_un_avion_en_dos"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -544,6 +547,13 @@
       "wikiTitleEs": "Explosión_de_Halifax",
       "titleSeed": "La mayor explosión artificial antes de la atómica",
       "usedAt": "2026-12-18T21:16:06.578Z"
+    },
+    {
+      "id": "vuelo-asiana-214-san-francisco",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Vuelo_214_de_Asiana_Airlines",
+      "titleSeed": "El error de un segundo que partió un avión en dos",
+      "usedAt": "2026-12-19T15:14:56.560Z"
     }
   ]
 }
