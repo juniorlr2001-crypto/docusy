@@ -55,7 +55,8 @@
     "explosiones-de-halifax-1917",
     "vuelo-asiana-214-san-francisco",
     "expedicion-ballena-essex",
-    "desastre-exxon-valdez"
+    "desastre-exxon-valdez",
+    "vuelo-flying-tiger-739"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -120,7 +121,8 @@
     "explosion_de_halifax",
     "vuelo_214_de_asiana_airlines",
     "ballenero_essex",
-    "exxon_valdez"
+    "exxon_valdez",
+    "vuelo_739_de_flying_tiger_line"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -179,9 +181,10 @@
     "la_mayor_explosion_artificial_antes_de_la_atomica",
     "el_error_de_un_segundo_que_partio_un_avion_en_dos",
     "el_barco_hundido_por_una_ballena_gigante",
-    "la_copa_de_mas_que_destruyo_mil_kilometros_de_costa"
+    "la_copa_de_mas_que_destruyo_mil_kilometros_de_costa",
+    "96_soldados_desaparecidos_en_el_pacifico"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -574,6 +577,13 @@
       "wikiTitleEs": "Exxon_Valdez",
       "titleSeed": "La copa de más que destruyó mil kilómetros de costa",
       "usedAt": "2026-12-20T15:14:06.172Z"
+    },
+    {
+      "id": "vuelo-flying-tiger-739",
+      "category": "misterios",
+      "wikiTitleEs": "Vuelo_739_de_Flying_Tiger_Line",
+      "titleSeed": "96 soldados desaparecidos en el Pacífico",
+      "usedAt": "2026-12-20T21:22:12.090Z"
     }
   ]
 }
