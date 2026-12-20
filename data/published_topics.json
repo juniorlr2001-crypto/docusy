@@ -54,7 +54,8 @@
     "skylab-reentrada-atmosferica",
     "explosiones-de-halifax-1917",
     "vuelo-asiana-214-san-francisco",
-    "expedicion-ballena-essex"
+    "expedicion-ballena-essex",
+    "desastre-exxon-valdez"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -118,7 +119,8 @@
     "skylab",
     "explosion_de_halifax",
     "vuelo_214_de_asiana_airlines",
-    "ballenero_essex"
+    "ballenero_essex",
+    "exxon_valdez"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -176,9 +178,10 @@
     "cuando_una_estacion_espacial_cayo_sobre_la_tierra",
     "la_mayor_explosion_artificial_antes_de_la_atomica",
     "el_error_de_un_segundo_que_partio_un_avion_en_dos",
-    "el_barco_hundido_por_una_ballena_gigante"
+    "el_barco_hundido_por_una_ballena_gigante",
+    "la_copa_de_mas_que_destruyo_mil_kilometros_de_costa"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -564,6 +567,13 @@
       "wikiTitleEs": "Ballenero_Essex",
       "titleSeed": "El barco hundido por una ballena gigante",
       "usedAt": "2026-12-19T21:19:46.564Z"
+    },
+    {
+      "id": "desastre-exxon-valdez",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Exxon_Valdez",
+      "titleSeed": "La copa de más que destruyó mil kilómetros de costa",
+      "usedAt": "2026-12-20T15:14:06.172Z"
     }
   ]
 }
