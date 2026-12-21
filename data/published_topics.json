@@ -56,7 +56,8 @@
     "vuelo-asiana-214-san-francisco",
     "expedicion-ballena-essex",
     "desastre-exxon-valdez",
-    "vuelo-flying-tiger-739"
+    "vuelo-flying-tiger-739",
+    "apolo-13-falla-oxigeno"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -122,7 +123,8 @@
     "vuelo_214_de_asiana_airlines",
     "ballenero_essex",
     "exxon_valdez",
-    "vuelo_739_de_flying_tiger_line"
+    "vuelo_739_de_flying_tiger_line",
+    "apolo_13"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -182,9 +184,10 @@
     "el_error_de_un_segundo_que_partio_un_avion_en_dos",
     "el_barco_hundido_por_una_ballena_gigante",
     "la_copa_de_mas_que_destruyo_mil_kilometros_de_costa",
-    "96_soldados_desaparecidos_en_el_pacifico"
+    "96_soldados_desaparecidos_en_el_pacifico",
+    "houston_tenemos_un_fallo_letal_a_300_mil_kilometros"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -584,6 +587,13 @@
       "wikiTitleEs": "Vuelo_739_de_Flying_Tiger_Line",
       "titleSeed": "96 soldados desaparecidos en el Pacífico",
       "usedAt": "2026-12-20T21:22:12.090Z"
+    },
+    {
+      "id": "apolo-13-falla-oxigeno",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Apolo_13",
+      "titleSeed": "Houston, tenemos un fallo letal a 300 mil kilómetros",
+      "usedAt": "2026-12-21T21:21:38.334Z"
     }
   ]
 }
