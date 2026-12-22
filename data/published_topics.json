@@ -58,7 +58,8 @@
     "desastre-exxon-valdez",
     "vuelo-flying-tiger-739",
     "apolo-13-falla-oxigeno",
-    "vuelo-402-taca-motor-apagado"
+    "vuelo-402-taca-motor-apagado",
+    "desastre-de-hindenburg"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -126,7 +127,8 @@
     "exxon_valdez",
     "vuelo_739_de_flying_tiger_line",
     "apolo_13",
-    "vuelo_110_de_taca"
+    "vuelo_110_de_taca",
+    "accidente_del_hindenburg"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -188,9 +190,10 @@
     "la_copa_de_mas_que_destruyo_mil_kilometros_de_costa",
     "96_soldados_desaparecidos_en_el_pacifico",
     "houston_tenemos_un_fallo_letal_a_300_mil_kilometros",
-    "aterrizaje_imposible_un_avion_sin_motores_en_el_barro"
+    "aterrizaje_imposible_un_avion_sin_motores_en_el_barro",
+    "el_gigante_de_gas_que_ardio_en_34_segundos"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -604,6 +607,13 @@
       "wikiTitleEs": "Vuelo_110_de_TACA",
       "titleSeed": "Aterrizaje imposible: Un avión sin motores en el barro",
       "usedAt": "2026-12-22T15:30:15.992Z"
+    },
+    {
+      "id": "desastre-de-hindenburg",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Accidente_del_Hindenburg",
+      "titleSeed": "El gigante de gas que ardió en 34 segundos",
+      "usedAt": "2026-12-22T21:13:27.904Z"
     }
   ]
 }
