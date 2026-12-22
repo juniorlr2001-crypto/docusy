@@ -57,7 +57,8 @@
     "expedicion-ballena-essex",
     "desastre-exxon-valdez",
     "vuelo-flying-tiger-739",
-    "apolo-13-falla-oxigeno"
+    "apolo-13-falla-oxigeno",
+    "vuelo-402-taca-motor-apagado"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -124,7 +125,8 @@
     "ballenero_essex",
     "exxon_valdez",
     "vuelo_739_de_flying_tiger_line",
-    "apolo_13"
+    "apolo_13",
+    "vuelo_110_de_taca"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -185,9 +187,10 @@
     "el_barco_hundido_por_una_ballena_gigante",
     "la_copa_de_mas_que_destruyo_mil_kilometros_de_costa",
     "96_soldados_desaparecidos_en_el_pacifico",
-    "houston_tenemos_un_fallo_letal_a_300_mil_kilometros"
+    "houston_tenemos_un_fallo_letal_a_300_mil_kilometros",
+    "aterrizaje_imposible_un_avion_sin_motores_en_el_barro"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -594,6 +597,13 @@
       "wikiTitleEs": "Apolo_13",
       "titleSeed": "Houston, tenemos un fallo letal a 300 mil kilómetros",
       "usedAt": "2026-12-21T21:21:38.334Z"
+    },
+    {
+      "id": "vuelo-402-taca-motor-apagado",
+      "category": "misterios",
+      "wikiTitleEs": "Vuelo_110_de_TACA",
+      "titleSeed": "Aterrizaje imposible: Un avión sin motores en el barro",
+      "usedAt": "2026-12-22T15:30:15.992Z"
     }
   ]
 }

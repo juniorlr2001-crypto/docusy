@@ -277,5 +277,32 @@
     "wikiTitleEs": "Vuelo_739_de_Flying_Tiger_Line",
     "mood": "mystery",
     "visualTheme": "eerie atmospheric fog, grainy radar screens, cold blue tones of the deep ocean, cinematic wide-angle shots of empty skies"
+  },
+  {
+    "id": "vuelo-402-taca-motor-apagado",
+    "category": "misterios",
+    "titleSeed": "Aterrizaje imposible: Un avión sin motores en el barro",
+    "angle": "En 1988, el Vuelo 110 de TACA perdió ambos motores en plena tormenta y aterrizó en un dique de contención de césped sin heridos.",
+    "wikiTitleEs": "Vuelo_110_de_TACA",
+    "mood": "survival",
+    "visualTheme": "gritty IMAX 70mm close-up of cockpit controls, rain-streaked windows, mud splattering against landing gear, high-contrast lighting"
+  },
+  {
+    "id": "expedicion-byrd-polo-sur",
+    "category": "misterios",
+    "titleSeed": "Operación Highjump: La flota perdida en el Polo Sur",
+    "angle": "En 1946, la mayor expedición a la Antártida con 4700 hombres y 13 barcos enfrentó condiciones climáticas extremas y pérdidas humanas inexplicables.",
+    "wikiTitleEs": "Operación_Highjump",
+    "mood": "mystery",
+    "visualTheme": "vast IMAX aerial shots of ice shelves, blinding white snowstorms, massive naval vessels dwarfed by towering glaciers, cold blue cinematic filter"
+  },
+  {
+    "id": "submarino-k-129-perdido",
+    "category": "misterios",
+    "titleSeed": "El submarino soviético que la CIA intentó robar del mar",
+    "angle": "En 1968, el K-129 se hundió a 5000 metros de profundidad con ojivas nucleares; la CIA construyó un barco secreto para intentar reflotarlo.",
+    "wikiTitleEs": "Submarino_soviético_K-129",
+    "mood": "tension",
+    "visualTheme": "underwater IMAX cinematics of crushed steel hulls, deep-sea abyss, industrial mechanical salvage equipment, dark moody lighting"
   }
 ]
