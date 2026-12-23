@@ -59,7 +59,8 @@
     "vuelo-flying-tiger-739",
     "apolo-13-falla-oxigeno",
     "vuelo-402-taca-motor-apagado",
-    "desastre-de-hindenburg"
+    "desastre-de-hindenburg",
+    "expedicion-byrd-polo-sur"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -128,7 +129,8 @@
     "vuelo_739_de_flying_tiger_line",
     "apolo_13",
     "vuelo_110_de_taca",
-    "accidente_del_hindenburg"
+    "accidente_del_hindenburg",
+    "operacion_highjump"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -191,9 +193,10 @@
     "96_soldados_desaparecidos_en_el_pacifico",
     "houston_tenemos_un_fallo_letal_a_300_mil_kilometros",
     "aterrizaje_imposible_un_avion_sin_motores_en_el_barro",
-    "el_gigante_de_gas_que_ardio_en_34_segundos"
+    "el_gigante_de_gas_que_ardio_en_34_segundos",
+    "operacion_highjump_la_flota_perdida_en_el_polo_sur"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -614,6 +617,13 @@
       "wikiTitleEs": "Accidente_del_Hindenburg",
       "titleSeed": "El gigante de gas que ardió en 34 segundos",
       "usedAt": "2026-12-22T21:13:27.904Z"
+    },
+    {
+      "id": "expedicion-byrd-polo-sur",
+      "category": "misterios",
+      "wikiTitleEs": "Operación_Highjump",
+      "titleSeed": "Operación Highjump: La flota perdida en el Polo Sur",
+      "usedAt": "2026-12-23T15:18:53.967Z"
     }
   ]
 }
