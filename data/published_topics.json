@@ -60,7 +60,8 @@
     "apolo-13-falla-oxigeno",
     "vuelo-402-taca-motor-apagado",
     "desastre-de-hindenburg",
-    "expedicion-byrd-polo-sur"
+    "expedicion-byrd-polo-sur",
+    "vuelo-eastern-air-lines-401"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -130,7 +131,8 @@
     "apolo_13",
     "vuelo_110_de_taca",
     "accidente_del_hindenburg",
-    "operacion_highjump"
+    "operacion_highjump",
+    "vuelo_401_de_eastern_air_lines"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -194,9 +196,10 @@
     "houston_tenemos_un_fallo_letal_a_300_mil_kilometros",
     "aterrizaje_imposible_un_avion_sin_motores_en_el_barro",
     "el_gigante_de_gas_que_ardio_en_34_segundos",
-    "operacion_highjump_la_flota_perdida_en_el_polo_sur"
+    "operacion_highjump_la_flota_perdida_en_el_polo_sur",
+    "el_piloto_que_se_distrajo_por_una_bombilla_fundida"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -624,6 +627,13 @@
       "wikiTitleEs": "Operación_Highjump",
       "titleSeed": "Operación Highjump: La flota perdida en el Polo Sur",
       "usedAt": "2026-12-23T15:18:53.967Z"
+    },
+    {
+      "id": "vuelo-eastern-air-lines-401",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Vuelo_401_de_Eastern_Air_Lines",
+      "titleSeed": "El piloto que se distrajo por una bombilla fundida",
+      "usedAt": "2026-12-23T21:13:49.599Z"
     }
   ]
 }

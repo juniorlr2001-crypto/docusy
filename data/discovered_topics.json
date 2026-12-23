@@ -304,5 +304,32 @@
     "wikiTitleEs": "Submarino_soviético_K-129",
     "mood": "tension",
     "visualTheme": "underwater IMAX cinematics of crushed steel hulls, deep-sea abyss, industrial mechanical salvage equipment, dark moody lighting"
+  },
+  {
+    "id": "vuelo-eastern-air-lines-401",
+    "category": "errores_historicos",
+    "titleSeed": "El piloto que se distrajo por una bombilla fundida",
+    "angle": "El 29 de diciembre de 1972, la tripulación del vuelo 401 de Eastern Air Lines se obsesionó con una luz de aterrizaje defectuosa y estrelló un Boeing 727 en los Everglades de Florida, matando a 101 personas.",
+    "wikiTitleEs": "Vuelo_401_de_Eastern_Air_Lines",
+    "mood": "tension",
+    "visualTheme": "dramatic IMAX 70mm cinematography, dark swamp night illuminated by pale cockpit instrument lights and flashing emergency strobes, eerie green glow"
+  },
+  {
+    "id": "desastre-del-puente-point-pleasant",
+    "category": "errores_historicos",
+    "titleSeed": "El puente que colapsó con cientos de coches en hora punta",
+    "angle": "El 15 de diciembre de 1967, la rotura de una sola barra ocular microscópica en el puente Silver sobre el río Ohio provocó su colapso total en menos de un minuto, cobrándose la vida de 46 personas.",
+    "wikiTitleEs": "Puente_sobre_el_río_Mianus",
+    "mood": "tension",
+    "visualTheme": "cinematic IMAX 70mm documentary style, overcast freezing December afternoon over a dark swollen river, rusty steel trusses snapping under heavy traffic weight"
+  },
+  {
+    "id": "vuelo-173-united-airlines",
+    "category": "errores_historicos",
+    "titleSeed": "El avión que se quedó sin combustible dando vueltas",
+    "angle": "El 28 de diciembre de 1978, un DC-8 se estrelló en un suburbio de Portland tras quedarse completamente sin gasolina, porque el capitán ignoró las alertas de la tripulación sobre el tren de aterrizaje.",
+    "wikiTitleEs": "Vuelo_173_de_United_Airlines",
+    "mood": "tension",
+    "visualTheme": "gritty IMAX 70mm documentary lighting, suburban dusk with silent dead engines, pale amber cockpit warning lights reflecting on terrified pilot faces"
   }
 ]
