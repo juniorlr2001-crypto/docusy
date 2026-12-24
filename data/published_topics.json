@@ -61,7 +61,8 @@
     "vuelo-402-taca-motor-apagado",
     "desastre-de-hindenburg",
     "expedicion-byrd-polo-sur",
-    "vuelo-eastern-air-lines-401"
+    "vuelo-eastern-air-lines-401",
+    "submarino-k-129-perdido"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -132,7 +133,8 @@
     "vuelo_110_de_taca",
     "accidente_del_hindenburg",
     "operacion_highjump",
-    "vuelo_401_de_eastern_air_lines"
+    "vuelo_401_de_eastern_air_lines",
+    "submarino_sovietico_k_129"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -197,9 +199,10 @@
     "aterrizaje_imposible_un_avion_sin_motores_en_el_barro",
     "el_gigante_de_gas_que_ardio_en_34_segundos",
     "operacion_highjump_la_flota_perdida_en_el_polo_sur",
-    "el_piloto_que_se_distrajo_por_una_bombilla_fundida"
+    "el_piloto_que_se_distrajo_por_una_bombilla_fundida",
+    "el_submarino_sovietico_que_la_cia_intento_robar_del_mar"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -634,6 +637,13 @@
       "wikiTitleEs": "Vuelo_401_de_Eastern_Air_Lines",
       "titleSeed": "El piloto que se distrajo por una bombilla fundida",
       "usedAt": "2026-12-23T21:13:49.599Z"
+    },
+    {
+      "id": "submarino-k-129-perdido",
+      "category": "misterios",
+      "wikiTitleEs": "Submarino_soviético_K-129",
+      "titleSeed": "El submarino soviético que la CIA intentó robar del mar",
+      "usedAt": "2026-12-24T15:18:48.616Z"
     }
   ]
 }
