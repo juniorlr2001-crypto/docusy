@@ -62,7 +62,8 @@
     "desastre-de-hindenburg",
     "expedicion-byrd-polo-sur",
     "vuelo-eastern-air-lines-401",
-    "submarino-k-129-perdido"
+    "submarino-k-129-perdido",
+    "desastre-del-puente-point-pleasant"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -134,7 +135,8 @@
     "accidente_del_hindenburg",
     "operacion_highjump",
     "vuelo_401_de_eastern_air_lines",
-    "submarino_sovietico_k_129"
+    "submarino_sovietico_k_129",
+    "puente_sobre_el_rio_mianus"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -200,9 +202,10 @@
     "el_gigante_de_gas_que_ardio_en_34_segundos",
     "operacion_highjump_la_flota_perdida_en_el_polo_sur",
     "el_piloto_que_se_distrajo_por_una_bombilla_fundida",
-    "el_submarino_sovietico_que_la_cia_intento_robar_del_mar"
+    "el_submarino_sovietico_que_la_cia_intento_robar_del_mar",
+    "el_puente_que_colapso_con_cientos_de_coches_en_hora_punta"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -644,6 +647,13 @@
       "wikiTitleEs": "Submarino_soviético_K-129",
       "titleSeed": "El submarino soviético que la CIA intentó robar del mar",
       "usedAt": "2026-12-24T15:18:48.616Z"
+    },
+    {
+      "id": "desastre-del-puente-point-pleasant",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Puente_sobre_el_río_Mianus",
+      "titleSeed": "El puente que colapsó con cientos de coches en hora punta",
+      "usedAt": "2026-12-24T21:21:28.844Z"
     }
   ]
 }
