@@ -64,7 +64,8 @@
     "vuelo-eastern-air-lines-401",
     "submarino-k-129-perdido",
     "desastre-del-puente-point-pleasant",
-    "terremoto-de-lisboa-1755"
+    "terremoto-de-lisboa-1755",
+    "vuelo-173-united-airlines"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -138,7 +139,8 @@
     "vuelo_401_de_eastern_air_lines",
     "submarino_sovietico_k_129",
     "puente_sobre_el_rio_mianus",
-    "terremoto_de_lisboa_de_1755"
+    "terremoto_de_lisboa_de_1755",
+    "vuelo_173_de_united_airlines"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -206,9 +208,10 @@
     "el_piloto_que_se_distrajo_por_una_bombilla_fundida",
     "el_submarino_sovietico_que_la_cia_intento_robar_del_mar",
     "el_puente_que_colapso_con_cientos_de_coches_en_hora_punta",
-    "el_dia_que_lisboa_desaparecio_en_seis_minutos"
+    "el_dia_que_lisboa_desaparecio_en_seis_minutos",
+    "el_avion_que_se_quedo_sin_combustible_dando_vueltas"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -664,6 +667,13 @@
       "wikiTitleEs": "Terremoto_de_Lisboa_de_1755",
       "titleSeed": "El día que Lisboa desapareció en seis minutos",
       "usedAt": "2026-12-25T15:11:13.838Z"
+    },
+    {
+      "id": "vuelo-173-united-airlines",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Vuelo_173_de_United_Airlines",
+      "titleSeed": "El avión que se quedó sin combustible dando vueltas",
+      "usedAt": "2026-12-25T21:17:41.337Z"
     }
   ]
 }
