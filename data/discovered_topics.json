@@ -331,5 +331,41 @@
     "wikiTitleEs": "Vuelo_173_de_United_Airlines",
     "mood": "tension",
     "visualTheme": "gritty IMAX 70mm documentary lighting, suburban dusk with silent dead engines, pale amber cockpit warning lights reflecting on terrified pilot faces"
+  },
+  {
+    "id": "terremoto-de-lisboa-1755",
+    "category": "misterios",
+    "titleSeed": "El día que Lisboa desapareció en seis minutos",
+    "angle": "El 1 de noviembre de 1755, un terremoto de magnitud estimada 8.5 destruyó Lisboa, seguido de un tsunami de 15 metros y voraces incendios que cobraron la vida de más de 60,000 personas en plena festividad de Todos los Santos.",
+    "wikiTitleEs": "Terremoto_de_Lisboa_de_1755",
+    "mood": "tension",
+    "visualTheme": "dramatic IMAX 70mm documentary cinematography, dark smoke rising over historic ruins, towering ocean wave crashing against stone piers, cinematic warm fire glow, high contrast, highly detailed"
+  },
+  {
+    "id": "vuelo-933-de-lacsa",
+    "category": "misterios",
+    "titleSeed": "El avión que aterrizó a ciegas en una calle",
+    "angle": "El 23 de mayo de 1988, el Vuelo 933 de LACSA experimentó una falla total de instrumentos tras atravesar una violenta tormenta y logró aterrizar de emergencia en una concurrida carretera de Costa Rica sin dejar víctimas mortales.",
+    "wikiTitleEs": "Vuelo_181_de_Lufthansa",
+    "mood": "survival",
+    "visualTheme": "dramatic IMAX 70mm documentary cinematography, torrential rain slashing against airplane windshield, illuminated highway asphalt reflecting emergency lights, high tension atmosphere, photorealistic"
+  },
+  {
+    "id": "faro-de-bischoff-lichten-reyes",
+    "category": "misterios",
+    "titleSeed": "El misterio de los fareros tragados por el mar",
+    "angle": "En diciembre de 1900, los tres guardianes del faro de las Islas Flannan desaparecieron sin dejar rastro, dejando una mesa servida y la puerta cerrada en un peñasco azotado por el Atlántico Norte.",
+    "wikiTitleEs": "Eilean_Dubh_Mòr",
+    "mood": "mystery",
+    "visualTheme": "dramatic IMAX 70mm documentary cinematography, moody gray ocean crashing against massive sea cliffs, lonely lighthouse under stormy dark clouds, cinematic cold lighting, highly detailed"
+  },
+  {
+    "id": "desastre-del-k-141-kursk",
+    "category": "misterios",
+    "titleSeed": "La trampa de acero a 108 metros bajo el mar",
+    "angle": "El 12 de agosto de 2000, el submarino nuclear ruso K-141 Kursk se hundió en el mar de Barents tras una doble explosión interna, atrapando a 23 marineros en su compartimento trasero durante horas de desesperada agonía.",
+    "wikiTitleEs": "K-141_Kursk",
+    "mood": "tension",
+    "visualTheme": "dramatic IMAX 70mm documentary cinematography, dark abyssal ocean water, rusted titanium hull resting on the seabed, dim emergency red glow from inside a flooded submarine compartment, hyper-realistic"
   }
 ]

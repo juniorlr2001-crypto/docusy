@@ -63,7 +63,8 @@
     "expedicion-byrd-polo-sur",
     "vuelo-eastern-air-lines-401",
     "submarino-k-129-perdido",
-    "desastre-del-puente-point-pleasant"
+    "desastre-del-puente-point-pleasant",
+    "terremoto-de-lisboa-1755"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -136,7 +137,8 @@
     "operacion_highjump",
     "vuelo_401_de_eastern_air_lines",
     "submarino_sovietico_k_129",
-    "puente_sobre_el_rio_mianus"
+    "puente_sobre_el_rio_mianus",
+    "terremoto_de_lisboa_de_1755"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -203,9 +205,10 @@
     "operacion_highjump_la_flota_perdida_en_el_polo_sur",
     "el_piloto_que_se_distrajo_por_una_bombilla_fundida",
     "el_submarino_sovietico_que_la_cia_intento_robar_del_mar",
-    "el_puente_que_colapso_con_cientos_de_coches_en_hora_punta"
+    "el_puente_que_colapso_con_cientos_de_coches_en_hora_punta",
+    "el_dia_que_lisboa_desaparecio_en_seis_minutos"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -654,6 +657,13 @@
       "wikiTitleEs": "Puente_sobre_el_río_Mianus",
       "titleSeed": "El puente que colapsó con cientos de coches en hora punta",
       "usedAt": "2026-12-24T21:21:28.844Z"
+    },
+    {
+      "id": "terremoto-de-lisboa-1755",
+      "category": "misterios",
+      "wikiTitleEs": "Terremoto_de_Lisboa_de_1755",
+      "titleSeed": "El día que Lisboa desapareció en seis minutos",
+      "usedAt": "2026-12-25T15:11:13.838Z"
     }
   ]
 }
