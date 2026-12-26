@@ -367,5 +367,23 @@
     "wikiTitleEs": "K-141_Kursk",
     "mood": "tension",
     "visualTheme": "dramatic IMAX 70mm documentary cinematography, dark abyssal ocean water, rusted titanium hull resting on the seabed, dim emergency red glow from inside a flooded submarine compartment, hyper-realistic"
+  },
+  {
+    "id": "vuelo-british-airways-9-ceniza",
+    "category": "errores_historicos",
+    "titleSeed": "El avión que se quedó sin motores a 11 mil metros",
+    "angle": "En 1982, el Vuelo 9 de British Airways entró en una nube de ceniza volcánica invisible que apagó sus cuatro motores sobre Indonesia, obligando a un descenso desesperado.",
+    "wikiTitleEs": "Vuelo_9_de_British_Airways",
+    "mood": "tension",
+    "visualTheme": "dark cinematic IMAX 70mm cockpit instrumentation glowing green, eerie white volcanic dust scraping against cold glass windows at high altitude"
+  },
+  {
+    "id": "desastre-pont-de-metz-1972",
+    "category": "errores_historicos",
+    "titleSeed": "El puente que colapsó con 40 toneladas de acero",
+    "angle": "En 1972, un error imperceptible en el cálculo estructural provocó el desplome repentino del puente sobre el río Mosela en Francia durante su fase de construcción.",
+    "wikiTitleEs": "Rin_medio",
+    "mood": "tension",
+    "visualTheme": "gritty industrial IMAX 70mm shot of massive fractured concrete beams, heavy overcast gray sky, rusted steel cables snapping under extreme tension"
   }
 ]

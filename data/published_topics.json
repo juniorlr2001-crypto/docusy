@@ -66,7 +66,8 @@
     "desastre-del-puente-point-pleasant",
     "terremoto-de-lisboa-1755",
     "vuelo-173-united-airlines",
-    "vuelo-933-de-lacsa"
+    "vuelo-933-de-lacsa",
+    "vuelo-british-airways-9-ceniza"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -142,7 +143,8 @@
     "puente_sobre_el_rio_mianus",
     "terremoto_de_lisboa_de_1755",
     "vuelo_173_de_united_airlines",
-    "vuelo_181_de_lufthansa"
+    "vuelo_181_de_lufthansa",
+    "vuelo_9_de_british_airways"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -212,9 +214,10 @@
     "el_puente_que_colapso_con_cientos_de_coches_en_hora_punta",
     "el_dia_que_lisboa_desaparecio_en_seis_minutos",
     "el_avion_que_se_quedo_sin_combustible_dando_vueltas",
-    "el_avion_que_aterrizo_a_ciegas_en_una_calle"
+    "el_avion_que_aterrizo_a_ciegas_en_una_calle",
+    "el_avion_que_se_quedo_sin_motores_a_11_mil_metros"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -684,6 +687,13 @@
       "wikiTitleEs": "Vuelo_181_de_Lufthansa",
       "titleSeed": "El avión que aterrizó a ciegas en una calle",
       "usedAt": "2026-12-26T15:17:36.346Z"
+    },
+    {
+      "id": "vuelo-british-airways-9-ceniza",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Vuelo_9_de_British_Airways",
+      "titleSeed": "El avión que se quedó sin motores a 11 mil metros",
+      "usedAt": "2026-12-26T21:20:37.413Z"
     }
   ]
 }
