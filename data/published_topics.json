@@ -65,7 +65,8 @@
     "submarino-k-129-perdido",
     "desastre-del-puente-point-pleasant",
     "terremoto-de-lisboa-1755",
-    "vuelo-173-united-airlines"
+    "vuelo-173-united-airlines",
+    "vuelo-933-de-lacsa"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -140,7 +141,8 @@
     "submarino_sovietico_k_129",
     "puente_sobre_el_rio_mianus",
     "terremoto_de_lisboa_de_1755",
-    "vuelo_173_de_united_airlines"
+    "vuelo_173_de_united_airlines",
+    "vuelo_181_de_lufthansa"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -209,9 +211,10 @@
     "el_submarino_sovietico_que_la_cia_intento_robar_del_mar",
     "el_puente_que_colapso_con_cientos_de_coches_en_hora_punta",
     "el_dia_que_lisboa_desaparecio_en_seis_minutos",
-    "el_avion_que_se_quedo_sin_combustible_dando_vueltas"
+    "el_avion_que_se_quedo_sin_combustible_dando_vueltas",
+    "el_avion_que_aterrizo_a_ciegas_en_una_calle"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -674,6 +677,13 @@
       "wikiTitleEs": "Vuelo_173_de_United_Airlines",
       "titleSeed": "El avión que se quedó sin combustible dando vueltas",
       "usedAt": "2026-12-25T21:17:41.337Z"
+    },
+    {
+      "id": "vuelo-933-de-lacsa",
+      "category": "misterios",
+      "wikiTitleEs": "Vuelo_181_de_Lufthansa",
+      "titleSeed": "El avión que aterrizó a ciegas en una calle",
+      "usedAt": "2026-12-26T15:17:36.346Z"
     }
   ]
 }
