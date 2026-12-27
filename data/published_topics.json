@@ -67,7 +67,8 @@
     "terremoto-de-lisboa-1755",
     "vuelo-173-united-airlines",
     "vuelo-933-de-lacsa",
-    "vuelo-british-airways-9-ceniza"
+    "vuelo-british-airways-9-ceniza",
+    "faro-de-bischoff-lichten-reyes"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -144,7 +145,8 @@
     "terremoto_de_lisboa_de_1755",
     "vuelo_173_de_united_airlines",
     "vuelo_181_de_lufthansa",
-    "vuelo_9_de_british_airways"
+    "vuelo_9_de_british_airways",
+    "eilean_dubh_mor"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -215,9 +217,10 @@
     "el_dia_que_lisboa_desaparecio_en_seis_minutos",
     "el_avion_que_se_quedo_sin_combustible_dando_vueltas",
     "el_avion_que_aterrizo_a_ciegas_en_una_calle",
-    "el_avion_que_se_quedo_sin_motores_a_11_mil_metros"
+    "el_avion_que_se_quedo_sin_motores_a_11_mil_metros",
+    "el_misterio_de_los_fareros_tragados_por_el_mar"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -694,6 +697,13 @@
       "wikiTitleEs": "Vuelo_9_de_British_Airways",
       "titleSeed": "El avión que se quedó sin motores a 11 mil metros",
       "usedAt": "2026-12-26T21:20:37.413Z"
+    },
+    {
+      "id": "faro-de-bischoff-lichten-reyes",
+      "category": "misterios",
+      "wikiTitleEs": "Eilean_Dubh_Mòr",
+      "titleSeed": "El misterio de los fareros tragados por el mar",
+      "usedAt": "2026-12-27T15:16:05.977Z"
     }
   ]
 }
