@@ -68,7 +68,8 @@
     "vuelo-173-united-airlines",
     "vuelo-933-de-lacsa",
     "vuelo-british-airways-9-ceniza",
-    "faro-de-bischoff-lichten-reyes"
+    "faro-de-bischoff-lichten-reyes",
+    "desastre-pont-de-metz-1972"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -146,7 +147,8 @@
     "vuelo_173_de_united_airlines",
     "vuelo_181_de_lufthansa",
     "vuelo_9_de_british_airways",
-    "eilean_dubh_mor"
+    "eilean_dubh_mor",
+    "rin_medio"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -218,9 +220,10 @@
     "el_avion_que_se_quedo_sin_combustible_dando_vueltas",
     "el_avion_que_aterrizo_a_ciegas_en_una_calle",
     "el_avion_que_se_quedo_sin_motores_a_11_mil_metros",
-    "el_misterio_de_los_fareros_tragados_por_el_mar"
+    "el_misterio_de_los_fareros_tragados_por_el_mar",
+    "el_puente_que_colapso_con_40_toneladas_de_acero"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -704,6 +707,13 @@
       "wikiTitleEs": "Eilean_Dubh_Mòr",
       "titleSeed": "El misterio de los fareros tragados por el mar",
       "usedAt": "2026-12-27T15:16:05.977Z"
+    },
+    {
+      "id": "desastre-pont-de-metz-1972",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Rin_medio",
+      "titleSeed": "El puente que colapsó con 40 toneladas de acero",
+      "usedAt": "2026-12-27T21:16:31.614Z"
     }
   ]
 }
