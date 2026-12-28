@@ -69,7 +69,8 @@
     "vuelo-933-de-lacsa",
     "vuelo-british-airways-9-ceniza",
     "faro-de-bischoff-lichten-reyes",
-    "desastre-pont-de-metz-1972"
+    "desastre-pont-de-metz-1972",
+    "desastre-del-k-141-kursk"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -148,7 +149,8 @@
     "vuelo_181_de_lufthansa",
     "vuelo_9_de_british_airways",
     "eilean_dubh_mor",
-    "rin_medio"
+    "rin_medio",
+    "k_141_kursk"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -221,9 +223,10 @@
     "el_avion_que_aterrizo_a_ciegas_en_una_calle",
     "el_avion_que_se_quedo_sin_motores_a_11_mil_metros",
     "el_misterio_de_los_fareros_tragados_por_el_mar",
-    "el_puente_que_colapso_con_40_toneladas_de_acero"
+    "el_puente_que_colapso_con_40_toneladas_de_acero",
+    "la_trampa_de_acero_a_108_metros_bajo_el_mar"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -714,6 +717,13 @@
       "wikiTitleEs": "Rin_medio",
       "titleSeed": "El puente que colapsó con 40 toneladas de acero",
       "usedAt": "2026-12-27T21:16:31.614Z"
+    },
+    {
+      "id": "desastre-del-k-141-kursk",
+      "category": "misterios",
+      "wikiTitleEs": "K-141_Kursk",
+      "titleSeed": "La trampa de acero a 108 metros bajo el mar",
+      "usedAt": "2026-12-28T15:20:51.557Z"
     }
   ]
 }
