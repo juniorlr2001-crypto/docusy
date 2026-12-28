@@ -385,5 +385,23 @@
     "wikiTitleEs": "Rin_medio",
     "mood": "tension",
     "visualTheme": "gritty industrial IMAX 70mm shot of massive fractured concrete beams, heavy overcast gray sky, rusted steel cables snapping under extreme tension"
+  },
+  {
+    "id": "vuelo-191-american-airlines",
+    "category": "errores_historicos",
+    "titleSeed": "El despegue fatal: El Vuelo 191 y el motor perdido",
+    "angle": "En 1979, un error de mantenimiento provocó que un motor se desprendiera en pleno despegue, matando a las 271 personas a bordo en Chicago.",
+    "wikiTitleEs": "Vuelo_191_de_American_Airlines",
+    "mood": "tension",
+    "visualTheme": "gritty 70mm close-up of aircraft engine bolts, high-contrast sunlight on metallic debris, slow-motion embers and aviation fuel ignition"
+  },
+  {
+    "id": "desastre-represa-vajont",
+    "category": "errores_historicos",
+    "titleSeed": "La ola de 250 metros: El error en la Represa Vajont",
+    "angle": "En 1963, una decisión de ingeniería ignoró la inestabilidad geológica, provocando un megatsunami que borró pueblos enteros en segundos.",
+    "wikiTitleEs": "Desastre_de_la_presa_del_Vajont",
+    "mood": "awe",
+    "visualTheme": "cinematic wide shots of massive limestone cliffs, dark swirling water, misty mountain valley atmosphere, high-dynamic range natural light"
   }
 ]

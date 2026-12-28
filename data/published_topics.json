@@ -70,7 +70,8 @@
     "vuelo-british-airways-9-ceniza",
     "faro-de-bischoff-lichten-reyes",
     "desastre-pont-de-metz-1972",
-    "desastre-del-k-141-kursk"
+    "desastre-del-k-141-kursk",
+    "vuelo-191-american-airlines"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -150,7 +151,8 @@
     "vuelo_9_de_british_airways",
     "eilean_dubh_mor",
     "rin_medio",
-    "k_141_kursk"
+    "k_141_kursk",
+    "vuelo_191_de_american_airlines"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -224,9 +226,10 @@
     "el_avion_que_se_quedo_sin_motores_a_11_mil_metros",
     "el_misterio_de_los_fareros_tragados_por_el_mar",
     "el_puente_que_colapso_con_40_toneladas_de_acero",
-    "la_trampa_de_acero_a_108_metros_bajo_el_mar"
+    "la_trampa_de_acero_a_108_metros_bajo_el_mar",
+    "el_despegue_fatal_el_vuelo_191_y_el_motor_perdido"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -724,6 +727,13 @@
       "wikiTitleEs": "K-141_Kursk",
       "titleSeed": "La trampa de acero a 108 metros bajo el mar",
       "usedAt": "2026-12-28T15:20:51.557Z"
+    },
+    {
+      "id": "vuelo-191-american-airlines",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Vuelo_191_de_American_Airlines",
+      "titleSeed": "El despegue fatal: El Vuelo 191 y el motor perdido",
+      "usedAt": "2026-12-28T21:17:13.335Z"
     }
   ]
 }
