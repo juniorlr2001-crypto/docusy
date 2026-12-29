@@ -403,5 +403,23 @@
     "wikiTitleEs": "Desastre_de_la_presa_del_Vajont",
     "mood": "awe",
     "visualTheme": "cinematic wide shots of massive limestone cliffs, dark swirling water, misty mountain valley atmosphere, high-dynamic range natural light"
+  },
+  {
+    "id": "carroza-del-sol-trundholm",
+    "category": "misterios",
+    "titleSeed": "El carro solar de bronce que arrastraba a un dios",
+    "angle": "Un artefacto de la Edad de Bronce descubierto en Dinamarca en 1902 que representa un caballo tirando del disco solar, revelando creencias cósmicas perdidas.",
+    "wikiTitleEs": "Carro_solar_de_Trundholm",
+    "mood": "awe",
+    "visualTheme": "Epic cinematic IMAX 70mm documentary shot of ancient golden bronze artifact in a dark museum showcase, dramatic side lighting highlighting intricate spiral engravings and green patina, mysterious moody atmosphere."
+  },
+  {
+    "id": "isla-bouvet-misterio",
+    "category": "misterios",
+    "titleSeed": "El bote abandonado en la isla más remota del mundo",
+    "angle": "En 1964 una expedición halló un misterioso bote sin tripulación en Bouvetøya, en medio del Atlántico Sur, rodeada de hielo y sin rastro humano.",
+    "wikiTitleEs": "Isla_Bouvet",
+    "mood": "tension",
+    "visualTheme": "Desolate cinematic IMAX 70mm documentary shot of a freezing volcanic island emerging from stormy gray seas, heavy fog rolling over glaciers, dark moody natural lighting."
   }
 ]
