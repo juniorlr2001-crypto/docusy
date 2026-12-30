@@ -421,5 +421,32 @@
     "wikiTitleEs": "Isla_Bouvet",
     "mood": "tension",
     "visualTheme": "Desolate cinematic IMAX 70mm documentary shot of a freezing volcanic island emerging from stormy gray seas, heavy fog rolling over glaciers, dark moody natural lighting."
+  },
+  {
+    "id": "vuelo-1862-el-al",
+    "category": "errores_historicos",
+    "titleSeed": "El avión que se desintegró sobre un bloque de pisos",
+    "angle": "En 1992, dos motores del vuelo 1862 se desprendieron en pleno vuelo, causando una caída incontrolable sobre un complejo residencial en Ámsterdam con 43 víctimas.",
+    "wikiTitleEs": "Vuelo_1862_de_El_Al",
+    "mood": "tension",
+    "visualTheme": "cinematic IMAX wide shots of dark urban skyline at night, glowing orange fire trails, high-contrast embers, slow-motion debris physics"
+  },
+  {
+    "id": "incidente-giglio-costa-concordia",
+    "category": "errores_historicos",
+    "titleSeed": "El capitán que hundió el crucero más grande de Italia",
+    "angle": "En 2012, una maniobra negligente de acercamiento a la costa provocó que el Costa Concordia encallara y volcara, atrapando a miles en una oscuridad total.",
+    "wikiTitleEs": "Accidente_del_Costa_Concordia",
+    "mood": "survival",
+    "visualTheme": "dramatic IMAX night-time maritime footage, stark tilted interior lighting, chaotic reflections on dark water, massive scale contrast"
+  },
+  {
+    "id": "desastre-espacial-soyuz-11",
+    "category": "errores_historicos",
+    "titleSeed": "La falla de sellado que asfixió a tres cosmonautas",
+    "angle": "En 1971, una válvula de descompresión defectuosa provocó que la tripulación de la Soyuz 11 muriera en el espacio al regresar a la Tierra por falta de oxígeno.",
+    "wikiTitleEs": "Soyuz_11",
+    "mood": "tension",
+    "visualTheme": "cold sterile cinematic space aesthetic, sharp lens flares, claustrophobic cabin interior, high-fidelity technical instrumentation close-ups"
   }
 ]
