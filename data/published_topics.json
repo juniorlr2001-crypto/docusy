@@ -73,7 +73,8 @@
     "desastre-del-k-141-kursk",
     "vuelo-191-american-airlines",
     "carroza-del-sol-trundholm",
-    "desastre-represa-vajont"
+    "desastre-represa-vajont",
+    "isla-bouvet-misterio"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -156,7 +157,8 @@
     "k_141_kursk",
     "vuelo_191_de_american_airlines",
     "carro_solar_de_trundholm",
-    "desastre_de_la_presa_del_vajont"
+    "desastre_de_la_presa_del_vajont",
+    "isla_bouvet"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -233,9 +235,10 @@
     "la_trampa_de_acero_a_108_metros_bajo_el_mar",
     "el_despegue_fatal_el_vuelo_191_y_el_motor_perdido",
     "el_carro_solar_de_bronce_que_arrastraba_a_un_dios",
-    "la_ola_de_250_metros_el_error_en_la_represa_vajont"
+    "la_ola_de_250_metros_el_error_en_la_represa_vajont",
+    "el_bote_abandonado_en_la_isla_mas_remota_del_mundo"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -754,6 +757,13 @@
       "wikiTitleEs": "Desastre_de_la_presa_del_Vajont",
       "titleSeed": "La ola de 250 metros: El error en la Represa Vajont",
       "usedAt": "2026-12-29T21:18:27.655Z"
+    },
+    {
+      "id": "isla-bouvet-misterio",
+      "category": "misterios",
+      "wikiTitleEs": "Isla_Bouvet",
+      "titleSeed": "El bote abandonado en la isla más remota del mundo",
+      "usedAt": "2026-12-30T15:21:16.111Z"
     }
   ]
 }
