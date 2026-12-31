@@ -75,7 +75,8 @@
     "carroza-del-sol-trundholm",
     "desastre-represa-vajont",
     "isla-bouvet-misterio",
-    "vuelo-1862-el-al"
+    "vuelo-1862-el-al",
+    "douglas-mawsons-expedicion"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -160,7 +161,8 @@
     "carro_solar_de_trundholm",
     "desastre_de_la_presa_del_vajont",
     "isla_bouvet",
-    "vuelo_1862_de_el_al"
+    "vuelo_1862_de_el_al",
+    "douglas_mawson"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -239,9 +241,10 @@
     "el_carro_solar_de_bronce_que_arrastraba_a_un_dios",
     "la_ola_de_250_metros_el_error_en_la_represa_vajont",
     "el_bote_abandonado_en_la_isla_mas_remota_del_mundo",
-    "el_avion_que_se_desintegro_sobre_un_bloque_de_pisos"
+    "el_avion_que_se_desintegro_sobre_un_bloque_de_pisos",
+    "el_hombre_que_regreso_solo_del_abismo_antartico"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "supervivencia",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -774,6 +777,13 @@
       "wikiTitleEs": "Vuelo_1862_de_El_Al",
       "titleSeed": "El avión que se desintegró sobre un bloque de pisos",
       "usedAt": "2026-12-30T21:11:16.262Z"
+    },
+    {
+      "id": "douglas-mawsons-expedicion",
+      "category": "supervivencia",
+      "wikiTitleEs": "Douglas_Mawson",
+      "titleSeed": "El hombre que regresó solo del abismo antártico",
+      "usedAt": "2026-12-31T15:14:12.669Z"
     }
   ]
 }
