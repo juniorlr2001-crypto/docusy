@@ -448,5 +448,23 @@
     "wikiTitleEs": "Soyuz_11",
     "mood": "tension",
     "visualTheme": "cold sterile cinematic space aesthetic, sharp lens flares, claustrophobic cabin interior, high-fidelity technical instrumentation close-ups"
+  },
+  {
+    "id": "vuelo-914-pan-am",
+    "category": "misterios",
+    "titleSeed": "El avión que apareció 37 años después de despegar",
+    "angle": "El vuelo 914 de Pan Am despegó en 1955 y aterrizó misteriosamente en Venezuela en 1992, desafiando toda lógica aeronáutica.",
+    "wikiTitleEs": "Vuelo_914_de_Pan_Am",
+    "mood": "mystery",
+    "visualTheme": "grainy, nostalgic 1950s aviation aesthetics transitioning into sharp, clinical modern airport tarmac lighting"
+  },
+  {
+    "id": "desastre-del-submarino-thresher",
+    "category": "misterios",
+    "titleSeed": "129 vidas perdidas a 2500 metros de profundidad",
+    "angle": "En 1963, el USS Thresher sufrió una falla catastrófica durante pruebas, implosionando y desapareciendo con toda su tripulación en el Atlántico.",
+    "wikiTitleEs": "USS_Thresher_(SSN-593)",
+    "mood": "tension",
+    "visualTheme": "claustrophobic deep-sea exploration, bioluminescent lighting reflecting off cold steel hulls in the abyss"
   }
 ]

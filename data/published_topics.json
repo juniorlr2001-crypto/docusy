@@ -77,7 +77,8 @@
     "isla-bouvet-misterio",
     "vuelo-1862-el-al",
     "douglas-mawsons-expedicion",
-    "incidente-giglio-costa-concordia"
+    "incidente-giglio-costa-concordia",
+    "vuelo-914-pan-am"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -164,7 +165,8 @@
     "isla_bouvet",
     "vuelo_1862_de_el_al",
     "douglas_mawson",
-    "accidente_del_costa_concordia"
+    "accidente_del_costa_concordia",
+    "vuelo_914_de_pan_am"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -245,9 +247,10 @@
     "el_bote_abandonado_en_la_isla_mas_remota_del_mundo",
     "el_avion_que_se_desintegro_sobre_un_bloque_de_pisos",
     "el_hombre_que_regreso_solo_del_abismo_antartico",
-    "el_capitan_que_hundio_el_crucero_mas_grande_de_italia"
+    "el_capitan_que_hundio_el_crucero_mas_grande_de_italia",
+    "el_avion_que_aparecio_37_anos_despues_de_despegar"
   ],
-  "lastCategory": "errores_historicos",
+  "lastCategory": "misterios",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -794,6 +797,13 @@
       "wikiTitleEs": "Accidente_del_Costa_Concordia",
       "titleSeed": "El capitán que hundió el crucero más grande de Italia",
       "usedAt": "2026-12-31T21:17:39.584Z"
+    },
+    {
+      "id": "vuelo-914-pan-am",
+      "category": "misterios",
+      "wikiTitleEs": "Vuelo_914_de_Pan_Am",
+      "titleSeed": "El avión que apareció 37 años después de despegar",
+      "usedAt": "2027-01-01T15:11:50.947Z"
     }
   ]
 }
