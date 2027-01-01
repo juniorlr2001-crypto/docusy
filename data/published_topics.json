@@ -78,7 +78,8 @@
     "vuelo-1862-el-al",
     "douglas-mawsons-expedicion",
     "incidente-giglio-costa-concordia",
-    "vuelo-914-pan-am"
+    "vuelo-914-pan-am",
+    "desastre-espacial-soyuz-11"
   ],
   "usedWikiTitles": [
     "jose_salvador_alvarenga",
@@ -166,7 +167,8 @@
     "vuelo_1862_de_el_al",
     "douglas_mawson",
     "accidente_del_costa_concordia",
-    "vuelo_914_de_pan_am"
+    "vuelo_914_de_pan_am",
+    "soyuz_11"
   ],
   "usedTitles": [
     "el_hombre_que_sobrevivio_438_dias_a_la_deriva_en_el_oceano_pacifico",
@@ -248,9 +250,10 @@
     "el_avion_que_se_desintegro_sobre_un_bloque_de_pisos",
     "el_hombre_que_regreso_solo_del_abismo_antartico",
     "el_capitan_que_hundio_el_crucero_mas_grande_de_italia",
-    "el_avion_que_aparecio_37_anos_despues_de_despegar"
+    "el_avion_que_aparecio_37_anos_despues_de_despegar",
+    "la_falla_de_sellado_que_asfixio_a_tres_cosmonautas"
   ],
-  "lastCategory": "misterios",
+  "lastCategory": "errores_historicos",
   "historyLog": [
     {
       "id": "alvarenga-438-dias",
@@ -804,6 +807,13 @@
       "wikiTitleEs": "Vuelo_914_de_Pan_Am",
       "titleSeed": "El avión que apareció 37 años después de despegar",
       "usedAt": "2027-01-01T15:11:50.947Z"
+    },
+    {
+      "id": "desastre-espacial-soyuz-11",
+      "category": "errores_historicos",
+      "wikiTitleEs": "Soyuz_11",
+      "titleSeed": "La falla de sellado que asfixió a tres cosmonautas",
+      "usedAt": "2027-01-01T21:14:14.658Z"
     }
   ]
 }
